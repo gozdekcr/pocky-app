@@ -1,214 +1,112 @@
 # Pocky Design Rules
 
-These rules lead to the pocky for design
+These rules define how Pocky looks.
+
+## Style
+- Simple, minimal, soft. Few elements per screen.
+- Font: Lato (Google Fonts). Use only Lato.
+- Corner radius: 16px for cards and inputs. Buttons are fully rounded.
+- Every color comes from the tables below. Do not add new hex colors without updating this document.
+
+## UI Colors
+
+| Role | Light | Dark |
+|---|---|---|
+| Page background | #F5F5DC | #3D2B1F |
+| Card / surface | #FFFFFF | #483C32 |
+| Main text | #3D2B1F | #F5F5DC |
+| Secondary text | #4A646C | #D2B48C |
+| Primary (buttons, active nav, links) | #4E2A84 | #E0B0FF |
+| Text on primary buttons | #FFFFFF | #3D2B1F |
+| Borders and dividers | #EFDECD | #654321 |
+| Error and over-budget warnings | #8D021F | #FC6C85 |
+
+Purple is Pocky's main color. Use it for actions and progress only, not for decoration.
+
+## Target History Grid
+
+| State | Light | Dark |
+|---|---|---|
+| Week under target | #9370DB | #E0B0FF |
+| Week over target | #A9A9A9 | #A9A9A9 |
+| No data | outline only, #EFDECD | outline only, #654321 |
+| Current week (in progress) | dashed outline, #4E2A84 | dashed outline, #E0B0FF |
+
+Color is never the only signal. The tooltip always shows the dates and amounts.
+
+## Chart Colors
+Used only in the pie chart. Each category always has the same color.
+
+| Category | Color |
+|---|---|
+| Food | #9370DB |
+| Transport | #317873 |
+| Shopping | #FFC30B |
+| Entertainment | #FC6C85 |
+| Bills and subscriptions | #568203 |
+| Education | #D2691E |
+| Other | #A9A9A9 |
 
 ## Visual Hierarchy
-1.Use distinct sizes and font weights for headings, subheadings, and body text.
-2.Make important informations easy to identify.
-3.Give the remaining budget and savings progress appropriate visual emphasis.
-4.Avoid using similar typography sizes for every text element.
+1. Use distinct sizes and font weights for headings, subheadings, and body text.
+2. Make important information easy to identify.
+3. Net money and the weekly target are the most visible numbers on the home screen.
+4. Do not use the same font size for every text element.
 
 ## Layout and Spacing
-1.Use whitespace to separate related and unrelated content.
-2.Avoid repetitive layouts that make every section look identical.
-3.Choose layouts based on the type and importance of the information.
-4.Do not use cards when a simple list or text section works better.
-
-## Color
-Pocky uses a predefined color palette. All interface colors should be selected from this palette.
-
-## Color Palette
-Blue
-
-#00356B
-
-#BCD4E6
-
-Gray
-
-#A9A9A9
-
-#4A646C
-
-Red
-
-#FF0800
-
-#8D021F
-
-Green
-
-#0B6623
-
-#3F704D
-
-#317873
-
-#9DC183
-
-#568203
-
-Lavender & Purple
-
-#D8BFD8
-
-#BA55D3
-
-#9370DB
-
-#9932CC
-
-#E0B0FF
-
-#B768A2
-
-#9A4EAE
-
-#4E2A84
-
-#78184A
-
-Yellow
-
-#FFFD37
-
-#FFEF00
-
-#E4D00A
-
-#FFFACD
-
-#FFFFCC
-
-#FFFD74
-
-#FFC30B
-
-#C49102
-
-Pink
-
-#FC6C85
-
-#FC8EAC
-
-#F88379
-
-#FF9999
-
-#FFD1DC
-
-#FFC1CC
-
-#F4C2C2
-
-#FFBCD9
-
-Brown & Neutral
-
-#EFDECD
-
-#A52A2A
-
-#9F8170
-
-#F5F5DC
-
-#3D2B1F
-
-#A67B5B
-
-#4B3621
-
-#FAD6A5
-
-#D2691E
-
-#704241
-
-#654321
-
-#483C32
-
-#D2B48C
-
-#CD5C5C
-
-## Usage Rules
-
-Use only colors from the predefined palette.
-Assign colors according to their purpose and meaning.
-Use blue tones for primary interface elements and navigation.
-Use green tones for positive financial indicators and savings progress.
-Use red tones for errors, overspending warnings, and negative indicators.
-Use yellow tones for attention and caution states.
-Use purple, pink, and brown tones selectively for secondary accents and visual details.
-Use gray tones for secondary text, borders, and neutral elements.
-Maintain sufficient contrast between text and backgrounds.
-Do not use color as the only way to communicate information.
-Avoid using too many different colors on the same screen.
-Do not introduce new hex colors outside the predefined palette without updating this document.
+1. Use whitespace to separate related and unrelated content.
+2. Do not make every section look identical.
+3. Choose layouts based on the type and importance of the information.
+4. Do not use cards when a simple list or text section works better.
 
 ## Typography
-
-1. Use a clean and readable font throughout the application.
-2. Keep font sizes consistent across similar interface elements.
-3. Use font weight to emphasize important information.
-4. Make financial figures easy to read and distinguish.
-5. Avoid unnecessary decorative fonts and excessive text styling.
+1. Keep font sizes consistent across similar elements.
+2. Use font weight to emphasize important information.
+3. Make amounts easy to read and distinguish.
+4. No decorative fonts or excessive text styling.
 
 ## Components
-
-1. Use consistent styles for buttons, inputs, and other interface elements.
-2. Primary actions should be visually distinguishable from secondary actions.
-3. Use clear labels and helpful placeholders for input fields.
-4. Provide visible feedback for interactive elements.
-5. Keep component designs simple and consistent throughout the application.
+1. Use consistent styles for buttons, inputs, and other elements.
+2. Primary actions look different from secondary actions.
+3. Inputs have clear labels and helpful placeholders.
+4. Interactive elements give visible feedback (hover, focus, pressed).
+5. Every list and screen has an empty state, a loading state, and an error state.
 
 ## Financial Information
-
-1. Make the remaining budget clearly visible.
-2. Show savings progress in a way that is easy to understand.
-3. Distinguish income, expenses, and savings visually.
-4. Present financial summaries without overwhelming the user.
-5. Use clear labels for all monetary values.
-6. Make spending limits and budget warnings easy to notice.
-7. Avoid displaying unnecessary financial information.
+1. Show amounts in TL. Turkish format: 1.840,50 TL. English format: 1,840.50 TL.
+2. Distinguish income, expenses, and savings visually.
+3. Label every amount.
+4. Make budget warnings easy to notice.
+5. Do not show information the user does not need.
 
 ## Feedback and Notifications
-
-1. Use clear and concise messages.
-2. Explain why an action failed when an error occurs.
-3. Make warnings noticeable without being unnecessarily alarming.
-4. Use positive feedback to acknowledge savings progress.
-5. Avoid guilt-inducing language or messages that shame users for spending.
+1. Use clear and short messages.
+2. When something fails, explain why.
+3. Warnings are noticeable but not alarming.
+4. Acknowledge progress with positive feedback.
+5. Never shame users for spending.
 
 ## Responsive Design
-
-1. Ensure the application works on both desktop and mobile screens.
-2. Adapt layouts to different screen sizes.
-3. Prevent horizontal scrolling on smaller screens.
-4. Keep buttons and interactive elements easy to use on mobile devices.
-5. Maintain readability and visual hierarchy across screen sizes.
+1. Works on desktop and mobile.
+2. No horizontal scrolling on small screens.
+3. Buttons are easy to tap on mobile (at least 44px high).
+4. Hierarchy stays clear on every screen size.
 
 ## Accessibility
-
-1. Maintain sufficient contrast between text and backgrounds.
-2. Use readable font sizes.
-3. Provide clear labels for interactive elements.
-4. Do not rely on color alone to communicate information.
-5. Ensure important information is easy to find and understand.
+1. Text has enough contrast with its background.
+2. Font sizes are readable (body text at least 16px).
+3. Interactive elements have clear labels.
+4. Color is never the only way to communicate information.
 
 ## Design Review Checklist
-
-Before considering a screen complete, check the following:
+Before considering a screen complete:
 
 - [ ] Is the visual hierarchy clear?
-- [ ] Is the layout appropriate for the information?
+- [ ] Is the layout right for the information?
 - [ ] Are spacing and alignment consistent?
-- [ ] Are colors selected from the predefined palette?
-- [ ] Is the text readable?
-- [ ] Are financial figures easy to understand?
-- [ ] Are interactive elements visually clear?
-- [ ] Does the screen work on mobile devices?
-- [ ] Is unnecessary visual complexity avoided?
+- [ ] Are all colors from this document?
+- [ ] Does it look right in both light and dark mode?
+- [ ] Are amounts easy to understand?
+- [ ] Are interactive elements clear?
+- [ ] Does it work on mobile?
+- [ ] Is there anything on the screen that can be removed?
