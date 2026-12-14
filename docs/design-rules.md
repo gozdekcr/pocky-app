@@ -1,4 +1,4 @@
-## Pocky Design Rules
+# Pocky Design Rules
 
 These rules lead to the pocky for design
 
