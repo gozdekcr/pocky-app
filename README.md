@@ -1,2 +1,16 @@
-# pocky-app
-An app for students who want to save money; it addresses the issue of funds disappearing unnoticed by showing how many days each expense—whether already made or merely contemplated—will delay the achievement of their savings goal.
+# Pocky
+
+For students who want to save money but lose track of where it goes: set a weekly spending target and see each week marked on a grid, like GitHub's contribution graph.
+
+## Status
+In progress. First version will be live on 16 December 2026.
+
+## Planned features
+- Quick add for one-time expenses, with category chips
+- Weekly spending target and a grid of past weeks
+- Income with dates, and subscriptions entered once
+- Savings goal with target date and a note
+- Turkish and English, TL only
+
+## License
+MIT
