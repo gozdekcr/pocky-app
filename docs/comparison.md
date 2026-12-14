@@ -7,16 +7,24 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Site: https://finly-personal-finance-tracker.vercel.app
 - Stack: React, Vite, localStorage
 
+![Finly dashboard](screenshots/comparison/finly-dashboard.png)
+
 ### What it does well
 - Quick add is fast: type an amount, pick a category chip, done. No form to open.
 - Ready-made categories with icons are shown as chips under the amount field.
 - Recurring transactions are entered once and repeat automatically.
+
+![Finly quick add](screenshots/comparison/finly-quick-add.png)
+![Finly recurring rule](screenshots/comparison/finly-recurring.png)
 
 ### Where it falls short
 - The dashboard has four identical stat cards. Every number gets the same weight.
 - The UI is in English but dates are in Turkish ("13 Aralık Pazar", "14 Kas").
 - Currency is $ only, so it does not fit students in Turkey.
 - "50pp" on the savings rate card is not clear to most users.
+
+![Finly transactions with Turkish dates](screenshots/comparison/finly-transactions.png)
+![Finly monthly report](screenshots/comparison/finly-report.png)
 - Mobile view: [test et]
 - Empty / invalid amount: [test et]
 
@@ -29,6 +37,10 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Savings goals have an optional target date and a note.
 - Income can be set to repeat (weekly, every 2 weeks, monthly, yearly).
 - Budget creation lists categories in rows, and empty rows are skipped.
+
+![SmartBudget new savings goal](screenshots/comparison/smartbudget-savings-goal.png)
+![SmartBudget add income](screenshots/comparison/smartbudget-add-income.png)
+![SmartBudget create budget](screenshots/comparison/smartbudget-create-budget.png)
 
 ### Where it falls short
 - The interface is crowded: sidebar, command menu, and many modals. It took me a while to find where to add things.
