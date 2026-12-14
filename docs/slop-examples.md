@@ -1,6 +1,6 @@
-##AI Slop Examples hhfhf
+# AI Slop Examples
 
-##Example 1 - Flat Type Hierarchy
+## Example 1 - Flat Type Hierarchy
 
 - **Source** Impeccable - Slop
 - **URL:** https://impeccable.style/slop/
@@ -11,7 +11,7 @@
 - **How Pocky will avoid it:** Use a clear typographic scale, distinct font weights, and consistent spacing to establish visual hierarchy.
 
 
-##Example 2 - Identical Card Grids
+## Example 2 - Identical Card Grids
 
 - **Source:** Impeccable - Slop
 - **URL:** https://impeccable.style/slop/
@@ -22,7 +22,7 @@
 - **How Pocky will avoid it:** Use layouts based on content importance. Highlight the remaining budget, visualize savings progress, and display transactions in a list instead of placing everything inside identical cards.
 
 
-##Example 3 - Generic Marketing Claims
+## Example 3 - Generic Marketing Claims
 
 - **Source:** Impeccable — Slop
 - **URL:** https://impeccable.style/slop/
