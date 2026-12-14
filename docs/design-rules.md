@@ -4,7 +4,7 @@ These rules define how Pocky looks.
 
 ## Style
 - Simple, minimal, soft. Few elements per screen.
-- Font: Lato (Google Fonts). Use only Lato.
+- Font: Shantell Sans (Google Fonts), weights 400, 500 and 700. Use only Shantell Sans and only these weights.
 - Corner radius: 16px for cards and inputs. Buttons are fully rounded.
 - Every color comes from the tables below. Do not add new hex colors without updating this document.
 

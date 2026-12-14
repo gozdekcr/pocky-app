@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Pocky"
+  },
+  "nav": {
+    "label": "Ana menü",
+    "home": "Ana sayfa",
+    "transactions": "İşlemler",
+    "goals": "Hedefler",
+    "reports": "Raporlar",
+    "settings": "Ayarlar"
+  },
+  "header": {
+    "feedback": "Geri bildirim gönder",
+    "switchLanguage": "Switch to English",
+    "otherLanguage": "EN"
+  },
+  "pages": {
+    "home": { "title": "Ana sayfa" },
+    "transactions": { "title": "İşlemler" },
+    "goals": { "title": "Hedefler" },
+    "reports": { "title": "Raporlar" },
+    "settings": { "title": "Ayarlar" },
+    "comingSoon": "Bu sayfa yakında hazır olacak."
+  }
+}

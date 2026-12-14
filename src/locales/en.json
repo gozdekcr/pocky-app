@@ -1,0 +1,26 @@
+{
+  "app": {
+    "name": "Pocky"
+  },
+  "nav": {
+    "label": "Main menu",
+    "home": "Home",
+    "transactions": "Transactions",
+    "goals": "Goals",
+    "reports": "Reports",
+    "settings": "Settings"
+  },
+  "header": {
+    "feedback": "Send feedback",
+    "switchLanguage": "Türkçeye geç",
+    "otherLanguage": "TR"
+  },
+  "pages": {
+    "home": { "title": "Home" },
+    "transactions": { "title": "Transactions" },
+    "goals": { "title": "Goals" },
+    "reports": { "title": "Reports" },
+    "settings": { "title": "Settings" },
+    "comingSoon": "This page is coming soon."
+  }
+}

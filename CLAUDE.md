@@ -46,7 +46,7 @@ If monthly saving is 0 or less, show a message instead of a number.
 Used in Home: after quick add and in "What if I buy it?".
 
 ## Design
-- Font: Lato. Corner radius: 16px.
+- Font: Shantell Sans (weights 400, 500, 700). Corner radius: 16px.
 - Simple, minimal, easy to use. Few elements per screen.
 - Colors from docs/design-rules.md. Dark mode uses the dark variants defined there.
 - Charts: Recharts, chart palette from docs/design-rules.md.
@@ -66,7 +66,7 @@ Used in Home: after quick add and in "What if I buy it?".
 - After each step, explain which files you changed and why, in plain language.
 - Do not commit. I review and write commit messages myself.
 - Keep the code simple enough that I can explain it.
-- Allowed libraries: react-i18next, Recharts. Ask before adding anything else.
+- Allowed libraries: react-i18next, Recharts, i18next, react-router. Ask before adding anything else.
 
 ## Rules
 - UI text follows docs/writing-rules.md.
@@ -86,4 +86,8 @@ Used in Home: after quick add and in "What if I buy it?".
 - Categories (quick add chips and pie chart): Food, Transport, Shopping, Entertainment, Bills and subscriptions, Education, Other. Colors in docs/design-rules.md.
 
 ## Commands
-[npm run dev / build — kurulumdan sonra ekle]
+- `npm install`: install dependencies
+- `npm run dev`: start the dev server
+- `npm run build`: production build into dist/
+- `npm run preview`: serve the built app locally
+- `npm run lint`: check the code with oxlint
