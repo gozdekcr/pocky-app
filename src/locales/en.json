@@ -22,5 +22,38 @@
     "reports": { "title": "Reports" },
     "settings": { "title": "Settings" },
     "comingSoon": "This page is coming soon."
+  },
+  "money": "{{amount}} TL",
+  "percent": "{{value}}%",
+  "categories": {
+    "food": "Food",
+    "transport": "Transport",
+    "shopping": "Shopping",
+    "entertainment": "Entertainment",
+    "bills": "Bills and subscriptions",
+    "education": "Education",
+    "other": "Other"
+  },
+  "home": {
+    "netThisMonth": "Net this month",
+    "noIncomeNote": "Add your income to see your net amount here."
+  },
+  "quickAdd": {
+    "title": "Add expense",
+    "amountLabel": "Amount (TL)",
+    "amountPlaceholder": "e.g. 64.50",
+    "categoryLabel": "Category",
+    "submit": "Add",
+    "success": "Added {{amount}} to {{category}}.",
+    "errors": {
+      "empty": "Enter an amount.",
+      "invalid": "Enter the amount as a number, like 64 or 64.50.",
+      "noCategory": "Choose a category.",
+      "saveFailed": "The expense was added but couldn't be saved in this browser. It may be lost if you reload the page."
+    }
+  },
+  "chart": {
+    "title": "Your spending this month",
+    "empty": "No spending yet this month. Add your first expense above."
   }
 }

@@ -22,5 +22,38 @@
     "reports": { "title": "Raporlar" },
     "settings": { "title": "Ayarlar" },
     "comingSoon": "Bu sayfa yakında hazır olacak."
+  },
+  "money": "{{amount}} TL",
+  "percent": "%{{value}}",
+  "categories": {
+    "food": "Yemek",
+    "transport": "Ulaşım",
+    "shopping": "Alışveriş",
+    "entertainment": "Eğlence",
+    "bills": "Fatura ve abonelik",
+    "education": "Eğitim",
+    "other": "Diğer"
+  },
+  "home": {
+    "netThisMonth": "Bu ay net",
+    "noIncomeNote": "Gelir ekleyince net tutarın burada görünür."
+  },
+  "quickAdd": {
+    "title": "Harcama ekle",
+    "amountLabel": "Tutar (TL)",
+    "amountPlaceholder": "Örn. 64,50",
+    "categoryLabel": "Kategori",
+    "submit": "Ekle",
+    "success": "{{amount}} {{category}} harcaması eklendi.",
+    "errors": {
+      "empty": "Bir tutar yaz.",
+      "invalid": "Tutarı sayı olarak yaz, örneğin 64 veya 64,50.",
+      "noCategory": "Bir kategori seç.",
+      "saveFailed": "Harcama eklendi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir."
+    }
+  },
+  "chart": {
+    "title": "Bu ayki harcamaların",
+    "empty": "Bu ay henüz harcama yok. İlk harcamanı yukarıdan ekleyebilirsin."
   }
 }

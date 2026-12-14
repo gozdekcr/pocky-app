@@ -135,6 +135,186 @@ button {
   padding: 24px 16px;
 }
 
+/* Shared pieces */
+h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 16px;
+}
+
+/* Hidden on screen, still read by screen readers */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.card {
+  background: var(--color-surface);
+  border-radius: var(--radius);
+  padding: 20px;
+}
+
+.field-label {
+  display: block;
+  margin: 0 0 8px;
+  font-weight: 500;
+}
+
+.input {
+  width: 100%;
+  min-height: var(--tap-size);
+  padding: 0 16px;
+  margin-bottom: 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 1.125rem;
+}
+
+.input:hover {
+  border-color: var(--color-primary);
+}
+
+.input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.button-primary {
+  min-height: var(--tap-size);
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.button-primary:hover {
+  opacity: 0.9;
+}
+
+.button-primary:active {
+  transform: scale(0.97);
+}
+
+.message-error,
+.message-success {
+  margin: 12px 0 0;
+  font-weight: 500;
+}
+
+.message-error {
+  color: var(--color-error);
+}
+
+.message-success {
+  color: var(--color-primary);
+}
+
+/* Category chips */
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.chip {
+  min-height: var(--tap-size);
+  padding: 0 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: 999px;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.chip:hover {
+  border-color: var(--color-primary);
+}
+
+.chip[aria-pressed='true'] {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 700;
+}
+
+.chip-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* Home */
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.summary-label {
+  margin: 0;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+}
+
+.summary-amount {
+  margin: 0 0 4px;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+/* Pie chart with the list next to it (below it on mobile) */
+.chart-layout {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.chart {
+  flex: 1;
+  min-width: 0;
+}
+
+.chart-list {
+  flex: 1;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.chart-list li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chart-list li:last-child {
+  border-bottom: none;
+}
+
+.chart-list-name {
+  flex: 1;
+}
+
+.chart-list-amount {
+  font-weight: 700;
+}
+
 /* Mobile: the menu moves to a fixed bar at the bottom of the screen */
 @media (max-width: 640px) {
   .nav {
@@ -161,6 +341,11 @@ button {
 
   .header-top {
     flex-wrap: wrap;
+  }
+
+  .chart-layout {
+    flex-direction: column;
+    align-items: stretch;
   }
 
   /* Leave room so the bottom bar doesn't cover the content */
