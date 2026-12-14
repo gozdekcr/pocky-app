@@ -83,6 +83,7 @@ Used in Home: after quick add and in "What if I buy it?".
 - Currency is TL only, in both languages. No currency selector.
 - Format: Turkish "1.840,50 TL", English "1,840.50 TL".
 - No secret API keys in the repo (Web3Forms key is fine). No real personal data.
+- Categories (quick add chips and pie chart): Food, Transport, Shopping, Entertainment, Bills and subscriptions, Education, Other. Colors in docs/design-rules.md.
 
 ## Commands
 [npm run dev / build — kurulumdan sonra ekle]
