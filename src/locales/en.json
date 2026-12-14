@@ -16,11 +16,21 @@
     "otherLanguage": "TR"
   },
   "pages": {
-    "home": { "title": "Home" },
-    "transactions": { "title": "Transactions" },
-    "goals": { "title": "Goals" },
-    "reports": { "title": "Reports" },
-    "settings": { "title": "Settings" },
+    "home": {
+      "title": "Home"
+    },
+    "transactions": {
+      "title": "Transactions"
+    },
+    "goals": {
+      "title": "Goals"
+    },
+    "reports": {
+      "title": "Reports"
+    },
+    "settings": {
+      "title": "Settings"
+    },
     "comingSoon": "This page is coming soon."
   },
   "money": "{{amount}} TL",
@@ -55,5 +65,46 @@
   "chart": {
     "title": "Your spending this month",
     "empty": "No spending yet this month. Add your first expense above."
+  },
+  "errors": {
+    "saveFailed": "Couldn't save in this browser. The change may be lost if you reload the page."
+  },
+  "target": {
+    "setTargetLink": "Set a target",
+    "spentOf": "{{spent}} of {{target}} spent",
+    "amountPlaceholder": "e.g. 100",
+    "save": "Save",
+    "remove": "Remove target",
+    "errors": {
+      "empty": "Enter an amount.",
+      "invalid": "Enter the amount as a number, like 100 or 100.50."
+    },
+    "grid": {
+      "title": "Target history",
+      "spentOf": "{{range}}: {{spent}} / {{target}}",
+      "noTarget": "{{range}}: no target",
+      "inProgress": "{{text}} (in progress)",
+      "legend": {
+        "under": "Under target",
+        "over": "Over target",
+        "empty": "No target"
+      }
+    },
+    "week": {
+      "title": "This week's target",
+      "noTarget": "You haven't set a target for this week.",
+      "left": "You can spend {{amount}} more this week.",
+      "over": "You're {{amount}} over this week's target. You can set a new target next week.",
+      "formTitle": "Weekly spending target",
+      "amountLabel": "This week's target (TL)",
+      "saved": "This week's target is saved.",
+      "removed": "This week's target is removed.",
+      "gridSubtitle_one": "Last {{count}} week",
+      "gridSubtitle_other": "Last {{count}} weeks",
+      "gridEmpty": "No targets yet. Set a target for this week and your weeks will show up here.",
+      "gridSummary_one": "You stayed under your target in {{under}} of {{count}} week with a target.",
+      "gridSummary_other": "You stayed under your target in {{under}} of {{count}} weeks with a target.",
+      "legendCurrent": "This week"
+    }
   }
 }

@@ -9,6 +9,12 @@
   --color-border: #EFDECD;
   --color-error: #8D021F;
 
+  /* Target history grid */
+  --grid-under: #9370DB;
+  --grid-over: #A9A9A9;
+  --grid-empty: #EFDECD;
+  --grid-current: #4E2A84;
+
   --radius: 16px;
   --tap-size: 44px;
   --nav-height: 64px;
@@ -255,8 +261,8 @@ h2 {
   flex-shrink: 0;
 }
 
-/* Home */
-.home {
+/* Page sections stacked with space between them */
+.stack {
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -313,6 +319,119 @@ h2 {
 
 .chart-list-amount {
   font-weight: 700;
+}
+
+.card-subtitle {
+  margin: -12px 0 16px;
+}
+
+.link {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap-size);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Over-budget warning: noticeable, not alarming */
+.message-warning {
+  margin: 0;
+  color: var(--color-error);
+  font-weight: 500;
+}
+
+/* Target card on Home */
+.target-amount {
+  margin: 0 0 12px;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.progress {
+  height: 12px;
+  margin-bottom: 12px;
+  border-radius: 999px;
+  background: var(--color-border);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--color-primary);
+}
+
+.progress-over {
+  background: var(--color-error);
+}
+
+/* Target history grid. The number of columns is set in period.js */
+.grid {
+  display: grid;
+  gap: 4px;
+  max-width: 480px;
+}
+
+.square {
+  aspect-ratio: 1;
+  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}
+
+.square-under {
+  background: var(--grid-under);
+}
+
+.square-over {
+  background: var(--grid-over);
+}
+
+.square-empty {
+  background: transparent;
+  border-color: var(--grid-empty);
+}
+
+.square-current {
+  background: transparent;
+  border: 2px dashed var(--grid-current);
+}
+
+.square-selected {
+  outline: 2px solid var(--color-text);
+  outline-offset: 1px;
+}
+
+.grid-detail {
+  margin: 16px 0;
+  font-weight: 700;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+  font-size: 0.875rem;
+}
+
+.legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.legend-square {
+  display: inline-block;
+  width: 14px;
 }
 
 /* Mobile: the menu moves to a fixed bar at the bottom of the screen */

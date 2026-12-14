@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import QuickAdd from '../components/QuickAdd.jsx'
 import SpendingChart from '../components/SpendingChart.jsx'
+import TargetCard from '../components/TargetCard.jsx'
 import { formatMoney, isThisMonth } from '../format.js'
 
 // Adds up the amounts of one type ('income' or 'expense').
@@ -10,7 +11,7 @@ function sumOfType(list, type) {
     .reduce((total, item) => total + item.amount, 0)
 }
 
-function Home({ transactions, onAdd }) {
+function Home({ transactions, targets, onAdd }) {
   const { t } = useTranslation()
 
   const thisMonth = transactions.filter((item) => isThisMonth(item.date))
@@ -21,7 +22,7 @@ function Home({ transactions, onAdd }) {
   const monthExpenses = thisMonth.filter((item) => item.type === 'expense')
 
   return (
-    <div className="home">
+    <div className="stack">
       {/* The page title is for screen readers; the net amount leads visually */}
       <h1 className="visually-hidden">{t('pages.home.title')}</h1>
 
@@ -30,6 +31,8 @@ function Home({ transactions, onAdd }) {
         <p className="summary-amount">{formatMoney(net)}</p>
         {income === 0 && <p className="muted">{t('home.noIncomeNote')}</p>}
       </section>
+
+      <TargetCard transactions={transactions} targets={targets} />
 
       <QuickAdd onAdd={onAdd} />
 

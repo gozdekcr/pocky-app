@@ -16,11 +16,21 @@
     "otherLanguage": "EN"
   },
   "pages": {
-    "home": { "title": "Ana sayfa" },
-    "transactions": { "title": "İşlemler" },
-    "goals": { "title": "Hedefler" },
-    "reports": { "title": "Raporlar" },
-    "settings": { "title": "Ayarlar" },
+    "home": {
+      "title": "Ana sayfa"
+    },
+    "transactions": {
+      "title": "İşlemler"
+    },
+    "goals": {
+      "title": "Hedefler"
+    },
+    "reports": {
+      "title": "Raporlar"
+    },
+    "settings": {
+      "title": "Ayarlar"
+    },
     "comingSoon": "Bu sayfa yakında hazır olacak."
   },
   "money": "{{amount}} TL",
@@ -55,5 +65,46 @@
   "chart": {
     "title": "Bu ayki harcamaların",
     "empty": "Bu ay henüz harcama yok. İlk harcamanı yukarıdan ekleyebilirsin."
+  },
+  "errors": {
+    "saveFailed": "Bu tarayıcıya kaydedilemedi. Sayfayı yenilersen değişiklik kaybolabilir."
+  },
+  "target": {
+    "setTargetLink": "Hedef belirle",
+    "spentOf": "{{target}} hedefinden {{spent}} harcadın",
+    "amountPlaceholder": "Örn. 100",
+    "save": "Kaydet",
+    "remove": "Hedefi kaldır",
+    "errors": {
+      "empty": "Bir tutar yaz.",
+      "invalid": "Tutarı sayı olarak yaz, örneğin 100 veya 100,50."
+    },
+    "grid": {
+      "title": "Hedef geçmişi",
+      "spentOf": "{{range}}: {{spent}} / {{target}}",
+      "noTarget": "{{range}}: hedef yok",
+      "inProgress": "{{text}} (devam ediyor)",
+      "legend": {
+        "under": "Hedefin altında",
+        "over": "Hedefin üstünde",
+        "empty": "Hedef yok"
+      }
+    },
+    "week": {
+      "title": "Bu haftanın hedefi",
+      "noTarget": "Bu hafta için hedef koymadın.",
+      "left": "Bu hafta {{amount}} daha harcayabilirsin.",
+      "over": "Bu hafta hedefini {{amount}} aştın. Yeni haftada yeni bir hedef koyabilirsin.",
+      "formTitle": "Haftalık harcama hedefi",
+      "amountLabel": "Bu haftanın hedefi (TL)",
+      "saved": "Bu haftanın hedefi kaydedildi.",
+      "removed": "Bu haftanın hedefi kaldırıldı.",
+      "gridSubtitle_one": "Son {{count}} hafta",
+      "gridSubtitle_other": "Son {{count}} hafta",
+      "gridEmpty": "Henüz hedef koymadın. Bu hafta için bir hedef belirleyince haftaların burada görünür.",
+      "gridSummary_one": "Hedef koyduğun {{count}} haftanın {{under}} tanesinde hedefinin altında kaldın.",
+      "gridSummary_other": "Hedef koyduğun {{count}} haftanın {{under}} tanesinde hedefinin altında kaldın.",
+      "legendCurrent": "Bu hafta"
+    }
   }
 }

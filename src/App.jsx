@@ -6,17 +6,32 @@ import Transactions from './pages/Transactions.jsx'
 import Goals from './pages/Goals.jsx'
 import Reports from './pages/Reports.jsx'
 import Settings from './pages/Settings.jsx'
-import { loadTransactions, saveTransactions } from './storage.js'
+import { TARGET_PERIOD } from './period.js'
+import { loadTargets, loadTransactions, saveTargets, saveTransactions } from './storage.js'
 
 function App() {
-  // All income and expenses live here, so every page sees the same list.
+  // All data lives here, so every page sees the same values.
   const [transactions, setTransactions] = useState(loadTransactions)
+  const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
 
   // Adds one transaction. Returns false if it couldn't be saved to localStorage.
   function addTransaction(transaction) {
     const next = [...transactions, transaction]
     setTransactions(next)
     return saveTransactions(next)
+  }
+
+  // Sets the target of one period. amount = null removes it.
+  // Returns false if it couldn't be saved to localStorage.
+  function setTarget(periodKey, amount) {
+    const next = { ...targets }
+    if (amount === null) {
+      delete next[periodKey]
+    } else {
+      next[periodKey] = amount
+    }
+    setTargets(next)
+    return saveTargets(TARGET_PERIOD.id, next)
   }
 
   return (
@@ -26,10 +41,15 @@ function App() {
         <Routes>
           <Route
             path="/"
-            element={<Home transactions={transactions} onAdd={addTransaction} />}
+            element={<Home transactions={transactions} targets={targets} onAdd={addTransaction} />}
           />
           <Route path="/transactions" element={<Transactions />} />
-          <Route path="/goals" element={<Goals />} />
+          <Route
+            path="/goals"
+            element={
+              <Goals transactions={transactions} targets={targets} onSetTarget={setTarget} />
+            }
+          />
           <Route path="/reports" element={<Reports />} />
           <Route path="/settings" element={<Settings />} />
           {/* Unknown addresses go back to Home */}

@@ -1,4 +1,5 @@
 import i18n from './i18n'
+import { TARGET_PERIOD, toDateString } from './period.js'
 
 // 1840.5 -> "1.840,50 TL" in Turkish, "1,840.50 TL" in English.
 export function formatMoney(amount) {
@@ -8,6 +9,18 @@ export function formatMoney(amount) {
     maximumFractionDigits: 2,
   }).format(amount)
   return i18n.t('money', { amount: number })
+}
+
+// A period's first day -> "8–14 Ara" / "8–14 Dec", or "29 Ara – 4 Oca" across months.
+export function formatPeriodRange(start) {
+  const end = TARGET_PERIOD.getEnd(start)
+  const locale = i18n.language === 'en' ? 'en-GB' : 'tr-TR'
+  const dayAndMonth = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' })
+
+  if (start.getMonth() === end.getMonth()) {
+    return `${start.getDate()}–${dayAndMonth.format(end)}`
+  }
+  return `${dayAndMonth.format(start)} – ${dayAndMonth.format(end)}`
 }
 
 // Turns what the user typed into a number.
@@ -21,10 +34,7 @@ export function parseAmount(text) {
 
 // Today's date in local time as "YYYY-MM-DD".
 export function todayString() {
-  const now = new Date()
-  const month = String(now.getMonth() + 1).padStart(2, '0')
-  const day = String(now.getDate()).padStart(2, '0')
-  return `${now.getFullYear()}-${month}-${day}`
+  return toDateString(new Date())
 }
 
 // True if a "YYYY-MM-DD" date is in the current month.
