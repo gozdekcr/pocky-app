@@ -44,7 +44,7 @@ function IncomeForm({ onAdd, onDone }) {
     // The income is in the list even if saving to the browser failed,
     // so the modal closes either way (sending again would add it twice).
     const saved = onAdd({ id: createId(), type: 'income', amount, source, date })
-    onDone({ amount, source, date, saved })
+    onDone({ kind: 'income', amount, source, date, saved })
   }
 
   const amountError = errorKey === 'income.errors.empty' || errorKey === 'income.errors.invalid'

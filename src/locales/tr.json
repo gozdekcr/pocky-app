@@ -147,7 +147,8 @@
     "confirmQuestion": "Bu işlem silinsin mi? Geri alınamaz.",
     "confirmDelete": "Evet, sil",
     "cancel": "Vazgeç",
-    "deleted": "İşlem silindi."
+    "deleted": "İşlem silindi.",
+    "subscription": "Abonelik"
   },
   "feedback": {
     "title": "Geri bildirim gönder",
@@ -240,5 +241,42 @@
     "days_other": "Bunu alırsan birikim hedefin yaklaşık {{count}} gün gecikir.",
     "noGoal": "Gecikmeyi görmek için önce bir birikim hedefi belirle.",
     "reached": "Birikim hedefine zaten ulaştın."
+  },
+  "subscriptions": {
+    "title": "Abonelik ekle",
+    "listTitle": "Aboneliklerin",
+    "empty": "Henüz abonelik yok. Bir kez eklersen her dönem harcamalarına kendiliğinden yansır.",
+    "nameLabel": "Abonelik adı",
+    "namePlaceholder": "Örneğin Spotify",
+    "amountLabel": "Tutar (TL)",
+    "amountPlaceholder": "Örneğin 59,99",
+    "periodLabel": "Ne sıklıkla ödüyorsun?",
+    "periods": {
+      "monthly": "Aylık",
+      "yearly": "Yıllık"
+    },
+    "startLabel": "İlk ödeme tarihi",
+    "startHint": "Sonraki ödemeler her ay ya da her yıl bu güne düşer.",
+    "submit": "Ekle",
+    "success": "{{name}} eklendi. Ödemeleri Fatura ve abonelik kategorisinde görünecek.",
+    "amountPer": {
+      "monthly": "{{amount}} / ay",
+      "yearly": "{{amount}} / yıl"
+    },
+    "next": "Sonraki ödeme: {{date}}",
+    "endedOn": "Bitti: {{date}}",
+    "end": "Aboneliği bitir",
+    "endLabel": "Aboneliği bitir: {{name}}",
+    "confirmQuestion": "Bu abonelik bitsin mi? Geçmiş ödemeler kayıtlarda kalır, yenisi eklenmez.",
+    "confirmEnd": "Evet, bitir",
+    "cancel": "Vazgeç",
+    "ended": "{{name}} aboneliği bitti. Yeni ödeme eklenmeyecek.",
+    "errors": {
+      "noName": "Aboneliğin adını yaz.",
+      "empty": "Tutarı yaz.",
+      "invalid": "Tutarı sayı olarak yaz, örneğin 59,99.",
+      "noDate": "İlk ödeme tarihini seç.",
+      "futureDate": "İlk ödeme tarihi bugünden sonra olamaz."
+    }
   }
 }

@@ -6,12 +6,16 @@ import Transactions from './pages/Transactions.jsx'
 import Goals from './pages/Goals.jsx'
 import Reports from './pages/Reports.jsx'
 import Settings from './pages/Settings.jsx'
+import { todayString } from './format.js'
 import { TARGET_PERIOD } from './period.js'
+import { getSubscriptionCharges } from './subscriptions.js'
 import {
   loadSavingsGoal,
+  loadSubscriptions,
   loadTargets,
   loadTransactions,
   saveSavingsGoal,
+  saveSubscriptions,
   saveTargets,
   saveTransactions,
 } from './storage.js'
@@ -21,6 +25,26 @@ function App() {
   const [transactions, setTransactions] = useState(loadTransactions)
   const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
   const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
+  const [subscriptions, setSubscriptions] = useState(loadSubscriptions)
+
+  // Saved transactions + every subscription charge up to today.
+  // The pages use this list, so net money, the weekly target, the grid and the
+  // pie chart all count subscriptions without extra code.
+  const allTransactions = [...transactions, ...getSubscriptionCharges(subscriptions, todayString())]
+
+  // Adds one subscription. Returns false if it couldn't be saved to localStorage.
+  function addSubscription(subscription) {
+    const next = [...subscriptions, subscription]
+    setSubscriptions(next)
+    return saveSubscriptions(next)
+  }
+
+  // Ends a subscription today: past charges stay, no new ones are added.
+  function endSubscription(id) {
+    const next = subscriptions.map((sub) => (sub.id === id ? { ...sub, endDate: todayString() } : sub))
+    setSubscriptions(next)
+    return saveSubscriptions(next)
+  }
 
   // Saves the savings goal. goal = null removes it.
   // Returns false if it couldn't be saved to localStorage.
@@ -65,7 +89,7 @@ function App() {
             path="/"
             element={
               <Home
-                transactions={transactions}
+                transactions={allTransactions}
                 targets={targets}
                 savingsGoal={savingsGoal}
                 onAdd={addTransaction}
@@ -77,9 +101,12 @@ function App() {
             path="/transactions"
             element={
               <Transactions
-                transactions={transactions}
+                transactions={allTransactions}
+                subscriptions={subscriptions}
                 onAdd={addTransaction}
                 onDelete={deleteTransaction}
+                onAddSubscription={addSubscription}
+                onEndSubscription={endSubscription}
               />
             }
           />
@@ -87,7 +114,7 @@ function App() {
             path="/goals"
             element={
               <Goals
-                transactions={transactions}
+                transactions={allTransactions}
                 targets={targets}
                 onSetTarget={setTarget}
                 savingsGoal={savingsGoal}

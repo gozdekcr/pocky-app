@@ -9,6 +9,8 @@ function sortNewestFirst(list) {
 }
 
 // Transactions: every income and expense, with a delete button on each row.
+// Subscription charges show the subscription's name and have no delete button:
+// they are managed in the subscriptions list (ending the subscription).
 function TransactionList({ transactions, onDelete }) {
   const { t } = useTranslation()
   // The row that is asking "Delete this?" right now, or null.
@@ -19,6 +21,7 @@ function TransactionList({ transactions, onDelete }) {
   // The name shown on a row: the category of an expense or the source of an income.
   // Unknown values (e.g. old or broken data) fall back to a general name.
   function getName(item) {
+    if (item.subscriptionId) return item.name
     if (item.type === 'income') {
       return INCOME_SOURCES.includes(item.source)
         ? t(`incomeSources.${item.source}`)
@@ -53,7 +56,13 @@ function TransactionList({ transactions, onDelete }) {
         <ul className="transaction-list">
           {sortNewestFirst(transactions).map((item) => {
             const isIncome = item.type === 'income'
+            const isSubscription = Boolean(item.subscriptionId)
             const name = getName(item)
+            const kindKey = isSubscription
+              ? 'transactionList.subscription'
+              : isIncome
+                ? 'transactionList.income'
+                : 'transactionList.expense'
             const amount = t(isIncome ? 'transactionList.incomeAmount' : 'transactionList.expenseAmount', {
               amount: formatMoney(item.amount),
             })
@@ -65,13 +74,13 @@ function TransactionList({ transactions, onDelete }) {
                   <div className="transaction-text">
                     <p className="transaction-name">{name}</p>
                     <p className="muted transaction-meta">
-                      {t(isIncome ? 'transactionList.income' : 'transactionList.expense')} · {date}
+                      {t(kindKey)} · {date}
                     </p>
                   </div>
                   <p className={isIncome ? 'transaction-amount amount-income' : 'transaction-amount'}>
                     {amount}
                   </p>
-                  {confirmingId !== item.id && (
+                  {!isSubscription && confirmingId !== item.id && (
                     <button
                       type="button"
                       className="button-secondary"

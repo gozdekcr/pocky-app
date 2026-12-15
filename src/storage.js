@@ -105,3 +105,33 @@ export function loadTargets(periodId) {
 export function saveTargets(periodId, targets) {
   return writeJson(targetsKey(periodId), targets)
 }
+
+// Subscriptions: see subscriptions.js for what one looks like.
+const SUBSCRIPTIONS_KEY = 'pocky-subscriptions'
+
+function isValidSubscription(sub) {
+  return (
+    sub !== null &&
+    typeof sub === 'object' &&
+    typeof sub.id === 'string' &&
+    typeof sub.name === 'string' &&
+    typeof sub.amount === 'number' &&
+    sub.amount > 0 &&
+    (sub.period === 'monthly' || sub.period === 'yearly') &&
+    typeof sub.startDate === 'string' &&
+    /^\d{4}-\d{2}-\d{2}$/.test(sub.startDate)
+  )
+}
+
+export function loadSubscriptions() {
+  const data = readJson(SUBSCRIPTIONS_KEY)
+  if (!Array.isArray(data)) return []
+  // Skip broken entries instead of crashing; a missing end date means "still running".
+  return data
+    .filter(isValidSubscription)
+    .map((sub) => ({ ...sub, endDate: typeof sub.endDate === 'string' ? sub.endDate : null }))
+}
+
+export function saveSubscriptions(list) {
+  return writeJson(SUBSCRIPTIONS_KEY, list)
+}

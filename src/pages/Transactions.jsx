@@ -2,55 +2,77 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import IncomeForm from '../components/IncomeForm.jsx'
 import Modal from '../components/Modal.jsx'
+import SubscriptionForm from '../components/SubscriptionForm.jsx'
+import SubscriptionList from '../components/SubscriptionList.jsx'
 import TransactionList from '../components/TransactionList.jsx'
 import { formatDate, formatMoney } from '../format.js'
 
-// Subscriptions are added here in step 7.
-function Transactions({ transactions, onAdd, onDelete }) {
+// Income and subscriptions are added here (each in a modal), then the lists.
+function Transactions({ transactions, subscriptions, onAdd, onDelete, onAddSubscription, onEndSubscription }) {
   const { t } = useTranslation()
-  const [isIncomeOpen, setIsIncomeOpen] = useState(false)
-  // The last added income, for the message above the list: { amount, source, date, saved }
+  // Which modal is open: 'income', 'subscription' or null.
+  const [openForm, setOpenForm] = useState(null)
+  // The last added item, for the message above the lists:
+  // { kind: 'income', amount, source, date, saved } | { kind: 'subscription', name, saved }
   const [added, setAdded] = useState(null)
 
-  function handleIncomeDone(result) {
+  function open(form) {
+    setAdded(null)
+    setOpenForm(form)
+  }
+
+  function handleDone(result) {
     setAdded(result)
-    setIsIncomeOpen(false)
+    setOpenForm(null)
+  }
+
+  function addedText() {
+    if (added.kind === 'subscription') {
+      return added.saved ? t('subscriptions.success', { name: added.name }) : t('errors.saveFailed')
+    }
+    return added.saved
+      ? t('income.success', {
+          source: t(`incomeSources.${added.source}`),
+          amount: formatMoney(added.amount),
+          date: formatDate(added.date),
+        })
+      : t('income.errors.saveFailed')
   }
 
   return (
     <div className="stack">
       <div className="page-heading">
         <h1>{t('pages.transactions.title')}</h1>
-        <button
-          type="button"
-          className="button-primary"
-          aria-haspopup="dialog"
-          onClick={() => {
-            setAdded(null)
-            setIsIncomeOpen(true)
-          }}
-        >
-          {t('income.title')}
-        </button>
+        <div className="button-row">
+          <button type="button" className="button-primary" aria-haspopup="dialog" onClick={() => open('income')}>
+            {t('income.title')}
+          </button>
+          <button
+            type="button"
+            className="button-secondary"
+            aria-haspopup="dialog"
+            onClick={() => open('subscription')}
+          >
+            {t('subscriptions.title')}
+          </button>
+        </div>
       </div>
 
       {added && (
         <p className={added.saved ? 'message-success' : 'message-error'} role="status">
-          {added.saved
-            ? t('income.success', {
-                source: t(`incomeSources.${added.source}`),
-                amount: formatMoney(added.amount),
-                date: formatDate(added.date),
-              })
-            : t('income.errors.saveFailed')}
+          {addedText()}
         </p>
       )}
 
+      <SubscriptionList subscriptions={subscriptions} onEnd={onEndSubscription} />
       <TransactionList transactions={transactions} onDelete={onDelete} />
 
-      <Modal isOpen={isIncomeOpen} onClose={() => setIsIncomeOpen(false)} title={t('income.title')}>
-        {/* Only on the page while open, so every time it starts with an empty form */}
-        {isIncomeOpen && <IncomeForm onAdd={onAdd} onDone={handleIncomeDone} />}
+      {/* The forms are only on the page while open, so every time they start empty */}
+      <Modal isOpen={openForm === 'income'} onClose={() => setOpenForm(null)} title={t('income.title')}>
+        {openForm === 'income' && <IncomeForm onAdd={onAdd} onDone={handleDone} />}
+      </Modal>
+      <Modal isOpen={openForm === 'subscription'} onClose={() => setOpenForm(null)} title={t('subscriptions.title')}>
+        {openForm === 'subscription' && <SubscriptionForm onAdd={onAddSubscription} onDone={handleDone} />}
       </Modal>
     </div>
   )

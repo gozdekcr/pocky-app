@@ -147,7 +147,8 @@
     "confirmQuestion": "Delete this transaction? This can't be undone.",
     "confirmDelete": "Yes, delete",
     "cancel": "Cancel",
-    "deleted": "Transaction deleted."
+    "deleted": "Transaction deleted.",
+    "subscription": "Subscription"
   },
   "feedback": {
     "title": "Send feedback",
@@ -240,5 +241,42 @@
     "days_other": "If you buy this, your savings goal moves back by about {{count}} days.",
     "noGoal": "Set a savings goal first to see the delay.",
     "reached": "You've already reached your savings goal."
+  },
+  "subscriptions": {
+    "title": "Add subscription",
+    "listTitle": "Your subscriptions",
+    "empty": "No subscriptions yet. Add one once, and it shows up in your spending every period.",
+    "nameLabel": "Subscription name",
+    "namePlaceholder": "For example, Spotify",
+    "amountLabel": "Amount (TL)",
+    "amountPlaceholder": "For example, 59.99",
+    "periodLabel": "How often do you pay?",
+    "periods": {
+      "monthly": "Monthly",
+      "yearly": "Yearly"
+    },
+    "startLabel": "First payment date",
+    "startHint": "Later payments fall on this day every month or every year.",
+    "submit": "Add",
+    "success": "{{name}} added. Its payments show up under Bills and subscriptions.",
+    "amountPer": {
+      "monthly": "{{amount}} / month",
+      "yearly": "{{amount}} / year"
+    },
+    "next": "Next payment: {{date}}",
+    "endedOn": "Ended: {{date}}",
+    "end": "End subscription",
+    "endLabel": "End subscription: {{name}}",
+    "confirmQuestion": "End this subscription? Past payments stay in your records; no new ones are added.",
+    "confirmEnd": "Yes, end it",
+    "cancel": "Cancel",
+    "ended": "{{name}} has ended. No new payments will be added.",
+    "errors": {
+      "noName": "Enter the subscription name.",
+      "empty": "Enter the amount.",
+      "invalid": "Enter the amount as a number, like 59.99.",
+      "noDate": "Choose the first payment date.",
+      "futureDate": "The first payment date can't be after today."
+    }
   }
 }
