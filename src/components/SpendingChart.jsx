@@ -2,8 +2,9 @@ import { useTranslation } from 'react-i18next'
 import { Pie, PieChart, ResponsiveContainer, Tooltip } from 'recharts'
 import { CATEGORIES } from '../categories.js'
 import { formatMoney } from '../format.js'
+import Icon from './icons.jsx'
 
-// Pie chart of this month's expenses by category.
+// Donut chart of this month's expenses by category, with the total in the middle.
 function SpendingChart({ expenses }) {
   const { t } = useTranslation()
 
@@ -20,22 +21,31 @@ function SpendingChart({ expenses }) {
   const total = data.reduce((sum, entry) => sum + entry.value, 0)
 
   return (
-    <section className="card">
-      <h2>{t('chart.title')}</h2>
+    <section className="card spend-card">
+      <h2 className="card-title">
+        <Icon name="chart" className="title-icon" />
+        {t('chart.title')}
+      </h2>
 
       {data.length === 0 ? (
         <p className="muted">{t('chart.empty')}</p>
       ) : (
         <div className="chart-layout">
           <div className="chart">
-            <ResponsiveContainer width="100%" height={220}>
+            {/* The total in the hole of the donut; the list below says the same as text */}
+            <p className="chart-total" aria-hidden="true">
+              {formatMoney(total)}
+            </p>
+            <ResponsiveContainer width="100%" height={150}>
               <PieChart>
                 <Pie
                   data={data}
                   dataKey="value"
                   nameKey="name"
-                  outerRadius="90%"
-                  stroke="#FFFFFF"
+                  innerRadius="62%"
+                  outerRadius="95%"
+                  stroke="var(--color-surface)"
+                  strokeWidth={2}
                 />
                 <Tooltip formatter={(value, name) => [formatMoney(value), name]} />
               </PieChart>
@@ -49,7 +59,7 @@ function SpendingChart({ expenses }) {
                 <span className="chip-dot" style={{ background: entry.fill }} aria-hidden="true" />
                 <span className="chart-list-name">{entry.name}</span>
                 <span className="chart-list-amount">{formatMoney(entry.value)}</span>
-                <span className="muted">
+                <span className="muted chart-list-percent">
                   {t('percent', { value: Math.round((entry.value / total) * 100) })}
                 </span>
               </li>

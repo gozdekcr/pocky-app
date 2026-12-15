@@ -5,16 +5,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <!-- Fraunces only for page titles and the "Pocky" wordmark; everything else uses the system font -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600&display=swap"
       rel="stylesheet"
     />
+    <!-- Sets light / dark mode before the page is drawn, so it doesn't flash.
+         Saved choice first (src/theme.js), otherwise the device setting. -->
+    <script>
+      ;(function () {
+        var theme = null
+        try {
+          theme = localStorage.getItem('pocky-theme')
+        } catch (error) {}
+        if (theme !== 'light' && theme !== 'dark') {
+          theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        }
+        document.documentElement.dataset.theme = theme
+      })()
+    </script>
     <title>Pocky</title>
     <meta
       name="description"
       content="Öğrenciler için birikim uygulaması. Haftalık harcama hedefini koy, her haftanı bir karede gör."
     />
-    <meta name="theme-color" content="#4682B4" />
+    <meta name="theme-color" content="#FBF3EC" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
     <!-- Share preview (Open Graph). Shown when the link is shared on WhatsApp, X, LinkedIn... -->

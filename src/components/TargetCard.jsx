@@ -1,6 +1,7 @@
 import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../format.js'
+import Icon from './icons.jsx'
 import { TARGET_PERIOD, getCurrentPeriodKey, getPeriodSpending } from '../period.js'
 
 // Home: how much of the current period's target is spent.
@@ -14,7 +15,10 @@ function TargetCard({ transactions, targets }) {
   if (target === undefined) {
     return (
       <section className="card home-card">
-        <h2>{t(`${periodText}.title`)}</h2>
+        <h2 className="card-title">
+          <Icon name="calendar" className="title-icon" />
+          {t(`${periodText}.title`)}
+        </h2>
         <p className="muted">{t(`${periodText}.noTarget`)}</p>
         <div className="card-bottom">
           <Link to="/goals" className="link">
@@ -31,7 +35,10 @@ function TargetCard({ transactions, targets }) {
 
   return (
     <section className="card home-card">
-      <h2>{t(`${periodText}.title`)}</h2>
+      <h2 className="card-title">
+        <Icon name="calendar" className="title-icon" />
+        {t(`${periodText}.title`)}
+      </h2>
 
       {/* Screen readers get the full sentence; the "/" layout below is only visual */}
       <p className="visually-hidden">

@@ -13,7 +13,9 @@
   "header": {
     "feedback": "Send feedback",
     "switchLanguage": "Türkçeye geç",
-    "otherLanguage": "TR"
+    "otherLanguage": "TR",
+    "darkMode": "Switch to dark mode",
+    "lightMode": "Switch to light mode"
   },
   "pages": {
     "home": {
@@ -46,7 +48,8 @@
   },
   "home": {
     "netThisMonth": "Net this month",
-    "noIncomeNote": "Add your income to see your net amount here."
+    "noIncomeNote": "Add your income to see your net amount here.",
+    "heading": "Make peace with your money."
   },
   "quickAdd": {
     "title": "Quick add",
@@ -278,5 +281,10 @@
       "noDate": "Choose the first payment date.",
       "futureDate": "The first payment date can't be after today."
     }
+  },
+  "recent": {
+    "title": "Recent transactions",
+    "seeAll": "See all",
+    "empty": "No transactions yet. Add your first expense or income with quick add."
   }
 }

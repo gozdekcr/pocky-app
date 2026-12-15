@@ -1,34 +1,137 @@
-/* Colors from docs/design-rules.md (light mode). Dark mode is added in step 7. */
+/* Colors from docs/design-rules.md. Light mode here, dark mode below.
+   index.html sets data-theme="light" or "dark" on <html> (src/theme.js changes it). */
 :root {
-  --color-bg: #FFFAFA;
-  --color-surface: #FFFFFF;
-  --color-text: #000000;
-  --color-text-secondary: #36648B;
-  /* Primary blue: backgrounds of buttons, active nav, progress bars */
-  --color-primary: #4682B4;
-  /* Blue used as text on light backgrounds (links, success messages).
-     #4682B4 is too light for small text (about 4.1:1), so the darker #36648B is used (about 6:1). */
-  --color-primary-text: #36648B;
+  --color-bg: #FBF3EC; /* cream */
+  --color-surface: #FFFDFA;
+  --color-text: #1B2733;
+  --color-text-secondary: #4D6277;
+  /* Navy: backgrounds of primary buttons, the active menu item, progress bars */
+  --color-primary: #183E64;
+  /* Navy used as text (links, success messages) */
+  --color-primary-text: #183E64;
   --color-on-primary: #FFFFFF; /* always bold */
-  --color-border: #ADD8E6;
+  /* Red button (the main "add" action). Not for errors. */
+  --color-accent: #84333A;
+  --color-on-accent: #FFFFFF;
+  /* Dividers, card edges, progress track: soft blue */
+  --color-border: #C7D8E5;
+  /* Edges of inputs, chips and secondary buttons: darker, so they can be seen (3:1) */
+  --color-control-border: #6F89A2;
   --color-error: #DB0007;
+  /* Decoration only, never text: soft blue, pink, sparkles */
+  --color-soft-blue: #C7D8E5;
+  --color-pink: #F9D6CD;
+  --color-sparkle: #183E64;
+
+  /* Navy cards (balance, quick add title): navy in both modes */
+  --color-hero: #183E64;
+  --color-on-hero: #FFFFFF;
+  --color-hero-sparkle: #F9D6CD; /* pink sparkle on the navy card, both modes */
+  /* Quick add button while locked ("Enter an amount") */
+  --color-disabled-bg: #F9D6CD;
+  --color-disabled-text: #1B2733;
 
   /* Target history grid */
-  --grid-under: #4682B4;
-  --grid-over: #C0C0C0;
-  --grid-empty: #ADD8E6;
-  --grid-current: #4682B4;
+  --grid-under: #183E64;
+  --grid-over: #B5ACA3;
+  --grid-empty: #C7D8E5;
+  --grid-current: #183E64;
 
-  --radius: 16px;
+  /* Chart colors, one per category (categories.js) */
+  --cat-food: #183E64;
+  --cat-transport: #6F98BF;
+  --cat-shopping: #84333A;
+  --cat-entertainment: #E39A8C;
+  --cat-bills: #C9963E;
+  --cat-education: #7F9C83;
+  --cat-other: #B8B0A8;
+
+  /* Savings jar drawing */
+  --jar-glass: #E6EFF6; /* light blue glass */
+  --jar-shine: #FFFFFF;
+  --jar-edge: #6F89A2;
+  --jar-lid: #183E64;
+  --jar-lid-band: #3B648C;
+  --jar-ribbon: #84333A;
+  --jar-tag: #FBF3EC;
+  --jar-coin: #E2B65C; /* gold */
+  --jar-coin-edge: #B88A2E;
+
+  /* Quick add tabs: the one not chosen */
+  --color-tab: #EFE7E0;
+
+  /* Background blobs (soft blue), see body */
+  --blob-color: #C7D8E5;
+
+  --radius: 20px;
   --tap-size: 44px;
   --nav-height: 64px;
   --header-height: 64px;
 
-  font-family: 'Nunito', sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  /* Only for page titles (h1) and the "Pocky" wordmark */
+  --font-display: 'Fraunces', Georgia, serif;
+
+  color-scheme: light;
+  font-family: var(--font-body);
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-text);
   background-color: var(--color-bg);
+}
+
+/* Dark mode: same roles, dark variants from docs/design-rules.md */
+:root[data-theme='dark'] {
+  --color-bg: #0F1E2E;
+  --color-surface: #172B40;
+  --color-text: #FBF3EC;
+  --color-text-secondary: #B5C6D6;
+  --color-primary: #C7D8E5;
+  --color-primary-text: #C7D8E5;
+  --color-on-primary: #0F1E2E;
+  --color-accent: #A8474F;
+  --color-on-accent: #FFFFFF;
+  --color-border: #2E4A66;
+  --color-control-border: #5C7A96;
+  --color-error: #FF8A80;
+  --color-soft-blue: #2E4A66;
+  --color-pink: #6B4A47;
+  --color-sparkle: #F9D6CD;
+
+  --color-hero: #183E64;
+  --color-on-hero: #FFFFFF;
+  --color-disabled-bg: #6B4A47;
+  --color-disabled-text: #FBF3EC;
+
+  --grid-under: #C7D8E5;
+  --grid-over: #4A5560;
+  --grid-empty: #2E4A66;
+  --grid-current: #C7D8E5;
+
+  --cat-food: #C7D8E5;
+  --cat-transport: #6F98BF;
+  --cat-shopping: #E07A82;
+  --cat-entertainment: #F2B8AC;
+  --cat-bills: #D9AE5F;
+  --cat-education: #A3C0A6;
+  --cat-other: #8F8780;
+
+  --jar-glass: #22394F;
+  --jar-shine: #4F6B85;
+  --jar-edge: #9DB8CF;
+  --jar-lid: #C7D8E5;
+  --jar-lid-band: #8FAAC2;
+  --jar-ribbon: #E07A82;
+  --jar-tag: #FBF3EC;
+  --jar-coin: #E2B65C;
+  --jar-coin-edge: #8F6A22;
+
+  --color-tab: #22394F;
+
+  --blob-color: #16304A;
+
+  /* Dark date pickers and scrollbars */
+  color-scheme: dark;
 }
 
 *,
@@ -37,15 +140,21 @@
   box-sizing: border-box;
 }
 
+/* A few big soft blue blobs in the corners, like the reference design.
+   Drawn as SVG shapes in masks, so the color comes from --blob-color (light / dark mode). */
+/* The page color is painted by <html> (:root), not here: a body color would cover the blobs. */
 body {
   margin: 0;
+  position: relative;
+  min-height: 100vh;
   min-width: 320px;
   overflow-x: hidden;
 }
 
 h1 {
-  font-size: 1.75rem;
-  font-weight: 700;
+  font-family: var(--font-display);
+  font-size: 1.875rem;
+  font-weight: 600;
   margin: 0 0 8px;
 }
 
@@ -68,7 +177,7 @@ button {
 .button-secondary {
   min-height: var(--tap-size);
   padding: 0 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-text);
@@ -89,17 +198,17 @@ html {
   scroll-padding-top: calc(var(--header-height) + 16px);
 }
 
-/* Header: one row that stays at the top while scrolling */
+/* Header: one row that stays at the top while scrolling. Same cream as the page. */
 .header {
   position: sticky;
   top: 0;
   z-index: 20;
-  background: var(--color-surface);
+  background: var(--color-bg);
   border-bottom: 1px solid var(--color-border);
 }
 
 .header-bar {
-  max-width: 960px;
+  max-width: 1400px;
   min-height: var(--header-height);
   margin: 0 auto;
   padding: 10px 16px;
@@ -108,26 +217,30 @@ html {
   gap: 16px;
 }
 
-/* Logo + "Pocky", links to Home */
+/* "Pocky" wordmark + one sparkle, links to Home */
 .brand {
   min-height: var(--tap-size);
   display: inline-flex;
-  align-items: center;
-  gap: 8px;
+  align-items: flex-start;
+  gap: 2px;
   flex-shrink: 0;
   text-decoration: none;
 }
 
-.brand-logo {
-  width: 30px;
-  height: 30px;
+/* 28px: large text, navy on cream is about 10:1 */
+.app-name {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: var(--tap-size);
+  color: var(--color-primary-text);
 }
 
-/* 22px bold counts as large text, so #4682B4 has enough contrast here */
-.app-name {
-  font-size: 1.375rem;
-  font-weight: 700;
-  color: var(--color-primary);
+.sparkle {
+  width: 14px;
+  height: 14px;
+  margin-top: 6px;
+  fill: var(--color-sparkle);
 }
 
 .header-actions {
@@ -138,41 +251,68 @@ html {
   margin-left: auto;
 }
 
-/* "Send feedback": a regular secondary button with an envelope before the text */
-.header-feedback {
+/* Small round buttons with only an icon (feedback, light / dark mode) */
+.icon-button {
+  width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  border: 1px solid var(--color-control-border);
+  border-radius: 50%;
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.icon-button:hover {
+  border-color: var(--color-primary);
+}
+
+.icon-button:active {
+  transform: scale(0.95);
+}
+
+.language-button {
+  padding: 0 14px;
 }
 
 .button-icon {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
   flex-shrink: 0;
 }
 
-/* Navigation (in the header row on wide screens) */
+/* Navigation (in the header row on wide screens): icon + label, active item is a navy pill */
 .nav {
   flex: 1;
   min-width: 0;
   display: flex;
+  justify-content: center;
   gap: 4px;
 }
 
 .nav-link {
   min-height: var(--tap-size);
-  padding: 0 12px;
+  padding: 0 14px;
   display: flex;
   align-items: center;
+  gap: 8px;
   border-radius: 999px;
-  color: var(--color-text-secondary);
+  color: var(--color-text);
   text-decoration: none;
-  font-weight: 700;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.nav-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
 }
 
 .nav-link:hover {
-  color: var(--color-primary-text);
+  background: var(--color-soft-blue);
 }
 
 .nav-link.active {
@@ -180,11 +320,27 @@ html {
   color: var(--color-on-primary);
 }
 
+/* Between phone and desktop the row is tight: the menu keeps its labels, drops the icons */
+@media (min-width: 641px) and (max-width: 960px) {
+  .nav-icon {
+    display: none;
+  }
+
+  .nav-link {
+    padding: 0 10px;
+  }
+}
+
 /* Page content */
 .page {
   max-width: 960px;
   margin: 0 auto;
   padding: 24px 16px;
+}
+
+/* Home: three columns, as wide as the header */
+.page-wide {
+  max-width: 1400px;
 }
 
 /* Shared pieces */
@@ -206,6 +362,7 @@ h2 {
 
 .card {
   background: var(--color-surface);
+  border: 2px solid var(--color-border);
   border-radius: var(--radius);
   padding: 20px;
 }
@@ -221,7 +378,7 @@ h2 {
   min-height: var(--tap-size);
   padding: 0 16px;
   margin-bottom: 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -255,14 +412,48 @@ h2 {
   transform: scale(0.97);
 }
 
+/* Red button: the main "add" action (quick add). Errors are never this color. */
+.button-accent {
+  min-height: var(--tap-size);
+  padding: 0 24px;
+  border: none;
+  border-radius: 999px;
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
+
+.button-accent:hover {
+  opacity: 0.9;
+}
+
+.button-accent:active {
+  transform: scale(0.97);
+}
+
 .message-error,
 .message-success {
   margin: 12px 0 0;
   font-weight: 600;
 }
 
+/* Errors: red text with a warning sign in front, so they never look like a red button */
 .message-error {
+  display: flex;
+  align-items: flex-start;
+  gap: 6px;
   color: var(--color-error);
+}
+
+/* The warning sign is drawn with the text color (mask + currentColor) */
+.message-error::before {
+  content: '';
+  flex: 0 0 18px;
+  height: 18px;
+  margin-top: 2px;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.5M12 17.2h.01'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10.3 3.9 2.4 17.6A2 2 0 0 0 4.1 20.6h15.8a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0Z'/%3E%3Cpath d='M12 9.5v4.5M12 17.2h.01'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
 .message-success {
@@ -283,7 +474,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: 999px;
   background: var(--color-surface);
   color: var(--color-text);
@@ -314,20 +505,6 @@ h2 {
   gap: 24px;
 }
 
-.summary-label {
-  margin: 0;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
-.summary-amount {
-  margin: 0 0 4px;
-  font-size: 2.5rem;
-  font-weight: 700;
-  line-height: 1.2;
-  overflow-wrap: anywhere;
-}
-
 /* Pie chart with the list next to it (below it on mobile) */
 .chart-layout {
   display: flex;
@@ -336,8 +513,30 @@ h2 {
 }
 
 .chart {
-  flex: 1;
+  position: relative;
+  flex: 0 0 150px;
   min-width: 0;
+}
+
+/* The total in the hole of the donut */
+.chart-total {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 40px;
+  text-align: center;
+  font-weight: 700;
+  font-size: 0.9375rem;
+  line-height: 1.2;
+  pointer-events: none;
+}
+
+.chart-list-percent {
+  min-width: 3ch;
+  text-align: right;
 }
 
 .chart-list {
@@ -365,6 +564,7 @@ h2 {
 
 .chart-list-amount {
   font-weight: 700;
+  white-space: nowrap;
 }
 
 .card-subtitle {
@@ -587,14 +787,6 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-/* Home layout (pages/Home.jsx).
-   Mobile: one column in the order of the HTML: net, quick add, cards, grid, chart. */
-.home-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: 24px;
-}
-
 /* Two cards side by side on desktop, with the same height (Home and Goals).
    Grid rows stretch their items by default, so both cards get the taller one's height. */
 .card-pair {
@@ -605,52 +797,6 @@ h2 {
 @media (min-width: 900px) {
   .card-pair {
     grid-template-columns: 1fr 1fr;
-  }
-}
-
-/* Quick add and "What if I buy it?" one under the other */
-.home-side {
-  display: grid;
-  gap: 24px;
-}
-
-/* Desktop: wide left column + narrow right column with quick add */
-@media (min-width: 900px) {
-  .home-layout {
-    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
-    grid-template-areas:
-      'net   side'
-      'cards side'
-      'grid  side'
-      'chart side';
-    /* The last row takes the extra height, so the rows above stay compact */
-    grid-template-rows: auto auto auto 1fr;
-    align-items: start;
-  }
-
-  .home-net {
-    grid-area: net;
-  }
-
-  .home-cards {
-    grid-area: cards;
-  }
-
-  .home-grid {
-    grid-area: grid;
-  }
-
-  .home-chart {
-    grid-area: chart;
-  }
-
-  /* Quick add sits at the top of the right column (it doesn't follow the scroll) */
-  .home-side {
-    grid-area: side;
-  }
-
-  .summary-amount {
-    font-size: 3rem;
   }
 }
 
@@ -665,18 +811,55 @@ h2 {
   padding-top: 16px;
 }
 
-/* Savings jar card */
-.jar-summary {
-  display: flex;
+/* Savings jar card: everything centered, the jar big in the middle */
+.jar-card {
   align-items: center;
-  gap: 16px;
-  margin-bottom: 12px;
+  text-align: center;
+}
+
+.jar-card .card-title {
+  align-self: stretch;
+  text-align: left;
 }
 
 .jar {
-  flex-shrink: 0;
-  width: 72px;
+  display: block;
+  width: 120px;
   height: auto;
+  margin: 16px auto;
+}
+
+.jar-progress {
+  align-self: stretch;
+  margin: 12px 0 0;
+}
+
+.jar-date {
+  margin: 4px 0 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+}
+
+/* "Add money" and "Edit goal": side by side, same width, never wrapped */
+.jar-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* Same starting width, so they grow to the same size side by side.
+   If the card is too narrow for both texts, they go one under the other instead of overflowing. */
+.jar-button {
+  flex: 1 1 110px;
+  padding: 0 10px;
+  font-size: 0.9375rem;
+  white-space: nowrap;
+}
+
+.jar-card .card-bottom {
+  align-self: stretch;
 }
 
 /* The coins rise smoothly when money is added */
@@ -691,8 +874,8 @@ h2 {
 }
 
 .jar-percent {
-  margin: 0;
-  font-size: 2rem;
+  margin: 4px 0 0;
+  font-size: 2.5rem;
   font-weight: 700;
   line-height: 1.2;
 }
@@ -703,29 +886,25 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-/* Quick add: "Expense | Income" tabs */
+/* Quick add: "Expense | Income" tabs. Two pills: the chosen one navy, the other light. */
 .segmented {
   display: flex;
-  gap: 4px;
-  padding: 4px;
+  gap: 8px;
   margin-bottom: 16px;
-  border-radius: 999px;
-  background: var(--color-bg);
-  border: 1px solid var(--color-border);
 }
 
 .segmented-option {
   flex: 1;
-  min-height: 40px;
+  min-height: var(--tap-size);
   border: none;
   border-radius: 999px;
-  background: transparent;
-  color: var(--color-text-secondary);
+  background: var(--color-tab);
+  color: var(--color-text);
   font-weight: 700;
 }
 
 .segmented-option:hover {
-  color: var(--color-primary-text);
+  box-shadow: inset 0 0 0 2px var(--color-control-border);
 }
 
 .segmented-option[aria-pressed='true'] {
@@ -743,7 +922,7 @@ h2 {
   width: 100%;
   min-height: 64px;
   padding: 0 56px 0 16px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -778,7 +957,11 @@ h2 {
   flex-shrink: 0;
 }
 
-/* Quick add: "Today, 15 Dec" row that opens the date picker */
+/* Quick add: "Today, 15 Dec" row that opens the date picker, with a ⌄ on the right */
+.date-chevron {
+  margin-left: auto;
+}
+
 .date-row {
   width: 100%;
   min-height: var(--tap-size);
@@ -787,7 +970,7 @@ h2 {
   display: flex;
   align-items: center;
   gap: 10px;
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-control-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -804,10 +987,10 @@ h2 {
   width: 100%;
 }
 
-.button-primary.quick-add-submit:disabled {
+.button-accent.quick-add-submit:disabled {
   transform: none;
-  background: var(--color-border);
-  color: var(--color-text-secondary);
+  background: var(--color-disabled-bg);
+  color: var(--color-disabled-text);
   opacity: 1;
   cursor: not-allowed;
 }
@@ -873,23 +1056,6 @@ h2 {
   cursor: wait;
 }
 
-/* Where the header row is too tight for the full feedback text, only the envelope shows:
-   on small tablets (menu still in the header) and on small phones. */
-@media (min-width: 641px) and (max-width: 1000px), (max-width: 440px) {
-  .header-feedback {
-    padding: 0 12px;
-  }
-
-  .header-feedback-label {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-}
-
 /* Mobile: the menu moves to a fixed bar at the bottom of the screen */
 @media (max-width: 640px) {
   .nav {
@@ -905,13 +1071,28 @@ h2 {
     border-top: 1px solid var(--color-border);
   }
 
+  .nav {
+    justify-content: stretch;
+  }
+
+  /* Icon above the label */
   .nav-link {
     flex: 1;
     min-width: 0;
-    padding: 0 4px;
+    padding: 2px 4px;
+    flex-direction: column;
     justify-content: center;
+    gap: 2px;
+    border-radius: 12px;
     font-size: 0.75rem;
+    line-height: 1.2;
     text-align: center;
+  }
+
+  .nav-link span {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .chart-layout {
@@ -939,4 +1120,377 @@ h2 {
 .what-if-days {
   margin: 0 0 4px;
   font-weight: 700;
+}
+
+/* Pie chart: the lines between slices have the card color, in light and dark mode */
+.chart .recharts-sector {
+  stroke: var(--color-surface);
+}
+
+/* Background blobs: three shapes behind everything (top left, top right, bottom right) */
+body::before,
+body::after,
+#root::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 420px;
+  height: 360px;
+  background: var(--blob-color);
+  pointer-events: none;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 360'%3E%3Cpath d='M58 22C138-20 262 8 330 62s96 150 46 212-170 92-262 64S-12 238 4 152 -22 64 58 22Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 420 360'%3E%3Cpath d='M58 22C138-20 262 8 330 62s96 150 46 212-170 92-262 64S-12 238 4 152 -22 64 58 22Z'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+body::before {
+  top: 40px;
+  left: -260px;
+}
+
+body::after {
+  bottom: -120px;
+  right: -220px;
+  transform: rotate(160deg);
+}
+
+/* The page sits above the blobs */
+#root {
+  position: relative;
+  z-index: 0;
+}
+
+#root::before {
+  top: 90px;
+  right: -300px;
+  transform: rotate(70deg);
+}
+
+/* ---------- Home (pages/Home.jsx), like docs/design/reference-home.png ---------- */
+
+/* Big heading above the balance banner (Fraunces, like all h1) */
+.home-heading {
+  margin: 8px 0 0;
+  font-size: 2.75rem;
+  line-height: 1.1;
+}
+
+/* Card titles with a small icon in front */
+.card-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.title-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+.card-title-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.card-title-row h2 {
+  margin: 0;
+}
+
+/* "See all": small and on one line, next to the card title */
+.see-all {
+  flex-shrink: 0;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.link-icon {
+  width: 16px;
+  height: 16px;
+  margin-left: 4px;
+}
+
+/* Navy title band on top of a card (quick add), with a wavy bottom edge.
+   The negative margin covers the card's padding and its 2px edge. */
+.card-band {
+  position: relative;
+  margin: -22px -22px 28px;
+  padding: 18px 22px 10px;
+  border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--color-hero);
+  color: var(--color-on-hero);
+}
+
+.card-band h2 {
+  margin: 0;
+}
+
+.band-wave {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  width: 100%;
+  height: 16px;
+  margin-top: -1px;
+  fill: var(--color-hero);
+}
+
+/* Balance: a wide, short navy banner. The navy is an SVG shape behind the text
+   (tilted top edge), so the section itself has no background. */
+.balance-card {
+  position: relative;
+  padding: 26px 28px 20px;
+  color: var(--color-on-hero);
+}
+
+.balance-shape {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  fill: var(--color-hero);
+}
+
+.balance-label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 600;
+}
+
+.balance-amount {
+  margin: 2px 0 0;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+}
+
+.balance-note {
+  margin: 4px 0 0;
+}
+
+.balance-deco {
+  position: absolute;
+  top: 26px;
+  right: 24px;
+  width: 96px;
+  height: 32px;
+}
+
+.balance-squiggle {
+  fill: none;
+  stroke: var(--color-on-hero);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  opacity: 0.8;
+}
+
+.balance-sparkle {
+  fill: var(--color-hero-sparkle);
+}
+
+/* The balance needs its own stacking context, so the shape (z-index -1) stays behind the text */
+.home-net {
+  isolation: isolate;
+}
+
+/* Savings jar: the drawing takes the card's extra height, so there is never an empty gap */
+.jar-stage {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  min-height: 0;
+}
+
+.jar-stage .jar {
+  width: min(210px, 100%);
+  margin: 12px auto;
+}
+
+/* Donut card: the chart is centered in any extra height */
+.spend-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.spend-card .chart-layout {
+  flex: 1;
+}
+
+/* Target history band at the bottom: soft blue, text on the left, squares on the right */
+.grid-band {
+  padding: 24px 28px;
+  border-radius: var(--radius);
+  background: var(--color-soft-blue);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0 32px;
+}
+
+.grid-band .grid {
+  max-width: 420px;
+}
+
+/* On the soft blue band, weeks without a target are light squares (an outline would not show) */
+.grid-band .square-empty {
+  background: var(--color-surface);
+  border-color: transparent;
+}
+
+/* Recent transactions */
+.recent-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.recent-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.recent-item:last-child {
+  border-bottom: none;
+}
+
+.recent-icon {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-soft-blue);
+  color: var(--color-text);
+}
+
+.recent-text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.recent-name {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.recent-date {
+  font-size: 0.875rem;
+}
+
+.recent-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* Layout. Mobile: one column. The column wrappers step aside (display: contents),
+   so "order" can put each card in its place. */
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.home-left,
+.home-side {
+  display: contents;
+}
+
+.home-heading { order: 1; }
+.home-net { order: 2; }
+.home-quick { order: 3; }
+.home-whatif { order: 4; }
+.home-target { order: 5; }
+.home-jar { order: 6; }
+.home-spend { order: 7; }
+.home-band { order: 8; }
+.home-recent { order: 9; }
+
+/* The jar wrapper passes its height on, so the jar card fills the grid cell */
+.home-jar,
+.home-spend {
+  display: flex;
+  flex-direction: column;
+}
+
+.home-jar > .card,
+.home-spend > .card {
+  flex: 1;
+}
+
+/* Desktop: heading on top, left column + jar side by side, the grid band below them,
+   the right column next to all of it */
+@media (min-width: 900px) {
+  .home-layout {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(300px, 1.2fr);
+    grid-template-areas:
+      'heading heading side'
+      'left    jar     side'
+      'band    band    side'
+      '.       .       side';
+    /* The empty last row takes any extra height of the right column */
+    grid-template-rows: auto auto auto 1fr;
+  }
+
+  .home-heading { grid-area: heading; }
+  .home-jar { grid-area: jar; }
+  .home-band { grid-area: band; }
+
+  /* The left column is a stack; its last card (donut) takes any extra height,
+     so the left column and the jar end on the same line without empty gaps */
+  .home-left {
+    grid-area: left;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+  .home-spend {
+    flex: 1;
+  }
+
+  .home-side {
+    grid-area: side;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+  }
+
+}
+
+@media (min-width: 1200px) {
+  .balance-amount {
+    font-size: 3.25rem;
+  }
+
+  /* Grid band: text on the left, the squares and legend on the right */
+  .grid-band {
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      'title   squares'
+      'sub     squares'
+      'detail  squares'
+      'summary legend';
+    align-items: start;
+  }
+
+  .grid-band .grid-title { grid-area: title; }
+  .grid-band .grid-subtitle { grid-area: sub; }
+  .grid-band .grid-detail { grid-area: detail; margin-top: 0; }
+  .grid-band .grid-summary { grid-area: summary; }
+  .grid-band .grid { grid-area: squares; width: 420px; }
+  .grid-band .legend { grid-area: legend; margin: 12px 0 0; }
 }

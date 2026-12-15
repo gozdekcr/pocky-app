@@ -1,12 +1,7 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
-import { CATEGORIES, INCOME_SOURCES } from '../categories.js'
 import { formatDate, formatMoney } from '../format.js'
-
-// Newest date first. Same day: the one added last comes first (ids start with the time).
-function sortNewestFirst(list) {
-  return [...list].sort((a, b) => b.date.localeCompare(a.date) || String(b.id).localeCompare(String(a.id)))
-}
+import { getTransactionName, sortNewestFirst } from '../transactions.js'
 
 // Transactions: every income and expense, with a delete button on each row.
 // Subscription charges show the subscription's name and have no delete button:
@@ -17,19 +12,6 @@ function TransactionList({ transactions, onDelete }) {
   const [confirmingId, setConfirmingId] = useState(null)
   // Translation key of the last delete result: deleted or save failed.
   const [messageKey, setMessageKey] = useState('')
-
-  // The name shown on a row: the category of an expense or the source of an income.
-  // Unknown values (e.g. old or broken data) fall back to a general name.
-  function getName(item) {
-    if (item.subscriptionId) return item.name
-    if (item.type === 'income') {
-      return INCOME_SOURCES.includes(item.source)
-        ? t(`incomeSources.${item.source}`)
-        : t('transactionList.income')
-    }
-    const known = CATEGORIES.some((category) => category.key === item.category)
-    return t(`categories.${known ? item.category : 'other'}`)
-  }
 
   function handleDelete(id) {
     const saved = onDelete(id)
@@ -57,7 +39,7 @@ function TransactionList({ transactions, onDelete }) {
           {sortNewestFirst(transactions).map((item) => {
             const isIncome = item.type === 'income'
             const isSubscription = Boolean(item.subscriptionId)
-            const name = getName(item)
+            const name = getTransactionName(item, t)
             const kindKey = isSubscription
               ? 'transactionList.subscription'
               : isIncome

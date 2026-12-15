@@ -1,21 +1,23 @@
 import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { daysUntil, formatDate, formatMoney, parseAmount } from '../format.js'
+import Icon from './icons.jsx'
 import Modal from './Modal.jsx'
 import SavingsGoalForm from './SavingsGoalForm.jsx'
 
-// The glass jar, in SVG units: a short neck, round shoulders, straight sides, a flat bottom.
-const JAR_PATH = 'M30 20V27Q14 31 14 48V114Q14 128 28 128H72Q86 128 86 114V48Q86 31 70 27V20Z'
-const FILL_TOP = 22 // the coins reach the neck when the goal is reached
-const FILL_BOTTOM = 128
+// The glass jar, in SVG units (120 × 150): a short neck, round shoulders,
+// straight sides, a flat bottom. Like the jar in docs/design/reference-home.png.
+const JAR_PATH = 'M38 30V36Q16 42 16 64V128Q16 144 32 144H88Q104 144 104 128V64Q104 42 82 36V30Z'
+const FILL_TOP = 32 // the coins reach the neck when the goal is reached
+const FILL_BOTTOM = 144
 const FILL_HEIGHT = FILL_BOTTOM - FILL_TOP
 
 // A pile of coins that fills the whole jar: rows of flat coins, every other row shifted.
 const COINS = []
 for (let row = 0; ; row++) {
-  const cy = FILL_BOTTOM - 4 - row * 7
-  if (cy - 4 < FILL_TOP) break
-  for (let cx = row % 2 === 0 ? 20 : 29; cx <= 80; cx += 18) {
+  const cy = FILL_BOTTOM - 5 - row * 8
+  if (cy - 5 < FILL_TOP) break
+  for (let cx = row % 2 === 0 ? 24 : 35; cx <= 98; cx += 22) {
     COINS.push({ key: `${row}-${cx}`, cx, cy })
   }
 }
@@ -25,6 +27,7 @@ const MIN_VISIBLE = 0.08
 
 // The drawing. "filled" is 0–1. The pile is pushed down by the empty part,
 // and the jar shape cuts off everything outside it, so it looks like it fills up.
+// Colors are CSS variables (index.css), so the jar follows light / dark mode.
 // Hidden from screen readers: the same numbers are written as text next to it.
 function JarDrawing({ filled }) {
   // useId gives something like ":r1:"; only letters and numbers are safe in url(#...).
@@ -33,38 +36,64 @@ function JarDrawing({ filled }) {
   const pileOffset = FILL_HEIGHT * (1 - shown)
 
   return (
-    <svg className="jar" viewBox="0 0 100 132" aria-hidden="true" focusable="false">
+    <svg className="jar" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
       <defs>
         <clipPath id={clipId}>
           <path d={JAR_PATH} />
         </clipPath>
       </defs>
 
-      {/* empty glass */}
-      <path d={JAR_PATH} fill="#FFFFFF" />
+      {/* light blue glass */}
+      <path d={JAR_PATH} style={{ fill: 'var(--jar-glass)' }} />
 
       {/* the coins, cut to the jar shape */}
       <g clipPath={`url(#${clipId})`}>
         <g className="jar-coins" style={{ transform: `translateY(${pileOffset}px)` }}>
-          <rect x="0" y={FILL_TOP} width="100" height={FILL_HEIGHT} fill="#ADD8E6" />
           {COINS.map((coin) => (
             <ellipse
               key={coin.key}
               cx={coin.cx}
               cy={coin.cy}
-              rx="9"
-              ry="4"
-              fill="#4682B4"
-              stroke="#36648B"
+              rx="11"
+              ry="5"
+              style={{ fill: 'var(--jar-coin)', stroke: 'var(--jar-coin-edge)' }}
               strokeWidth="1.5"
             />
           ))}
         </g>
       </g>
 
-      {/* glass outline and lid */}
-      <path d={JAR_PATH} fill="none" stroke="#4682B4" strokeWidth="4" strokeLinejoin="round" />
-      <rect x="24" y="6" width="52" height="14" rx="4" fill="#4682B4" />
+      {/* shine on the glass, then the glass outline */}
+      <path d="M26 70V120" style={{ stroke: 'var(--jar-shine)' }} strokeWidth="4" strokeLinecap="round" />
+      <path d={JAR_PATH} fill="none" style={{ stroke: 'var(--jar-edge)' }} strokeWidth="3" strokeLinejoin="round" />
+
+      {/* lid with a lighter band */}
+      <rect x="32" y="4" width="56" height="18" rx="5" style={{ fill: 'var(--jar-lid)' }} />
+      <rect x="30" y="20" width="60" height="9" rx="3" style={{ fill: 'var(--jar-lid-band)' }} />
+
+      {/* ribbon around the neck, a bow, and a little tag on a string */}
+      <path d="M38 33H82" style={{ stroke: 'var(--jar-ribbon)' }} strokeWidth="4" strokeLinecap="round" />
+      <path
+        d="M80 33Q70 22 76 20Q82 20 80 33Q90 22 95 26Q98 32 80 33M80 33L74 46M80 33L88 45"
+        fill="none"
+        style={{ stroke: 'var(--jar-ribbon)' }}
+        strokeWidth="3"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+      <path d="M88 45Q92 52 92 58" fill="none" style={{ stroke: 'var(--jar-edge)' }} strokeWidth="1.5" />
+      <g transform="rotate(-12 100 70)">
+        <rect
+          x="84"
+          y="56"
+          width="30"
+          height="24"
+          rx="4"
+          style={{ fill: 'var(--jar-tag)', stroke: 'var(--jar-edge)' }}
+          strokeWidth="1.5"
+        />
+        <circle cx="91" cy="62" r="2" style={{ fill: 'var(--jar-edge)' }} />
+      </g>
     </svg>
   )
 }
@@ -173,14 +202,15 @@ function SavingsJar({ goal, onSaveGoal }) {
 
   if (goal === null) {
     return (
-      <section className="card home-card">
-        <h2>{t('savingsGoal.cardTitle')}</h2>
-        <div className="jar-summary">
-          <JarDrawing filled={0} />
-          <p className="muted">{t('savingsGoal.noGoal')}</p>
-        </div>
+      <section className="card home-card jar-card">
+        <h2 className="card-title">
+          <Icon name="goals" className="title-icon" />
+          {t('savingsGoal.cardTitle')}
+        </h2>
+        <JarDrawing filled={0} />
+        <p className="muted">{t('savingsGoal.noGoal')}</p>
         <div className="card-bottom">
-          <button type="button" className="button-primary" aria-haspopup="dialog" onClick={openEdit}>
+          <button type="button" className="button-primary jar-button" aria-haspopup="dialog" onClick={openEdit}>
             {t('savingsGoal.setGoalLink')}
           </button>
           {noticeLine}
@@ -217,34 +247,45 @@ function SavingsJar({ goal, onSaveGoal }) {
   }
 
   return (
-    <section className="card home-card">
-      <h2>{t('savingsGoal.cardTitle')}</h2>
+    <section className="card home-card jar-card">
+      <h2 className="card-title">
+        <Icon name="goals" className="title-icon" />
+        {t('savingsGoal.cardTitle')}
+      </h2>
       <p className="goal-name">{goal.name}</p>
 
-      {/* Jar on the left, the numbers next to it */}
-      <div className="jar-summary">
+      {/* Centered, top to bottom: percent, amounts, bar, the jar, dates */}
+      <p className="jar-percent">{t('percent', { value: percent })}</p>
+      <p className="jar-amounts">
+        {t('savingsGoal.savedOf', {
+          saved: formatMoney(goal.savedAmount),
+          target: formatMoney(goal.targetAmount),
+        })}
+      </p>
+      {/* The bar repeats the percent above, so screen readers can skip it */}
+      <div className="progress jar-progress" aria-hidden="true">
+        <div className="progress-fill" style={{ width: `${percent}%` }} />
+      </div>
+
+      {/* Takes any extra height of the card, so the card never has an empty gap */}
+      <div className="jar-stage">
         <JarDrawing filled={filled} />
-        <div>
-          <p className="jar-percent">{t('percent', { value: percent })}</p>
-          <p className="jar-amounts">
-            {t('savingsGoal.savedOf', {
-              saved: formatMoney(goal.savedAmount),
-              target: formatMoney(goal.targetAmount),
-            })}
-          </p>
-        </div>
       </div>
 
       <p className="muted">{statusText}</p>
-      <p className="muted">{t('savingsGoal.targetDate', { date: formatDate(goal.targetDate) })}</p>
+      <p className="jar-date">
+        <Icon name="calendar" className="title-icon" />
+        {t('savingsGoal.targetDate', { date: formatDate(goal.targetDate) })}
+      </p>
       {goal.note && <p className="goal-note">{t('savingsGoal.noteQuote', { note: goal.note })}</p>}
 
       {/* Pushed to the bottom, so both cards in the row end at the same line */}
       <div className="card-bottom">
-        <div className="button-row">
+        {/* Side by side, same width, each on one line */}
+        <div className="jar-buttons">
           <button
             type="button"
-            className="button-primary"
+            className="button-primary jar-button"
             aria-haspopup="dialog"
             onClick={() => {
               setNotice(null)
@@ -252,8 +293,9 @@ function SavingsJar({ goal, onSaveGoal }) {
             }}
           >
             {t('savingsGoal.addMoney.open')}
+            <Icon name="arrowRight" className="link-icon" />
           </button>
-          <button type="button" className="button-secondary" aria-haspopup="dialog" onClick={openEdit}>
+          <button type="button" className="button-secondary jar-button" aria-haspopup="dialog" onClick={openEdit}>
             {t('savingsGoal.editLink')}
           </button>
         </div>

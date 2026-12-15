@@ -7,7 +7,10 @@ An app for students who want to save money. Users set a weekly spending target a
 Vite + React, localStorage (no backend), deployed on Vercel.
 
 ## Pages
-Header (all pages): app name, nav, "Send feedback" button (opens Web3Forms modal), language toggle.
+Header (all pages): "Pocky" wordmark (Fraunces) with one sparkle, nav items with icons (active item is a
+navy pill), then on the right: round envelope button (opens the Web3Forms feedback modal), moon / sun
+button (dark / light mode, saved in localStorage, first visit follows the device), language button.
+On mobile the nav moves to a bar at the bottom (icon above the label).
 
 1. Home
    - Net money this month (income − expenses − subscriptions): large, at the top, not in a card
@@ -28,10 +31,18 @@ Header (all pages): app name, nav, "Send feedback" button (opens Web3Forms modal
    - Pie chart of spending by category
    - After quick add, show how many days this expense delays the savings goal. (Thursday)
    - "What if I buy it?": enter a planned purchase, see delay in days before buying. (Thursday)
-   Desktop (two columns):
-   - Left, wider: net money → weekly target and savings jar side by side (same height) → target history grid → pie chart.
-   - Right, narrower: quick add at the top (not sticky), then "What if I buy it?".
-   Mobile (one column): net money → quick add → what if → weekly target → savings jar → grid → pie chart.
+   - Recent transactions: last 5, with "Tümünü gör" linking to Transactions.
+   Look: docs/design/reference-home.png. Home is 1400px wide (other pages 960px).
+   Desktop (≥900px):
+   - Top of left + middle: big Fraunces heading (home.heading, "Paranla aranı iyi tut." for now).
+   - Left: wide, short navy balance banner (tilted top edge) → weekly target → donut chart with category list.
+   - Middle: savings jar card (glass jar with lid, ribbon and tag; gold coins fill by percent).
+   - Below left + middle: the target history grid as a soft blue band.
+   - Right: quick add (navy title band with a wavy edge, red button) → "What if I buy it?" → recent transactions.
+   The left column and the jar end on the same line; extra height goes to the donut card or the
+   jar drawing, never to empty space inside a card.
+   Mobile (one column): heading → balance → quick add → what if → weekly target → savings jar →
+   donut → grid band → recent transactions.
    No row of identical stat cards.
 2. Transactions
    - Add income with date (salary, allowance, scholarship)
@@ -67,7 +78,10 @@ Shown only for expenses, and only when there is a savings goal that isn't reache
 Used in Home: after quick add and in "What if I buy it?".
 
 ## Design
-- Font: Nunito (weights 400, 600, 700). Corner radius: 16px.
+- Fonts: Fraunces (weight 600) only for page titles (h1) and the "Pocky" wordmark;
+  system font stack (-apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif) for everything else.
+  Corner radius: 16px.
+- Look: docs/design/reference-home.png (cream, navy, soft blue, pink, a few sparkles).
 - Simple, minimal, easy to use. Few elements per screen.
 - Colors from docs/design-rules.md. Dark mode uses the dark variants defined there.
 - Charts: Recharts, chart palette from docs/design-rules.md.

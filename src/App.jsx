@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header.jsx'
 import Home from './pages/Home.jsx'
 import Transactions from './pages/Transactions.jsx'
@@ -26,6 +26,8 @@ function App() {
   const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
   const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
   const [subscriptions, setSubscriptions] = useState(loadSubscriptions)
+  // Home has three columns, so it gets a wider page than the others.
+  const isHome = useLocation().pathname === '/'
 
   // Saved transactions + every subscription charge up to today.
   // The pages use this list, so net money, the weekly target, the grid and the
@@ -83,7 +85,7 @@ function App() {
   return (
     <>
       <Header />
-      <main className="page">
+      <main className={isHome ? 'page page-wide' : 'page'}>
         <Routes>
           <Route
             path="/"

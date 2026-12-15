@@ -19,7 +19,9 @@ function getStatus(isCurrent, target, spent) {
 }
 
 // Goals and Home: one square per period, like GitHub's contribution graph.
-function TargetGrid({ transactions, targets }) {
+// band = Home's wide band at the bottom: text on the left, squares on the right (index.css).
+function TargetGrid({ transactions, targets, band = false }) {
+  const boxClass = band ? 'grid-band' : 'card'
   const { t } = useTranslation()
   // Texts that name the period ("this week") live under target.<period id>.
   const periodText = `target.${TARGET_PERIOD.id}`
@@ -37,9 +39,9 @@ function TargetGrid({ transactions, targets }) {
   const hasAnyTarget = periods.some((period) => period.target !== undefined)
   if (!hasAnyTarget) {
     return (
-      <section className="card">
-        <h2>{t('target.grid.title')}</h2>
-        <p className="muted">{t(`${periodText}.gridEmpty`)}</p>
+      <section className={boxClass}>
+        <h2 className="grid-title">{t('target.grid.title')}</h2>
+        <p className="muted grid-subtitle">{t(`${periodText}.gridEmpty`)}</p>
       </section>
     )
   }
@@ -73,9 +75,9 @@ function TargetGrid({ transactions, targets }) {
   ]
 
   return (
-    <section className="card">
-      <h2>{t('target.grid.title')}</h2>
-      <p className="muted card-subtitle">
+    <section className={boxClass}>
+      <h2 className="grid-title">{t('target.grid.title')}</h2>
+      <p className="muted card-subtitle grid-subtitle">
         {t(`${periodText}.gridSubtitle`, { count: TARGET_PERIOD.gridCount })}
       </p>
 
@@ -111,7 +113,7 @@ function TargetGrid({ transactions, targets }) {
       </ul>
 
       {finished.length > 0 && (
-        <p className="muted">
+        <p className="muted grid-summary">
           {t(`${periodText}.gridSummary`, { count: finished.length, under: underCount })}
         </p>
       )}

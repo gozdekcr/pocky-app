@@ -103,8 +103,14 @@ function QuickAdd({ onAdd, monthlySaving, goal }) {
   const delayText = added && !errorKey ? delayLine() : null
 
   return (
-    <section className="card">
-      <h2>{t('quickAdd.title')}</h2>
+    <section className="card quick-add-card">
+      {/* Navy band with the title and a wavy bottom edge, like the reference design */}
+      <div className="card-band">
+        <h2>{t('quickAdd.title')}</h2>
+        <svg className="band-wave" viewBox="0 0 400 20" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+          <path d="M0 0H400V6C340 20 280 4 210 10S90 20 0 8Z" />
+        </svg>
+      </div>
 
       <form onSubmit={handleSubmit} noValidate>
         {/* Two tabs: expense or income */}
@@ -176,6 +182,7 @@ function QuickAdd({ onAdd, monthlySaving, goal }) {
         >
           <Icon name="calendar" />
           <span>{isToday ? t('quickAdd.today', { date: formatDayMonth(date) }) : formatDate(date)}</span>
+          <Icon name="chevronDown" className="chip-icon date-chevron" />
         </button>
         <input
           ref={dateInputRef}
@@ -191,7 +198,7 @@ function QuickAdd({ onAdd, monthlySaving, goal }) {
           }}
         />
 
-        <button type="submit" className="button-primary quick-add-submit" disabled={!hasAmount}>
+        <button type="submit" className="button-accent quick-add-submit" disabled={!hasAmount}>
           {hasAmount ? t('quickAdd.submit') : t('quickAdd.enterAmount')}
         </button>
 

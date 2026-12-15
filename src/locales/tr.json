@@ -13,7 +13,9 @@
   "header": {
     "feedback": "Geri bildirim gönder",
     "switchLanguage": "Switch to English",
-    "otherLanguage": "EN"
+    "otherLanguage": "EN",
+    "darkMode": "Karanlık moda geç",
+    "lightMode": "Açık moda geç"
   },
   "pages": {
     "home": {
@@ -46,7 +48,8 @@
   },
   "home": {
     "netThisMonth": "Bu ay net",
-    "noIncomeNote": "Gelir ekleyince net tutarın burada görünür."
+    "noIncomeNote": "Gelir ekleyince net tutarın burada görünür.",
+    "heading": "Paranla aranı iyi tut."
   },
   "quickAdd": {
     "title": "Hızlı ekle",
@@ -278,5 +281,10 @@
       "noDate": "İlk ödeme tarihini seç.",
       "futureDate": "İlk ödeme tarihi bugünden sonra olamaz."
     }
+  },
+  "recent": {
+    "title": "Son işlemler",
+    "seeAll": "Tümünü gör",
+    "empty": "Henüz işlem yok. Hızlı ekle ile ilk harcamanı ya da gelirini ekleyebilirsin."
   }
 }
