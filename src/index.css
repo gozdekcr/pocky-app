@@ -1,25 +1,29 @@
 /* Colors from docs/design-rules.md (light mode). Dark mode is added in step 7. */
 :root {
-  --color-bg: #F5F5DC;
+  --color-bg: #FFFAFA;
   --color-surface: #FFFFFF;
-  --color-text: #3D2B1F;
-  --color-text-secondary: #4A646C;
-  --color-primary: #4E2A84;
-  --color-on-primary: #FFFFFF;
-  --color-border: #EFDECD;
-  --color-error: #8D021F;
+  --color-text: #000000;
+  --color-text-secondary: #36648B;
+  /* Primary blue: backgrounds of buttons, active nav, progress bars */
+  --color-primary: #4682B4;
+  /* Blue used as text on light backgrounds (links, success messages).
+     #4682B4 is too light for small text (about 4.1:1), so the darker #36648B is used (about 6:1). */
+  --color-primary-text: #36648B;
+  --color-on-primary: #FFFFFF; /* always bold */
+  --color-border: #ADD8E6;
+  --color-error: #DB0007;
 
   /* Target history grid */
-  --grid-under: #9370DB;
-  --grid-over: #A9A9A9;
-  --grid-empty: #EFDECD;
-  --grid-current: #4E2A84;
+  --grid-under: #4682B4;
+  --grid-over: #C0C0C0;
+  --grid-empty: #ADD8E6;
+  --grid-current: #4682B4;
 
   --radius: 16px;
   --tap-size: 44px;
   --nav-height: 64px;
 
-  font-family: 'Shantell Sans', sans-serif;
+  font-family: 'Nunito', sans-serif;
   font-size: 16px;
   line-height: 1.5;
   color: var(--color-text);
@@ -126,7 +130,7 @@ button {
 }
 
 .nav-link:hover {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .nav-link.active {
@@ -167,7 +171,7 @@ h2 {
 .field-label {
   display: block;
   margin: 0 0 8px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .input {
@@ -212,7 +216,7 @@ h2 {
 .message-error,
 .message-success {
   margin: 12px 0 0;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .message-error {
@@ -220,7 +224,7 @@ h2 {
 }
 
 .message-success {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Category chips */
@@ -270,7 +274,7 @@ h2 {
 
 .summary-label {
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-secondary);
 }
 
@@ -329,7 +333,7 @@ h2 {
   display: inline-flex;
   align-items: center;
   min-height: var(--tap-size);
-  color: var(--color-primary);
+  color: var(--color-primary-text);
   font-weight: 700;
 }
 
@@ -343,7 +347,7 @@ h2 {
 .message-warning {
   margin: 0;
   color: var(--color-error);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Target card on Home */
@@ -486,7 +490,7 @@ h2 {
 
 .transaction-name {
   margin: 0;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .transaction-meta {
@@ -501,7 +505,7 @@ h2 {
 
 /* The +/− sign shows the type; the color is only an extra hint */
 .amount-income {
-  color: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 .transaction-confirm {
@@ -510,13 +514,13 @@ h2 {
 
 .transaction-confirm-text {
   margin: 0 0 8px;
-  font-weight: 500;
+  font-weight: 600;
 }
 
 /* Savings goal card on Home */
 .goal-name {
   margin: -8px 0 4px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--color-text-secondary);
   overflow-wrap: anywhere;
 }
@@ -537,9 +541,9 @@ h2 {
   color: var(--color-text);
 }
 
-/* The dimmed page behind the window: main text color (#3D2B1F) at half strength */
+/* The dimmed page behind the window: main text color (#000000) at half strength */
 .modal::backdrop {
-  background: rgb(61 43 31 / 0.5);
+  background: rgb(0 0 0 / 0.5);
 }
 
 .modal-header {

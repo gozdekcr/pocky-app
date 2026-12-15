@@ -4,7 +4,7 @@ These rules define how Pocky looks.
 
 ## Style
 - Simple, minimal, soft. Few elements per screen.
-- Font: Shantell Sans (Google Fonts), weights 400, 500 and 700. Use only Shantell Sans and only these weights.
+- Font: Nunito (Google Fonts, weights 400, 600, 700). Use only Nunito.
 - Corner radius: 16px for cards and inputs. Buttons are fully rounded.
 - Every color comes from the tables below. Do not add new hex colors without updating this document.
 
@@ -12,25 +12,26 @@ These rules define how Pocky looks.
 
 | Role | Light | Dark |
 |---|---|---|
-| Page background | #F5F5DC | #3D2B1F |
-| Card / surface | #FFFFFF | #483C32 |
-| Main text | #3D2B1F | #F5F5DC |
-| Secondary text | #4A646C | #D2B48C |
-| Primary (buttons, active nav, links) | #4E2A84 | #E0B0FF |
-| Text on primary buttons | #FFFFFF | #3D2B1F |
-| Borders and dividers | #EFDECD | #654321 |
-| Error and over-budget warnings | #8D021F | #FC6C85 |
+| Page background | #FFFAFA | #101820 |
+| Card / surface | #FFFFFF | #1A2733 |
+| Main text | #000000 | #FFFAFA |
+| Secondary text | #36648B | #ADD8E6 |
+| Primary (buttons, active nav, links) | #4682B4 | #6CA6CD |
+| Text on primary buttons | #FFFFFF, bold | #000000, bold |
+| Borders, dividers, soft accents | #ADD8E6 | #36648B |
+| Error and over-budget warnings | #DB0007 | #FF6B6B |
 
-Purple is Pocky's main color. Use it for actions and progress only, not for decoration.
+Blue is Pocky's main color. Use it for actions and progress only, not for decoration.
+#ADD8E6 is never used for text on light backgrounds.
 
 ## Target History Grid
 
 | State | Light | Dark |
 |---|---|---|
-| Week under target | #9370DB | #E0B0FF |
-| Week over target | #A9A9A9 | #A9A9A9 |
-| No data | outline only, #EFDECD | outline only, #654321 |
-| Current week (in progress) | dashed outline, #4E2A84 | dashed outline, #E0B0FF |
+| Week under target | #4682B4 | #6CA6CD |
+| Week over target | #C0C0C0 | #4A5560 |
+| No data | outline only, #ADD8E6 | outline only, #36648B |
+| Current week (in progress) | dashed outline, #4682B4 | dashed outline, #ADD8E6 |
 
 Color is never the only signal. The tooltip always shows the dates and amounts.
 
@@ -39,7 +40,7 @@ Used only in the pie chart. Each category always has the same color.
 
 | Category | Color |
 |---|---|
-| Food | #9370DB |
+| Food | #4682B4 |
 | Transport | #317873 |
 | Shopping | #FFC30B |
 | Entertainment | #FC6C85 |

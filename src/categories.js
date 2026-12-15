@@ -1,7 +1,7 @@
 // Spending categories. Colors come from docs/design-rules.md (Chart Colors).
 // The label of each category is in the locale files under "categories.<key>".
 export const CATEGORIES = [
-  { key: 'food', color: '#9370DB' },
+  { key: 'food', color: '#4682B4' },
   { key: 'transport', color: '#317873' },
   { key: 'shopping', color: '#FFC30B' },
   { key: 'entertainment', color: '#FC6C85' },
