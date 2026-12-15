@@ -69,6 +69,7 @@ function App() {
                 targets={targets}
                 savingsGoal={savingsGoal}
                 onAdd={addTransaction}
+                onSaveGoal={updateSavingsGoal}
               />
             }
           />

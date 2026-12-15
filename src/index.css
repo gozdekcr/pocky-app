@@ -22,6 +22,7 @@
   --radius: 16px;
   --tap-size: 44px;
   --nav-height: 64px;
+  --header-height: 64px;
 
   font-family: 'Nunito', sans-serif;
   font-size: 16px;
@@ -82,45 +83,86 @@ button {
   transform: scale(0.97);
 }
 
-/* Header */
+/* The sticky header covers the top of the page, so keyboard focus
+   and in-page jumps stop below it instead of behind it. */
+html {
+  scroll-padding-top: calc(var(--header-height) + 16px);
+}
+
+/* Header: one row that stays at the top while scrolling */
 .header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
   background: var(--color-surface);
   border-bottom: 1px solid var(--color-border);
 }
 
-.header-top {
+.header-bar {
   max-width: 960px;
+  min-height: var(--header-height);
   margin: 0 auto;
-  padding: 12px 16px;
+  padding: 10px 16px;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
 }
 
+/* Logo + "Pocky", links to Home */
+.brand {
+  min-height: var(--tap-size);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  text-decoration: none;
+}
+
+.brand-logo {
+  width: 30px;
+  height: 30px;
+}
+
+/* 22px bold counts as large text, so #4682B4 has enough contrast here */
 .app-name {
-  font-size: 1.5rem;
+  font-size: 1.375rem;
   font-weight: 700;
   color: var(--color-primary);
 }
 
 .header-actions {
   display: flex;
+  align-items: center;
   gap: 8px;
+  flex-shrink: 0;
+  margin-left: auto;
 }
 
-/* Navigation */
+/* "Send feedback": a regular secondary button with an envelope before the text */
+.header-feedback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.button-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Navigation (in the header row on wide screens) */
 .nav {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 16px 12px;
+  flex: 1;
+  min-width: 0;
   display: flex;
   gap: 4px;
 }
 
 .nav-link {
   min-height: var(--tap-size);
-  padding: 0 16px;
+  padding: 0 12px;
   display: flex;
   align-items: center;
   border-radius: 999px;
@@ -351,10 +393,25 @@ h2 {
 }
 
 /* Target card on Home */
+/* "196,50 TL / 1.000,00 TL": the spent amount big, the target smaller next to it */
 .target-amount {
   margin: 0 0 12px;
-  font-size: 1.5rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 6px;
+}
+
+.target-spent {
+  font-size: 1.75rem;
   font-weight: 700;
+  line-height: 1.2;
+}
+
+.target-of {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--color-text-secondary);
 }
 
 .progress {
@@ -530,7 +587,245 @@ h2 {
   overflow-wrap: anywhere;
 }
 
-/* Feedback window */
+/* Home layout (pages/Home.jsx).
+   Mobile: one column in the order of the HTML: net, quick add, cards, grid, chart. */
+.home-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+/* Two cards side by side on desktop, with the same height (Home and Goals).
+   Grid rows stretch their items by default, so both cards get the taller one's height. */
+.card-pair {
+  display: grid;
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .card-pair {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+/* Quick add and "What if I buy it?" one under the other */
+.home-side {
+  display: grid;
+  gap: 24px;
+}
+
+/* Desktop: wide left column + narrow right column with quick add */
+@media (min-width: 900px) {
+  .home-layout {
+    grid-template-columns: minmax(0, 2fr) minmax(280px, 1fr);
+    grid-template-areas:
+      'net   side'
+      'cards side'
+      'grid  side'
+      'chart side';
+    /* The last row takes the extra height, so the rows above stay compact */
+    grid-template-rows: auto auto auto 1fr;
+    align-items: start;
+  }
+
+  .home-net {
+    grid-area: net;
+  }
+
+  .home-cards {
+    grid-area: cards;
+  }
+
+  .home-grid {
+    grid-area: grid;
+  }
+
+  .home-chart {
+    grid-area: chart;
+  }
+
+  /* Quick add sits at the top of the right column (it doesn't follow the scroll) */
+  .home-side {
+    grid-area: side;
+  }
+
+  .summary-amount {
+    font-size: 3rem;
+  }
+}
+
+/* Cards in the Home row: a column, so .card-bottom can sit at the bottom edge */
+.home-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.card-bottom {
+  margin-top: auto;
+  padding-top: 16px;
+}
+
+/* Savings jar card */
+.jar-summary {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 12px;
+}
+
+.jar {
+  flex-shrink: 0;
+  width: 72px;
+  height: auto;
+}
+
+/* The coins rise smoothly when money is added */
+.jar-coins {
+  transition: transform 0.8s ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .jar-coins {
+    transition: none;
+  }
+}
+
+.jar-percent {
+  margin: 0;
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.jar-amounts {
+  margin: 4px 0 0;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+/* Quick add: "Expense | Income" tabs */
+.segmented {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  margin-bottom: 16px;
+  border-radius: 999px;
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+}
+
+.segmented-option {
+  flex: 1;
+  min-height: 40px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-text-secondary);
+  font-weight: 700;
+}
+
+.segmented-option:hover {
+  color: var(--color-primary-text);
+}
+
+.segmented-option[aria-pressed='true'] {
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+}
+
+/* Quick add: big amount box with "TL" inside on the right */
+.amount-field {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.amount-input {
+  width: 100%;
+  min-height: 64px;
+  padding: 0 56px 0 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font: inherit;
+  font-size: 2rem;
+  font-weight: 700;
+}
+
+.amount-input:hover {
+  border-color: var(--color-primary);
+}
+
+.amount-input[aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.amount-suffix {
+  position: absolute;
+  right: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--color-text-secondary);
+  pointer-events: none; /* taps go to the box */
+}
+
+/* Icon inside a chip */
+.chip-icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+}
+
+/* Quick add: "Today, 15 Dec" row that opens the date picker */
+.date-row {
+  width: 100%;
+  min-height: var(--tap-size);
+  margin-bottom: 16px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-weight: 600;
+  text-align: left;
+}
+
+.date-row:hover {
+  border-color: var(--color-primary);
+}
+
+/* Quick add button: full width; light and locked until there is an amount */
+.quick-add-submit {
+  width: 100%;
+}
+
+.button-primary.quick-add-submit:disabled {
+  transform: none;
+  background: var(--color-border);
+  color: var(--color-text-secondary);
+  opacity: 1;
+  cursor: not-allowed;
+}
+
+/* Page title with an action button next to it (e.g. "Add income") */
+.page-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.page-heading h1 {
+  margin: 0;
+}
+
+/* Modal window (Modal.jsx), used for feedback, income and the savings goal */
 .modal {
   width: min(480px, calc(100% - 32px));
   max-height: calc(100% - 32px);
@@ -578,6 +873,23 @@ h2 {
   cursor: wait;
 }
 
+/* Where the header row is too tight for the full feedback text, only the envelope shows:
+   on small tablets (menu still in the header) and on small phones. */
+@media (min-width: 641px) and (max-width: 1000px), (max-width: 440px) {
+  .header-feedback {
+    padding: 0 12px;
+  }
+
+  .header-feedback-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
 /* Mobile: the menu moves to a fixed bar at the bottom of the screen */
 @media (max-width: 640px) {
   .nav {
@@ -602,10 +914,6 @@ h2 {
     text-align: center;
   }
 
-  .header-top {
-    flex-wrap: wrap;
-  }
-
   .chart-layout {
     flex-direction: column;
     align-items: stretch;
@@ -615,4 +923,20 @@ h2 {
   .page {
     padding-bottom: calc(var(--nav-height) + 24px);
   }
+}
+
+/* Quick add: "This expense delays your goal by N days" under the success message */
+.delay-note {
+  margin-top: 4px;
+}
+
+/* "What if I buy it?": a smaller version of the quick add amount box */
+.amount-input-small {
+  min-height: 52px;
+  font-size: 1.5rem;
+}
+
+.what-if-days {
+  margin: 0 0 4px;
+  font-weight: 700;
 }

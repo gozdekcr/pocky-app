@@ -49,18 +49,23 @@
     "noIncomeNote": "Add your income to see your net amount here."
   },
   "quickAdd": {
-    "title": "Add expense",
+    "title": "Quick add",
     "amountLabel": "Amount (TL)",
-    "amountPlaceholder": "e.g. 64.50",
+    "amountPlaceholder": "0.00",
     "categoryLabel": "Category",
     "submit": "Add",
     "success": "Added {{amount}} to {{category}}.",
     "errors": {
-      "empty": "Enter an amount.",
       "invalid": "Enter the amount as a number, like 64 or 64.50.",
-      "noCategory": "Choose a category.",
-      "saveFailed": "The expense was added but couldn't be saved in this browser. It may be lost if you reload the page."
-    }
+      "saveFailed": "The expense was added but couldn't be saved in this browser. It may be lost if you reload the page.",
+      "badDate": "Check the date. It can't be in the future."
+    },
+    "typeLabel": "Type",
+    "tabExpense": "Expense",
+    "tabIncome": "Income",
+    "enterAmount": "Enter an amount",
+    "today": "Today, {{date}}",
+    "changeDate": "Date: {{date}}. Select to change."
   },
   "chart": {
     "title": "Your spending this month",
@@ -105,7 +110,8 @@
       "gridSummary_one": "You stayed under your target in {{under}} of {{count}} week with a target.",
       "gridSummary_other": "You stayed under your target in {{under}} of {{count}} weeks with a target.",
       "legendCurrent": "This week"
-    }
+    },
+    "ofTarget": "/ {{target}}"
   },
   "incomeSources": {
     "salary": "Salary",
@@ -153,7 +159,6 @@
     "emailPlaceholder": "name@example.com",
     "submit": "Send",
     "sending": "Sending…",
-    "close": "Close",
     "success": "Thanks, we got your message.",
     "errors": {
       "empty": "Write a message.",
@@ -163,8 +168,7 @@
     }
   },
   "savingsGoal": {
-    "title": "Savings goal",
-    "cardTitle": "Your savings goal",
+    "cardTitle": "Your savings jar",
     "noGoal": "You don't have a savings goal yet. Write what you're saving for and see your progress here.",
     "setGoalLink": "Set a goal",
     "editLink": "Edit goal",
@@ -202,6 +206,39 @@
       "savedInvalid": "Enter the saved amount as a number, like 1200. Leave it empty if you haven't saved yet.",
       "noDate": "Choose a target date.",
       "pastDate": "The target date must be today or later."
+    },
+    "addMoney": {
+      "open": "Add money",
+      "title": "Add money to your jar",
+      "hint": "This isn't saved as an expense. It only adds to your savings.",
+      "amountLabel": "Amount to add (TL)",
+      "amountPlaceholder": "e.g. 250",
+      "submit": "Add",
+      "success": "Added {{amount}}. Your jar now has {{total}}.",
+      "errors": {
+        "empty": "Enter an amount.",
+        "invalid": "Enter the amount as a number, like 250 or 250.50."
+      }
     }
+  },
+  "modal": {
+    "close": "Close"
+  },
+  "goalDelay": {
+    "days_one": "This expense delays your savings goal by about {{count}} day.",
+    "days_other": "This expense delays your savings goal by about {{count}} days.",
+    "basis": "Based on your net savings this month ({{amount}}).",
+    "noSaving": "You don't have net savings this month yet, so we can't work out the delay. Add your income to see it here."
+  },
+  "whatIf": {
+    "title": "What if I buy it?",
+    "amountLabel": "Price (TL)",
+    "amountPlaceholder": "0.00",
+    "empty": "Enter the price of what you're thinking of buying.",
+    "invalid": "Enter the amount as a number, like 750 or 750.50.",
+    "days_one": "If you buy this, your savings goal moves back by about {{count}} day.",
+    "days_other": "If you buy this, your savings goal moves back by about {{count}} days.",
+    "noGoal": "Set a savings goal first to see the delay.",
+    "reached": "You've already reached your savings goal."
   }
 }

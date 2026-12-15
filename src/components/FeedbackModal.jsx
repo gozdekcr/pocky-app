@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import Modal from './Modal.jsx'
 
 // Web3Forms public access key. It only lets people send messages to our inbox,
 // so it is safe to keep in the code (it is not a secret).
@@ -30,11 +31,10 @@ async function sendFeedback({ message, email, language }) {
   return response.ok && result?.success === true
 }
 
-// The "Send feedback" window. Uses the browser's <dialog>, which already handles
-// the Esc key and keeps keyboard focus inside the window while it is open.
+// The "Send feedback" window. This component stays on the page while the window is
+// closed, so a message that wasn't sent is still there when the user opens it again.
 function FeedbackModal({ isOpen, onClose }) {
   const { t, i18n } = useTranslation()
-  const dialogRef = useRef(null)
   const [message, setMessage] = useState('')
   const [email, setEmail] = useState('')
   const [botcheck, setBotcheck] = useState(false) // hidden field; only bots tick it
@@ -42,18 +42,12 @@ function FeedbackModal({ isOpen, onClose }) {
   // We store translation keys, not text, so messages follow a language change.
   const [errorKey, setErrorKey] = useState('')
 
-  // Open or close the <dialog> when isOpen changes.
-  useEffect(() => {
-    const dialog = dialogRef.current
-    if (!dialog) return
-    if (isOpen && !dialog.open) {
-      // A fresh start each time, but an unsent message is kept.
-      setStatus('idle')
-      setErrorKey('')
-      dialog.showModal()
-    }
-    if (!isOpen && dialog.open) dialog.close()
-  }, [isOpen])
+  // A fresh start next time: no old "thanks" or error, but an unsent message is kept.
+  function handleClose() {
+    if (status === 'sent') setStatus('idle')
+    setErrorKey('')
+    onClose()
+  }
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -99,29 +93,11 @@ function FeedbackModal({ isOpen, onClose }) {
     }
   }
 
-  // Clicking the dark area around the window closes it.
-  function handleDialogClick(event) {
-    if (event.target === dialogRef.current) onClose()
-  }
-
   const messageError = errorKey === 'feedback.errors.empty'
   const emailError = errorKey === 'feedback.errors.invalidEmail'
 
   return (
-    <dialog
-      ref={dialogRef}
-      className="modal"
-      aria-labelledby="feedback-title"
-      onClose={onClose}
-      onClick={handleDialogClick}
-    >
-      <div className="modal-header">
-        <h2 id="feedback-title">{t('feedback.title')}</h2>
-        <button type="button" className="button-secondary" onClick={onClose}>
-          {t('feedback.close')}
-        </button>
-      </div>
-
+    <Modal isOpen={isOpen} onClose={handleClose} title={t('feedback.title')}>
       {status === 'sent' ? (
         <p className="message-success" role="status">
           {t('feedback.success')}
@@ -186,7 +162,7 @@ function FeedbackModal({ isOpen, onClose }) {
           </div>
         </form>
       )}
-    </dialog>
+    </Modal>
   )
 }
 

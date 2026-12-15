@@ -49,18 +49,23 @@
     "noIncomeNote": "Gelir ekleyince net tutarın burada görünür."
   },
   "quickAdd": {
-    "title": "Harcama ekle",
+    "title": "Hızlı ekle",
     "amountLabel": "Tutar (TL)",
-    "amountPlaceholder": "Örn. 64,50",
+    "amountPlaceholder": "0,00",
     "categoryLabel": "Kategori",
     "submit": "Ekle",
     "success": "{{amount}} {{category}} harcaması eklendi.",
     "errors": {
-      "empty": "Bir tutar yaz.",
       "invalid": "Tutarı sayı olarak yaz, örneğin 64 veya 64,50.",
-      "noCategory": "Bir kategori seç.",
-      "saveFailed": "Harcama eklendi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir."
-    }
+      "saveFailed": "Harcama eklendi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir.",
+      "badDate": "Tarihi kontrol et. İleri bir tarih seçilemez."
+    },
+    "typeLabel": "İşlem türü",
+    "tabExpense": "Harcama",
+    "tabIncome": "Gelir",
+    "enterAmount": "Tutar gir",
+    "today": "Bugün, {{date}}",
+    "changeDate": "Tarih: {{date}}. Değiştirmek için seç."
   },
   "chart": {
     "title": "Bu ayki harcamaların",
@@ -105,7 +110,8 @@
       "gridSummary_one": "Hedef koyduğun {{count}} haftanın {{under}} tanesinde hedefinin altında kaldın.",
       "gridSummary_other": "Hedef koyduğun {{count}} haftanın {{under}} tanesinde hedefinin altında kaldın.",
       "legendCurrent": "Bu hafta"
-    }
+    },
+    "ofTarget": "/ {{target}}"
   },
   "incomeSources": {
     "salary": "Maaş",
@@ -153,7 +159,6 @@
     "emailPlaceholder": "ornek@eposta.com",
     "submit": "Gönder",
     "sending": "Gönderiliyor…",
-    "close": "Kapat",
     "success": "Teşekkürler, mesajın bize ulaştı.",
     "errors": {
       "empty": "Bir mesaj yaz.",
@@ -163,8 +168,7 @@
     }
   },
   "savingsGoal": {
-    "title": "Birikim hedefi",
-    "cardTitle": "Birikim hedefin",
+    "cardTitle": "Birikim kavanozun",
     "noGoal": "Henüz bir birikim hedefin yok. Neye para biriktirdiğini yaz, ilerlemeni burada gör.",
     "setGoalLink": "Hedef belirle",
     "editLink": "Hedefi düzenle",
@@ -202,6 +206,39 @@
       "savedInvalid": "Biriktirdiğin tutarı sayı olarak yaz, örneğin 1200. Henüz biriktirmediysen boş bırak.",
       "noDate": "Bir hedef tarihi seç.",
       "pastDate": "Hedef tarihi bugün ya da daha sonrası olmalı."
+    },
+    "addMoney": {
+      "open": "Para ekle",
+      "title": "Kavanoza para ekle",
+      "hint": "Bu tutar harcama olarak kaydedilmez, sadece kumbarandaki birikimi artırır.",
+      "amountLabel": "Eklediğin tutar (TL)",
+      "amountPlaceholder": "Örn. 250",
+      "submit": "Ekle",
+      "success": "{{amount}} eklendi. Kavanozda artık {{total}} var.",
+      "errors": {
+        "empty": "Bir tutar yaz.",
+        "invalid": "Tutarı sayı olarak yaz, örneğin 250 veya 250,50."
+      }
     }
+  },
+  "modal": {
+    "close": "Kapat"
+  },
+  "goalDelay": {
+    "days_one": "Bu harcama birikim hedefini yaklaşık {{count}} gün geciktirir.",
+    "days_other": "Bu harcama birikim hedefini yaklaşık {{count}} gün geciktirir.",
+    "basis": "Bu ayki net birikimine ({{amount}}) göre hesaplandı.",
+    "noSaving": "Bu ay henüz net birikimin olmadığı için gecikmeyi hesaplayamıyoruz. Gelir ekleyince burada görürsün."
+  },
+  "whatIf": {
+    "title": "Alırsam ne olur?",
+    "amountLabel": "Fiyat (TL)",
+    "amountPlaceholder": "0,00",
+    "empty": "Almayı düşündüğün şeyin fiyatını yaz.",
+    "invalid": "Tutarı sayı olarak yaz, örneğin 750 veya 750,50.",
+    "days_one": "Bunu alırsan birikim hedefin yaklaşık {{count}} gün gecikir.",
+    "days_other": "Bunu alırsan birikim hedefin yaklaşık {{count}} gün gecikir.",
+    "noGoal": "Gecikmeyi görmek için önce bir birikim hedefi belirle.",
+    "reached": "Birikim hedefine zaten ulaştın."
   }
 }

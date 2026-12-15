@@ -31,6 +31,12 @@ export function formatDate(dateString) {
   )
 }
 
+// "2026-12-15" -> "15 Ara" / "15 Dec" (no year), e.g. for "Today, 15 Dec".
+export function formatDayMonth(dateString) {
+  const locale = i18n.language === 'en' ? 'en-GB' : 'tr-TR'
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' }).format(parseDate(dateString))
+}
+
 // True if the text is a real date written as "YYYY-MM-DD" (e.g. not "2026-02-30").
 export function isValidDateString(text) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false

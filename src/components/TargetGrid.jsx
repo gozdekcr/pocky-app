@@ -18,7 +18,7 @@ function getStatus(isCurrent, target, spent) {
   return spent <= target ? 'under' : 'over'
 }
 
-// Goals: one square per period, like GitHub's contribution graph.
+// Goals and Home: one square per period, like GitHub's contribution graph.
 function TargetGrid({ transactions, targets }) {
   const { t } = useTranslation()
   // Texts that name the period ("this week") live under target.<period id>.

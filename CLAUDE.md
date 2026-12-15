@@ -10,22 +10,41 @@ Vite + React, localStorage (no backend), deployed on Vercel.
 Header (all pages): app name, nav, "Send feedback" button (opens Web3Forms modal), language toggle.
 
 1. Home
-   - Net money this month (income − expenses − subscriptions)
+   - Net money this month (income − expenses − subscriptions): large, at the top, not in a card
    - This week's spending target: "64 TL of 100 TL spent"
-   - Quick add: amount + category chips below it (one-time expense)
-   - Savings goal progress
+     Shown as a big "196,50 TL" with a smaller "/ 1.000,00 TL" next to it, then the progress bar.
+   - Quick add (one-time expense or income):
+     - Two tabs: "Harcama" / "Gelir".
+     - Big amount field with "TL" inside it.
+     - Chips with a small inline SVG icon (Harcama: our categories; Gelir: Maaş, Harçlık, Burs).
+       The first chip is selected until the user picks another.
+     - Date row below the chips, default today ("Bugün, 15 Ara"), tap to change. No future dates.
+     - Button is disabled and says "Tutar gir" until a valid amount is entered, then "Ekle".
+   - Savings jar (savings goal), title "Birikim kavanozun": inline SVG glass jar that fills with
+     coins from bottom to top by the saved percentage. Percentage and amounts are also shown as
+     text. "Add money" button opens a modal to increase the saved amount (validated; not saved
+     as an expense).
+   - Target history grid (same component as Goals)
    - Pie chart of spending by category
    - After quick add, show how many days this expense delays the savings goal. (Thursday)
    - "What if I buy it?": enter a planned purchase, see delay in days before buying. (Thursday)
-   Order on mobile: net money → weekly target → quick add → what if → savings goal → pie chart.
+   Desktop (two columns):
+   - Left, wider: net money → weekly target and savings jar side by side (same height) → target history grid → pie chart.
+   - Right, narrower: quick add at the top (not sticky), then "What if I buy it?".
+   Mobile (one column): net money → quick add → what if → weekly target → savings jar → grid → pie chart.
+   No row of identical stat cards.
 2. Transactions
    - Add income with date (salary, allowance, scholarship)
    - Add subscriptions once (monthly or yearly); applied automatically each period
    - List of all income and expenses
 3. Goals
-   - Savings goal: name, target amount, target date, motivation note
+   - Savings goal: name, target amount, saved so far, target date, motivation note.
+     Shown as the same savings jar card as Home. "Hedef belirle" / "Hedefi düzenle" opens the
+     form in a modal (also on Home, no page change); removing asks for confirmation first.
    - Weekly spending target: user sets an amount (e.g. 100 TL)
    - Target history grid, like GitHub's contribution graph. One square = one week.
+   Desktop: savings jar and weekly target form side by side (same height), grid below at full width.
+   Mobile (one column): savings jar → weekly target form → grid.
 4. Reports
    - Spending by month and year, by category
 5. Settings
@@ -41,8 +60,10 @@ Header (all pages): app name, nav, "Send feedback" button (opens Web3Forms modal
 - Color is never the only signal; the tooltip always shows the numbers.
 
 ## Goal delay (Thursday)
-delay days = expense / (monthly saving / 30), rounded up.
+delay days = expense / (monthly saving / 30), rounded up. Code: src/goalDelay.js.
+Monthly saving = this month's net (income − expenses), taken before the expense is added.
 If monthly saving is 0 or less, show a message instead of a number.
+Shown only for expenses, and only when there is a savings goal that isn't reached yet.
 Used in Home: after quick add and in "What if I buy it?".
 
 ## Design

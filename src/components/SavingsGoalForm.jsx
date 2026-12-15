@@ -11,8 +11,10 @@ import {
 const NAME_MAX = 60
 const NOTE_MAX = 200
 
-// Goals: create, change or remove the savings goal (only one at a time).
-function SavingsGoalForm({ goal, onSave }) {
+// Create, change or remove the savings goal (only one at a time).
+// Shown inside a modal (SavingsJar.jsx). After saving or removing, onDone tells the card
+// what happened: { kind: 'saved' | 'removed', ok }, and the card closes the modal.
+function SavingsGoalForm({ goal, onSave, onDone }) {
   const { t } = useTranslation()
   // Start the boxes with the current goal, so editing is easy.
   const [name, setName] = useState(goal?.name ?? '')
@@ -23,11 +25,9 @@ function SavingsGoalForm({ goal, onSave }) {
   const [isConfirmingRemove, setIsConfirmingRemove] = useState(false)
   // Translation keys, so messages follow a language change.
   const [errorKey, setErrorKey] = useState('')
-  const [successKey, setSuccessKey] = useState('')
 
   function handleSubmit(event) {
     event.preventDefault()
-    setSuccessKey('')
     setIsConfirmingRemove(false)
 
     const targetAmount = parseAmount(targetText)
@@ -66,20 +66,12 @@ function SavingsGoalForm({ goal, onSave }) {
       targetDate: date,
       note: note.trim(),
     })
-    setErrorKey(saved ? '' : 'errors.saveFailed')
-    setSuccessKey(saved ? 'savingsGoal.form.saved' : '')
+    onDone({ kind: 'saved', ok: saved })
   }
 
   function handleRemove() {
     const saved = onSave(null)
-    setName('')
-    setTargetText('')
-    setSavedText('')
-    setDate('')
-    setNote('')
-    setIsConfirmingRemove(false)
-    setErrorKey(saved ? '' : 'errors.saveFailed')
-    setSuccessKey(saved ? 'savingsGoal.form.removed' : '')
+    onDone({ kind: 'removed', ok: saved })
   }
 
   // Which box the current error is about, so only that one is marked red.
@@ -91,135 +83,123 @@ function SavingsGoalForm({ goal, onSave }) {
   }
 
   return (
-    <section className="card">
-      <h2>{t('savingsGoal.title')}</h2>
+    <form onSubmit={handleSubmit} noValidate>
+      <label htmlFor="goal-name" className="field-label">
+        {t('savingsGoal.form.nameLabel')}
+      </label>
+      <input
+        id="goal-name"
+        className="input"
+        type="text"
+        autoComplete="off"
+        maxLength={NAME_MAX}
+        placeholder={t('savingsGoal.form.namePlaceholder')}
+        value={name}
+        onChange={(event) => setName(event.target.value)}
+        aria-invalid={invalid.name}
+        aria-describedby="goal-message"
+      />
 
-      <form onSubmit={handleSubmit} noValidate>
-        <label htmlFor="goal-name" className="field-label">
-          {t('savingsGoal.form.nameLabel')}
-        </label>
-        <input
-          id="goal-name"
-          className="input"
-          type="text"
-          autoComplete="off"
-          maxLength={NAME_MAX}
-          placeholder={t('savingsGoal.form.namePlaceholder')}
-          value={name}
-          onChange={(event) => setName(event.target.value)}
-          aria-invalid={invalid.name}
-          aria-describedby="goal-message"
-        />
+      <label htmlFor="goal-target" className="field-label">
+        {t('savingsGoal.form.targetLabel')}
+      </label>
+      <input
+        id="goal-target"
+        className="input"
+        type="text"
+        inputMode="decimal"
+        autoComplete="off"
+        placeholder={t('savingsGoal.form.targetPlaceholder')}
+        value={targetText}
+        onChange={(event) => setTargetText(event.target.value)}
+        aria-invalid={invalid.target}
+        aria-describedby="goal-message"
+      />
 
-        <label htmlFor="goal-target" className="field-label">
-          {t('savingsGoal.form.targetLabel')}
-        </label>
-        <input
-          id="goal-target"
-          className="input"
-          type="text"
-          inputMode="decimal"
-          autoComplete="off"
-          placeholder={t('savingsGoal.form.targetPlaceholder')}
-          value={targetText}
-          onChange={(event) => setTargetText(event.target.value)}
-          aria-invalid={invalid.target}
-          aria-describedby="goal-message"
-        />
+      <label htmlFor="goal-saved" className="field-label">
+        {t('savingsGoal.form.savedLabel')}
+      </label>
+      <p id="goal-saved-hint" className="muted field-hint">
+        {t('savingsGoal.form.savedHint')}
+      </p>
+      <input
+        id="goal-saved"
+        className="input"
+        type="text"
+        inputMode="decimal"
+        autoComplete="off"
+        placeholder={t('savingsGoal.form.savedPlaceholder')}
+        value={savedText}
+        onChange={(event) => setSavedText(event.target.value)}
+        aria-invalid={invalid.saved}
+        aria-describedby="goal-saved-hint goal-message"
+      />
 
-        <label htmlFor="goal-saved" className="field-label">
-          {t('savingsGoal.form.savedLabel')}
-        </label>
-        <p id="goal-saved-hint" className="muted field-hint">
-          {t('savingsGoal.form.savedHint')}
-        </p>
-        <input
-          id="goal-saved"
-          className="input"
-          type="text"
-          inputMode="decimal"
-          autoComplete="off"
-          placeholder={t('savingsGoal.form.savedPlaceholder')}
-          value={savedText}
-          onChange={(event) => setSavedText(event.target.value)}
-          aria-invalid={invalid.saved}
-          aria-describedby="goal-saved-hint goal-message"
-        />
+      <label htmlFor="goal-date" className="field-label">
+        {t('savingsGoal.form.dateLabel')}
+      </label>
+      <input
+        id="goal-date"
+        className="input"
+        type="date"
+        min={todayString()}
+        value={date}
+        onChange={(event) => setDate(event.target.value)}
+        aria-invalid={invalid.date}
+        aria-describedby="goal-message"
+      />
 
-        <label htmlFor="goal-date" className="field-label">
-          {t('savingsGoal.form.dateLabel')}
-        </label>
-        <input
-          id="goal-date"
-          className="input"
-          type="date"
-          min={todayString()}
-          value={date}
-          onChange={(event) => setDate(event.target.value)}
-          aria-invalid={invalid.date}
-          aria-describedby="goal-message"
-        />
+      <label htmlFor="goal-note" className="field-label">
+        {t('savingsGoal.form.noteLabel')}
+      </label>
+      <textarea
+        id="goal-note"
+        className="input textarea"
+        rows={3}
+        maxLength={NOTE_MAX}
+        placeholder={t('savingsGoal.form.notePlaceholder')}
+        value={note}
+        onChange={(event) => setNote(event.target.value)}
+      />
 
-        <label htmlFor="goal-note" className="field-label">
-          {t('savingsGoal.form.noteLabel')}
-        </label>
-        <textarea
-          id="goal-note"
-          className="input textarea"
-          rows={3}
-          maxLength={NOTE_MAX}
-          placeholder={t('savingsGoal.form.notePlaceholder')}
-          value={note}
-          onChange={(event) => setNote(event.target.value)}
-        />
-
-        <div className="button-row">
-          <button type="submit" className="button-primary">
-            {t('savingsGoal.form.save')}
+      <div className="button-row">
+        <button type="submit" className="button-primary">
+          {t('savingsGoal.form.save')}
+        </button>
+        {goal !== null && !isConfirmingRemove && (
+          <button
+            type="button"
+            className="button-secondary"
+            onClick={() => setIsConfirmingRemove(true)}
+          >
+            {t('savingsGoal.form.remove')}
           </button>
-          {goal !== null && !isConfirmingRemove && (
-            <button
-              type="button"
-              className="button-secondary"
-              onClick={() => {
-                setIsConfirmingRemove(true)
-                setSuccessKey('')
-              }}
-            >
-              {t('savingsGoal.form.remove')}
-            </button>
-          )}
-        </div>
-
-        {/* Asks first, so a wrong tap doesn't delete the goal */}
-        {isConfirmingRemove && (
-          <div className="transaction-confirm">
-            <p className="transaction-confirm-text">{t('savingsGoal.form.confirmRemove')}</p>
-            <div className="button-row">
-              <button type="button" className="button-danger" onClick={handleRemove}>
-                {t('savingsGoal.form.confirmYes')}
-              </button>
-              <button type="button" className="button-secondary" onClick={() => setIsConfirmingRemove(false)}>
-                {t('savingsGoal.form.cancel')}
-              </button>
-            </div>
-          </div>
         )}
+      </div>
 
-        <div id="goal-message">
-          {errorKey && (
-            <p className="message-error" role="alert">
-              {t(errorKey)}
-            </p>
-          )}
-          {successKey && (
-            <p className="message-success" role="status">
-              {t(successKey)}
-            </p>
-          )}
+      {/* Asks first, so a wrong tap doesn't delete the goal */}
+      {isConfirmingRemove && (
+        <div className="transaction-confirm">
+          <p className="transaction-confirm-text">{t('savingsGoal.form.confirmRemove')}</p>
+          <div className="button-row">
+            <button type="button" className="button-danger" onClick={handleRemove}>
+              {t('savingsGoal.form.confirmYes')}
+            </button>
+            <button type="button" className="button-secondary" onClick={() => setIsConfirmingRemove(false)}>
+              {t('savingsGoal.form.cancel')}
+            </button>
+          </div>
         </div>
-      </form>
-    </section>
+      )}
+
+      <div id="goal-message">
+        {errorKey && (
+          <p className="message-error" role="alert">
+            {t(errorKey)}
+          </p>
+        )}
+      </div>
+    </form>
   )
 }
 

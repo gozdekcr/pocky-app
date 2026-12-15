@@ -13,12 +13,14 @@ function TargetCard({ transactions, targets }) {
 
   if (target === undefined) {
     return (
-      <section className="card">
+      <section className="card home-card">
         <h2>{t(`${periodText}.title`)}</h2>
         <p className="muted">{t(`${periodText}.noTarget`)}</p>
-        <Link to="/goals" className="link">
-          {t('target.setTargetLink')}
-        </Link>
+        <div className="card-bottom">
+          <Link to="/goals" className="link">
+            {t('target.setTargetLink')}
+          </Link>
+        </div>
       </section>
     )
   }
@@ -28,10 +30,16 @@ function TargetCard({ transactions, targets }) {
   const filledPercent = Math.min(100, (spent / target) * 100)
 
   return (
-    <section className="card">
+    <section className="card home-card">
       <h2>{t(`${periodText}.title`)}</h2>
-      <p className="target-amount">
+
+      {/* Screen readers get the full sentence; the "/" layout below is only visual */}
+      <p className="visually-hidden">
         {t('target.spentOf', { spent: formatMoney(spent), target: formatMoney(target) })}
+      </p>
+      <p className="target-amount" aria-hidden="true">
+        <span className="target-spent">{formatMoney(spent)}</span>
+        <span className="target-of">{t('target.ofTarget', { target: formatMoney(target) })}</span>
       </p>
 
       {/* The bar repeats the numbers above, so screen readers can skip it */}
@@ -42,15 +50,18 @@ function TargetCard({ transactions, targets }) {
         />
       </div>
 
-      {isOver ? (
-        <p className="message-warning">
-          {t(`${periodText}.over`, { amount: formatMoney(spent - target) })}
-        </p>
-      ) : (
-        <p className="muted">
-          {t(`${periodText}.left`, { amount: formatMoney(target - spent) })}
-        </p>
-      )}
+      {/* Pushed to the bottom, so both cards in the row end at the same line */}
+      <div className="card-bottom">
+        {isOver ? (
+          <p className="message-warning">
+            {t(`${periodText}.over`, { amount: formatMoney(spent - target) })}
+          </p>
+        ) : (
+          <p className="muted">
+            {t(`${periodText}.left`, { amount: formatMoney(target - spent) })}
+          </p>
+        )}
+      </div>
     </section>
   )
 }
