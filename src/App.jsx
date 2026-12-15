@@ -21,6 +21,13 @@ function App() {
     return saveTransactions(next)
   }
 
+  // Removes the transaction with this id. Returns false if it couldn't be saved to localStorage.
+  function deleteTransaction(id) {
+    const next = transactions.filter((item) => item.id !== id)
+    setTransactions(next)
+    return saveTransactions(next)
+  }
+
   // Sets the target of one period. amount = null removes it.
   // Returns false if it couldn't be saved to localStorage.
   function setTarget(periodKey, amount) {
@@ -43,7 +50,16 @@ function App() {
             path="/"
             element={<Home transactions={transactions} targets={targets} onAdd={addTransaction} />}
           />
-          <Route path="/transactions" element={<Transactions />} />
+          <Route
+            path="/transactions"
+            element={
+              <Transactions
+                transactions={transactions}
+                onAdd={addTransaction}
+                onDelete={deleteTransaction}
+              />
+            }
+          />
           <Route
             path="/goals"
             element={

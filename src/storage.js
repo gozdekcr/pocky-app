@@ -21,8 +21,14 @@ function writeJson(key, value) {
   }
 }
 
+// A unique id for a new transaction, e.g. "1765800000000-k3j9x".
+export function createId() {
+  return `${Date.now()}-${Math.random().toString(36).slice(2)}`
+}
+
 // A transaction looks like:
-// { id: '...', type: 'expense' | 'income', amount: 64.5, category: 'food', date: '2026-12-15' }
+// expense: { id: '...', type: 'expense', amount: 64.5, category: 'food', date: '2026-12-15' }
+// income:  { id: '...', type: 'income', amount: 2500, source: 'salary', date: '2026-12-01' }
 function isValidTransaction(item) {
   return (
     item !== null &&

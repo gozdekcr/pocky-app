@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { CATEGORIES } from '../categories.js'
 import { formatMoney, parseAmount, todayString } from '../format.js'
+import { createId } from '../storage.js'
 
 function QuickAdd({ onAdd }) {
   const { t } = useTranslation()
@@ -30,7 +31,7 @@ function QuickAdd({ onAdd }) {
     }
 
     const saved = onAdd({
-      id: `${Date.now()}-${Math.random().toString(36).slice(2)}`,
+      id: createId(),
       type: 'expense',
       amount,
       category,

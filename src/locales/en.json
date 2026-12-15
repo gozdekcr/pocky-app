@@ -106,5 +106,41 @@
       "gridSummary_other": "You stayed under your target in {{under}} of {{count}} weeks with a target.",
       "legendCurrent": "This week"
     }
+  },
+  "incomeSources": {
+    "salary": "Salary",
+    "allowance": "Allowance",
+    "scholarship": "Scholarship"
+  },
+  "income": {
+    "title": "Add income",
+    "amountLabel": "Amount (TL)",
+    "amountPlaceholder": "e.g. 2500",
+    "sourceLabel": "Source",
+    "dateLabel": "Date",
+    "submit": "Add",
+    "success": "Added {{amount}} {{source}} on {{date}}.",
+    "errors": {
+      "empty": "Enter an amount.",
+      "invalid": "Enter the amount as a number, like 2500 or 2500.50.",
+      "noSource": "Choose a source.",
+      "noDate": "Choose a date.",
+      "futureDate": "The date can't be in the future. Choose the day you got the money.",
+      "saveFailed": "The income was added but couldn't be saved in this browser. It may be lost if you reload the page."
+    }
+  },
+  "transactionList": {
+    "title": "All transactions",
+    "empty": "No transactions yet. Add your income above and your expenses on Home.",
+    "income": "Income",
+    "expense": "Expense",
+    "incomeAmount": "+{{amount}}",
+    "expenseAmount": "−{{amount}}",
+    "delete": "Delete",
+    "deleteLabel": "Delete: {{name}}, {{amount}}, {{date}}",
+    "confirmQuestion": "Delete this transaction? This can't be undone.",
+    "confirmDelete": "Yes, delete",
+    "cancel": "Cancel",
+    "deleted": "Transaction deleted."
   }
 }

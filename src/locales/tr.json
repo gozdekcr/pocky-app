@@ -106,5 +106,41 @@
       "gridSummary_other": "Hedef koyduğun {{count}} haftanın {{under}} tanesinde hedefinin altında kaldın.",
       "legendCurrent": "Bu hafta"
     }
+  },
+  "incomeSources": {
+    "salary": "Maaş",
+    "allowance": "Harçlık",
+    "scholarship": "Burs"
+  },
+  "income": {
+    "title": "Gelir ekle",
+    "amountLabel": "Tutar (TL)",
+    "amountPlaceholder": "Örn. 2500",
+    "sourceLabel": "Kaynak",
+    "dateLabel": "Tarih",
+    "submit": "Ekle",
+    "success": "{{date}} tarihli {{amount}} {{source}} geliri eklendi.",
+    "errors": {
+      "empty": "Bir tutar yaz.",
+      "invalid": "Tutarı sayı olarak yaz, örneğin 2500 veya 2500,50.",
+      "noSource": "Bir kaynak seç.",
+      "noDate": "Bir tarih seç.",
+      "futureDate": "İleri bir tarih seçilemez. Parayı aldığın günü seç.",
+      "saveFailed": "Gelir eklendi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir."
+    }
+  },
+  "transactionList": {
+    "title": "Tüm işlemler",
+    "empty": "Henüz işlem yok. Gelirini yukarıdan, harcamalarını Ana sayfadan ekleyebilirsin.",
+    "income": "Gelir",
+    "expense": "Harcama",
+    "incomeAmount": "+{{amount}}",
+    "expenseAmount": "−{{amount}}",
+    "delete": "Sil",
+    "deleteLabel": "Sil: {{name}}, {{amount}}, {{date}}",
+    "confirmQuestion": "Bu işlem silinsin mi? Geri alınamaz.",
+    "confirmDelete": "Evet, sil",
+    "cancel": "Vazgeç",
+    "deleted": "İşlem silindi."
   }
 }

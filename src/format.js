@@ -1,5 +1,5 @@
 import i18n from './i18n'
-import { TARGET_PERIOD, toDateString } from './period.js'
+import { TARGET_PERIOD, parseDate, toDateString } from './period.js'
 
 // 1840.5 -> "1.840,50 TL" in Turkish, "1,840.50 TL" in English.
 export function formatMoney(amount) {
@@ -21,6 +21,20 @@ export function formatPeriodRange(start) {
     return `${start.getDate()}–${dayAndMonth.format(end)}`
   }
   return `${dayAndMonth.format(start)} – ${dayAndMonth.format(end)}`
+}
+
+// "2026-12-15" -> "15 Ara 2026" / "15 Dec 2026".
+export function formatDate(dateString) {
+  const locale = i18n.language === 'en' ? 'en-GB' : 'tr-TR'
+  return new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', year: 'numeric' }).format(
+    parseDate(dateString),
+  )
+}
+
+// True if the text is a real date written as "YYYY-MM-DD" (e.g. not "2026-02-30").
+export function isValidDateString(text) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(text)) return false
+  return toDateString(parseDate(text)) === text
 }
 
 // Turns what the user typed into a number.

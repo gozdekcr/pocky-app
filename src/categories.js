@@ -9,3 +9,6 @@ export const CATEGORIES = [
   { key: 'education', color: '#D2691E' },
   { key: 'other', color: '#A9A9A9' },
 ]
+
+// Income sources. The label of each source is in the locale files under "incomeSources.<key>".
+export const INCOME_SOURCES = ['salary', 'allowance', 'scholarship']

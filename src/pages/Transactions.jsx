@@ -1,13 +1,17 @@
 import { useTranslation } from 'react-i18next'
+import IncomeForm from '../components/IncomeForm.jsx'
+import TransactionList from '../components/TransactionList.jsx'
 
-function Transactions() {
+// Subscriptions are added here in step 7.
+function Transactions({ transactions, onAdd, onDelete }) {
   const { t } = useTranslation()
 
   return (
-    <section>
+    <div className="stack">
       <h1>{t('pages.transactions.title')}</h1>
-      <p className="muted">{t('pages.comingSoon')}</p>
-    </section>
+      <IncomeForm onAdd={onAdd} />
+      <TransactionList transactions={transactions} onDelete={onDelete} />
+    </div>
   )
 }
 
