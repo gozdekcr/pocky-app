@@ -1,5 +1,7 @@
+import { useState } from 'react'
 import { NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
+import FeedbackModal from './FeedbackModal.jsx'
 
 // Each menu item: the address and the translation key of its label.
 const NAV_ITEMS = [
@@ -12,6 +14,7 @@ const NAV_ITEMS = [
 
 function Header() {
   const { t, i18n } = useTranslation()
+  const [isFeedbackOpen, setIsFeedbackOpen] = useState(false)
 
   function toggleLanguage() {
     i18n.changeLanguage(i18n.language === 'tr' ? 'en' : 'tr')
@@ -22,8 +25,12 @@ function Header() {
       <div className="header-top">
         <span className="app-name">{t('app.name')}</span>
         <div className="header-actions">
-          {/* The feedback modal is added in step 5 */}
-          <button type="button" className="button-secondary">
+          <button
+            type="button"
+            className="button-secondary"
+            aria-haspopup="dialog"
+            onClick={() => setIsFeedbackOpen(true)}
+          >
             {t('header.feedback')}
           </button>
           <button
@@ -49,6 +56,8 @@ function Header() {
           </NavLink>
         ))}
       </nav>
+
+      <FeedbackModal isOpen={isFeedbackOpen} onClose={() => setIsFeedbackOpen(false)} />
     </header>
   )
 }
