@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import { INCOME_SOURCES } from '../categories.js'
 import { isValidDateString, parseAmount, todayString } from '../format.js'
 import { createId } from '../storage.js'
+import Icon from './icons.jsx'
 
 // Transactions: add an income (salary, allowance, scholarship) with the day it came in.
 // Shown inside a modal. When the income is added, onDone tells the page what happened,
@@ -80,6 +81,7 @@ function IncomeForm({ onAdd, onDone }) {
             aria-pressed={source === key}
             onClick={() => setSource(key)}
           >
+            <Icon name={key} />
             {t(`incomeSources.${key}`)}
           </button>
         ))}

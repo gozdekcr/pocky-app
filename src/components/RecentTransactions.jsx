@@ -33,7 +33,7 @@ function RecentTransactions({ transactions }) {
             const isIncome = item.type === 'income'
             return (
               <li key={item.id} className="recent-item">
-                <span className="recent-icon">
+                <span className="round-icon">
                   <Icon name={getTransactionIcon(item)} />
                 </span>
                 <span className="recent-text">

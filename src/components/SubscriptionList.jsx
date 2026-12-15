@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate, formatMoney, todayString } from '../format.js'
 import { getNextChargeDate } from '../subscriptions.js'
+import Icon from './icons.jsx'
 
 // Transactions: the user's subscriptions. Running ones first, ended ones below them.
 // "End subscription" sets today as the end date: past charges stay, no new ones come.
@@ -24,7 +25,10 @@ function SubscriptionList({ subscriptions, onEnd }) {
 
   return (
     <section className="card">
-      <h2>{t('subscriptions.listTitle')}</h2>
+      <h2 className="card-title">
+        <Icon name="bills" className="title-icon" />
+        {t('subscriptions.listTitle')}
+      </h2>
 
       {ended && (
         <p className={ended.saved ? 'message-success list-message' : 'message-error list-message'} role="status">
@@ -46,24 +50,31 @@ function SubscriptionList({ subscriptions, onEnd }) {
             return (
               <li key={sub.id} className="transaction">
                 <div className="transaction-main">
+                  <span className="round-icon">
+                    <Icon name="bills" />
+                  </span>
                   <div className="transaction-text">
                     <p className="transaction-name">{sub.name}</p>
                     <p className="muted transaction-meta">{meta}</p>
                   </div>
-                  <p className="transaction-amount">{amount}</p>
-                  {sub.endDate === null && confirmingId !== sub.id && (
-                    <button
-                      type="button"
-                      className="button-secondary"
-                      aria-label={t('subscriptions.endLabel', { name: sub.name })}
-                      onClick={() => {
-                        setConfirmingId(sub.id)
-                        setEnded(null)
-                      }}
-                    >
-                      {t('subscriptions.end')}
-                    </button>
-                  )}
+                  {/* Amount and button stay together; on narrow screens they move
+                      to a second line, on the right */}
+                  <div className="transaction-actions">
+                    <p className="transaction-amount">{amount}</p>
+                    {sub.endDate === null && confirmingId !== sub.id && (
+                      <button
+                        type="button"
+                        className="button-secondary"
+                        aria-label={t('subscriptions.endLabel', { name: sub.name })}
+                        onClick={() => {
+                          setConfirmingId(sub.id)
+                          setEnded(null)
+                        }}
+                      >
+                        {t('subscriptions.end')}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Asks first, so a wrong tap doesn't end anything */}

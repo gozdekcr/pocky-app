@@ -64,8 +64,16 @@ function Transactions({ transactions, subscriptions, onAdd, onDelete, onAddSubsc
         </p>
       )}
 
-      <SubscriptionList subscriptions={subscriptions} onEnd={onEndSubscription} />
-      <TransactionList transactions={transactions} onDelete={onDelete} />
+      {/* Desktop: all transactions on the left (wide), subscriptions on the right.
+          Mobile: one column, subscriptions first. */}
+      <div className="transactions-layout">
+        <div className="transactions-subs">
+          <SubscriptionList subscriptions={subscriptions} onEnd={onEndSubscription} />
+        </div>
+        <div className="transactions-list">
+          <TransactionList transactions={transactions} onDelete={onDelete} />
+        </div>
+      </div>
 
       {/* The forms are only on the page while open, so every time they start empty */}
       <Modal isOpen={openForm === 'income'} onClose={() => setOpenForm(null)} title={t('income.title')}>

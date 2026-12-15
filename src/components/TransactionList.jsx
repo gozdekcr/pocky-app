@@ -1,7 +1,8 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatDate, formatMoney } from '../format.js'
-import { getTransactionName, sortNewestFirst } from '../transactions.js'
+import { getTransactionIcon, getTransactionName, sortNewestFirst } from '../transactions.js'
+import Icon from './icons.jsx'
 
 // Transactions: every income and expense, with a delete button on each row.
 // Subscription charges show the subscription's name and have no delete button:
@@ -21,7 +22,10 @@ function TransactionList({ transactions, onDelete }) {
 
   return (
     <section className="card">
-      <h2>{t('transactionList.title')}</h2>
+      <h2 className="card-title">
+        <Icon name="transactions" className="title-icon" />
+        {t('transactionList.title')}
+      </h2>
 
       {messageKey && (
         <p
@@ -53,28 +57,35 @@ function TransactionList({ transactions, onDelete }) {
             return (
               <li key={item.id} className="transaction">
                 <div className="transaction-main">
+                  <span className="round-icon">
+                    <Icon name={getTransactionIcon(item)} />
+                  </span>
                   <div className="transaction-text">
                     <p className="transaction-name">{name}</p>
                     <p className="muted transaction-meta">
                       {t(kindKey)} · {date}
                     </p>
                   </div>
-                  <p className={isIncome ? 'transaction-amount amount-income' : 'transaction-amount'}>
-                    {amount}
-                  </p>
-                  {!isSubscription && confirmingId !== item.id && (
-                    <button
-                      type="button"
-                      className="button-secondary"
-                      aria-label={t('transactionList.deleteLabel', { name, amount, date })}
-                      onClick={() => {
-                        setConfirmingId(item.id)
-                        setMessageKey('')
-                      }}
-                    >
-                      {t('transactionList.delete')}
-                    </button>
-                  )}
+                  {/* Amount and button stay together; on narrow screens they move
+                      to a second line, on the right */}
+                  <div className="transaction-actions">
+                    <p className={isIncome ? 'transaction-amount amount-income' : 'transaction-amount'}>
+                      {amount}
+                    </p>
+                    {!isSubscription && confirmingId !== item.id && (
+                      <button
+                        type="button"
+                        className="button-secondary"
+                        aria-label={t('transactionList.deleteLabel', { name, amount, date })}
+                        onClick={() => {
+                          setConfirmingId(item.id)
+                          setMessageKey('')
+                        }}
+                      >
+                        {t('transactionList.delete')}
+                      </button>
+                    )}
+                  </div>
                 </div>
 
                 {/* Asks first, so a wrong tap doesn't delete anything */}

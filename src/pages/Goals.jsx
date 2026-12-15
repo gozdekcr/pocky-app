@@ -3,19 +3,23 @@ import SavingsJar from '../components/SavingsJar.jsx'
 import TargetForm from '../components/TargetForm.jsx'
 import TargetGrid from '../components/TargetGrid.jsx'
 
-// Desktop: the savings jar and the weekly target form side by side, the grid below.
-// Mobile: one column in this order.
+// Same look as Home:
+// - Desktop: left column (weekly target form, then the target history band), the savings jar
+//   on the right. Both columns end on the same line; extra height goes to the jar drawing.
+// - Mobile: one column: jar, weekly target form, grid.
 function Goals({ transactions, targets, onSetTarget, savingsGoal, onSaveGoal }) {
   const { t } = useTranslation()
 
   return (
-    <div className="stack">
-      <h1>{t('pages.goals.title')}</h1>
-      <div className="card-pair">
+    <div className="goals-layout">
+      <h1 className="goals-title">{t('pages.goals.title')}</h1>
+      <div className="goals-jar">
         <SavingsJar goal={savingsGoal} onSaveGoal={onSaveGoal} />
-        <TargetForm targets={targets} onSetTarget={onSetTarget} />
       </div>
-      <TargetGrid transactions={transactions} targets={targets} />
+      <div className="goals-left">
+        <TargetForm targets={targets} onSetTarget={onSetTarget} />
+        <TargetGrid transactions={transactions} targets={targets} band />
+      </div>
     </div>
   )
 }

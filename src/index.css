@@ -151,11 +151,19 @@ body {
   overflow-x: hidden;
 }
 
+/* Page titles: big Fraunces on every page, like Home */
 h1 {
   font-family: var(--font-display);
-  font-size: 1.875rem;
+  font-size: 2.75rem;
   font-weight: 600;
-  margin: 0 0 8px;
+  line-height: 1.1;
+  margin: 8px 0 0;
+}
+
+@media (max-width: 640px) {
+  h1 {
+    font-size: 2.25rem;
+  }
 }
 
 .muted {
@@ -331,16 +339,11 @@ html {
   }
 }
 
-/* Page content */
+/* Page content: as wide as the header on every page, so everything lines up */
 .page {
-  max-width: 960px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 24px 16px;
-}
-
-/* Home: three columns, as wide as the header */
-.page-wide {
-  max-width: 1400px;
 }
 
 /* Shared pieces */
@@ -734,14 +737,17 @@ h2 {
   border-bottom: none;
 }
 
+/* One line on wide screens. On narrow ones the text keeps at least 160px:
+   the amount and the button move to a second line, on the right. */
 .transaction-main {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 12px;
+  gap: 8px 12px;
 }
 
 .transaction-text {
-  flex: 1;
+  flex: 1 1 160px;
   min-width: 0;
 }
 
@@ -752,6 +758,13 @@ h2 {
 
 .transaction-meta {
   font-size: 0.875rem;
+}
+
+.transaction-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
 
 .transaction-amount {
@@ -1010,10 +1023,12 @@ h2 {
 
 /* Modal window (Modal.jsx), used for feedback, income and the savings goal */
 .modal {
+  /* A modal can open inside a centered card (the jar); its text is always left-aligned */
+  text-align: left;
   width: min(480px, calc(100% - 32px));
   max-height: calc(100% - 32px);
   padding: 20px;
-  border: none;
+  border: 2px solid var(--color-border);
   border-radius: var(--radius);
   background: var(--color-surface);
   color: var(--color-text);
@@ -1166,13 +1181,6 @@ body::after {
 }
 
 /* ---------- Home (pages/Home.jsx), like docs/design/reference-home.png ---------- */
-
-/* Big heading above the balance banner (Fraunces, like all h1) */
-.home-heading {
-  margin: 8px 0 0;
-  font-size: 2.75rem;
-  line-height: 1.1;
-}
 
 /* Card titles with a small icon in front */
 .card-title {
@@ -1331,6 +1339,8 @@ body::after {
   background: var(--color-soft-blue);
   display: grid;
   grid-template-columns: minmax(0, 1fr);
+  /* If the band is taller than its content, the rows stay together at the top */
+  align-content: start;
   gap: 0 32px;
 }
 
@@ -1363,7 +1373,8 @@ body::after {
   border-bottom: none;
 }
 
-.recent-icon {
+/* Round icon in front of a list row (recent transactions, all transactions, subscriptions) */
+.round-icon {
   width: 40px;
   height: 40px;
   flex-shrink: 0;
@@ -1493,4 +1504,78 @@ body::after {
   .grid-band .grid-summary { grid-area: summary; }
   .grid-band .grid { grid-area: squares; width: 420px; }
   .grid-band .legend { grid-area: legend; margin: 12px 0 0; }
+}
+
+/* ---------- Transactions (pages/Transactions.jsx) ---------- */
+/* Mobile: one column, subscriptions first. Desktop: all transactions on the left (wide),
+   subscriptions on the right. Each card is as tall as its content. */
+.transactions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+@media (min-width: 900px) {
+  .transactions-layout {
+    grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+    grid-template-areas: 'list subs';
+  }
+
+  .transactions-list { grid-area: list; }
+  .transactions-subs { grid-area: subs; }
+}
+
+/* ---------- Goals (pages/Goals.jsx): same look as Home ---------- */
+.goals-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+.goals-left {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+/* The jar wrapper passes its height on, so the jar card fills the grid cell */
+.goals-jar {
+  display: flex;
+  flex-direction: column;
+}
+
+.goals-jar > .card {
+  flex: 1;
+}
+
+@media (min-width: 900px) {
+  .goals-layout {
+    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
+    grid-template-areas:
+      'title title'
+      'left  jar';
+  }
+
+  .goals-title { grid-area: title; }
+  .goals-left { grid-area: left; }
+  .goals-jar { grid-area: jar; }
+
+  /* The band takes any extra height, so the left column and the jar end on the same line */
+  .goals-left > .grid-band {
+    flex: 1;
+  }
+
+  /* A smaller jar drawing than on Home, so the jar card isn't taller than the left column;
+     any extra height then goes to the jar stage instead of an empty band */
+  .goals-jar .jar {
+    width: min(160px, 100%);
+  }
+}
+
+/* ---------- Reports and Settings: not built yet ---------- */
+.empty-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
 }

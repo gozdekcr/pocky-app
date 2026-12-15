@@ -1,9 +1,11 @@
 # Pocky
 
+Live: https://pocky-app.vercel.app
+
 For students who want to save money but lose track of where it goes: set a weekly spending target and see each week marked on a grid, like GitHub's contribution graph.
 
 ## Status
-In progress. First version will be live on 16 December 2026.
+The first version is live at https://pocky-app.vercel.app. Work on the next features continues.
 
 ## Planned features
 - Quick add for one-time expenses, with category chips

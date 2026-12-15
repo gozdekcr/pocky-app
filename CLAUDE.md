@@ -32,7 +32,7 @@ On mobile the nav moves to a bar at the bottom (icon above the label).
    - After quick add, show how many days this expense delays the savings goal. (Thursday)
    - "What if I buy it?": enter a planned purchase, see delay in days before buying. (Thursday)
    - Recent transactions: last 5, with "Tümünü gör" linking to Transactions.
-   Look: docs/design/reference-home.png. Home is 1400px wide (other pages 960px).
+   Look: docs/design/reference-home.png. Every page is 1400px wide, like the header.
    Desktop (≥900px):
    - Top of left + middle: big Fraunces heading (home.heading, "Paranla aranı iyi tut." for now).
    - Left: wide, short navy balance banner (tilted top edge) → weekly target → donut chart with category list.
@@ -44,21 +44,28 @@ On mobile the nav moves to a bar at the bottom (icon above the label).
    Mobile (one column): heading → balance → quick add → what if → weekly target → savings jar →
    donut → grid band → recent transactions.
    No row of identical stat cards.
+All pages: big Fraunces h1 title, same cards, colors, icons, buttons and chips as Home.
+Forms (add income, add subscription, savings goal) open in modals; the page shows lists and summaries.
+
 2. Transactions
    - Add income with date (salary, allowance, scholarship)
    - Add subscriptions once (monthly or yearly); applied automatically each period
    - List of all income and expenses
+   Title row: h1 with "Gelir ekle" and "Abonelik ekle" buttons (each opens a modal).
+   Desktop: all transactions on the left (wider), subscriptions on the right.
+   Mobile (one column): subscriptions → all transactions. Rows have a round category icon.
 3. Goals
    - Savings goal: name, target amount, saved so far, target date, motivation note.
      Shown as the same savings jar card as Home. "Hedef belirle" / "Hedefi düzenle" opens the
      form in a modal (also on Home, no page change); removing asks for confirmation first.
    - Weekly spending target: user sets an amount (e.g. 100 TL)
    - Target history grid, like GitHub's contribution graph. One square = one week.
-   Desktop: savings jar and weekly target form side by side (same height), grid below at full width.
+   Desktop: left column = weekly target form (a card, not a modal) → target history band;
+   savings jar on the right. Both columns end on the same line.
    Mobile (one column): savings jar → weekly target form → grid.
-4. Reports
+4. Reports (not built yet: title + "coming soon" card)
    - Spending by month and year, by category
-5. Settings
+5. Settings (not built yet: title + "coming soon" card)
    - Dark / light mode, language
 
 ## Target history grid

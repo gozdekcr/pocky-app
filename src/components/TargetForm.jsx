@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatPeriodRange, parseAmount } from '../format.js'
 import { TARGET_PERIOD, getCurrentPeriodStart, toDateString } from '../period.js'
+import Icon from './icons.jsx'
 
 // Goals: set, change or remove the target of the current period only.
 function TargetForm({ targets, onSetTarget }) {
@@ -51,7 +52,10 @@ function TargetForm({ targets, onSetTarget }) {
 
   return (
     <section className="card">
-      <h2>{t(`${periodText}.formTitle`)}</h2>
+      <h2 className="card-title">
+        <Icon name="calendar" className="title-icon" />
+        {t(`${periodText}.formTitle`)}
+      </h2>
       <p className="muted card-subtitle">{formatPeriodRange(periodStart)}</p>
 
       <form onSubmit={handleSubmit} noValidate>
