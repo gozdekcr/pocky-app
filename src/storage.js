@@ -49,6 +49,41 @@ export function saveTransactions(list) {
   return writeJson(TRANSACTIONS_KEY, list)
 }
 
+// Savings goal: only one at a time. Looks like:
+// { name: 'New laptop', targetAmount: 5000, savedAmount: 1200, targetDate: '2027-06-01', note: '...' }
+const SAVINGS_GOAL_KEY = 'pocky-savings-goal'
+
+function isValidSavingsGoal(goal) {
+  return (
+    goal !== null &&
+    typeof goal === 'object' &&
+    typeof goal.name === 'string' &&
+    typeof goal.targetAmount === 'number' &&
+    goal.targetAmount > 0 &&
+    typeof goal.savedAmount === 'number' &&
+    goal.savedAmount >= 0 &&
+    typeof goal.targetDate === 'string'
+  )
+}
+
+// Returns the saved goal, or null if there is none (or it is broken).
+export function loadSavingsGoal() {
+  const goal = readJson(SAVINGS_GOAL_KEY)
+  if (!isValidSavingsGoal(goal)) return null
+  return { ...goal, note: typeof goal.note === 'string' ? goal.note : '' }
+}
+
+// goal = null removes it. Returns false if saving failed.
+export function saveSavingsGoal(goal) {
+  if (goal !== null) return writeJson(SAVINGS_GOAL_KEY, goal)
+  try {
+    localStorage.removeItem(SAVINGS_GOAL_KEY)
+    return true
+  } catch {
+    return false
+  }
+}
+
 // Targets: the first day of each period -> the target for that period in TL.
 // Example for weeks: { "2026-12-14": 100 }. A period that isn't listed has no target.
 // Each period type (week, month...) is saved under its own key, so they never mix.

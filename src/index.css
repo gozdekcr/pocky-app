@@ -513,6 +513,19 @@ h2 {
   font-weight: 500;
 }
 
+/* Savings goal card on Home */
+.goal-name {
+  margin: -8px 0 4px;
+  font-weight: 500;
+  color: var(--color-text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.goal-note {
+  margin: 12px 0 0;
+  overflow-wrap: anywhere;
+}
+
 /* Feedback window */
 .modal {
   width: min(480px, calc(100% - 32px));

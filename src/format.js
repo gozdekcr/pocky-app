@@ -46,6 +46,26 @@ export function parseAmount(text) {
   return amount > 0 ? amount : null
 }
 
+// Like parseAmount, but an empty box or "0" means 0 (e.g. "saved so far").
+// Returns null only for text that isn't a number.
+export function parseOptionalAmount(text) {
+  const cleaned = String(text).trim()
+  if (cleaned === '' || /^0+([.,]0{1,2})?$/.test(cleaned)) return 0
+  return parseAmount(cleaned)
+}
+
+// A number written the way the user would type it: 64.5 -> "64,5" in Turkish, "64.5" in English.
+export function amountToInput(amount) {
+  return i18n.language === 'en' ? String(amount) : String(amount).replace('.', ',')
+}
+
+// Days from today to a "YYYY-MM-DD" date. 0 = today, negative = already passed.
+export function daysUntil(dateString) {
+  const oneDay = 24 * 60 * 60 * 1000
+  // Math.round evens out the 1-hour shifts of daylight saving time.
+  return Math.round((parseDate(dateString) - parseDate(todayString())) / oneDay)
+}
+
 // Today's date in local time as "YYYY-MM-DD".
 export function todayString() {
   return toDateString(new Date())

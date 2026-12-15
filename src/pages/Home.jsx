@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import QuickAdd from '../components/QuickAdd.jsx'
+import SavingsGoalCard from '../components/SavingsGoalCard.jsx'
 import SpendingChart from '../components/SpendingChart.jsx'
 import TargetCard from '../components/TargetCard.jsx'
 import { formatMoney, isThisMonth } from '../format.js'
@@ -11,7 +12,7 @@ function sumOfType(list, type) {
     .reduce((total, item) => total + item.amount, 0)
 }
 
-function Home({ transactions, targets, onAdd }) {
+function Home({ transactions, targets, savingsGoal, onAdd }) {
   const { t } = useTranslation()
 
   const thisMonth = transactions.filter((item) => isThisMonth(item.date))
@@ -35,6 +36,9 @@ function Home({ transactions, targets, onAdd }) {
       <TargetCard transactions={transactions} targets={targets} />
 
       <QuickAdd onAdd={onAdd} />
+
+      {/* "What if I buy it?" goes between these two (step 6c) */}
+      <SavingsGoalCard goal={savingsGoal} />
 
       <SpendingChart expenses={monthExpenses} />
     </div>

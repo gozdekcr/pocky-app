@@ -161,5 +161,47 @@
       "offline": "İnternet bağlantın yok gibi görünüyor. Bağlanınca tekrar dene, mesajın burada duruyor.",
       "failed": "Mesaj gönderilemedi. Biraz sonra tekrar dene, mesajın burada duruyor."
     }
+  },
+  "savingsGoal": {
+    "title": "Birikim hedefi",
+    "cardTitle": "Birikim hedefin",
+    "noGoal": "Henüz bir birikim hedefin yok. Neye para biriktirdiğini yaz, ilerlemeni burada gör.",
+    "setGoalLink": "Hedef belirle",
+    "editLink": "Hedefi düzenle",
+    "savedOf": "{{target}} hedefinden {{saved}} biriktirdin",
+    "left_one": "{{amount}} kaldı. Hedef tarihine {{count}} gün var.",
+    "left_other": "{{amount}} kaldı. Hedef tarihine {{count}} gün var.",
+    "dueToday": "{{amount}} kaldı. Hedef tarihin bugün.",
+    "pastDue": "{{amount}} kaldı ve hedef tarihin geçti. İstersen hedefini düzenleyip yeni bir tarih seçebilirsin.",
+    "reached": "Hedefine ulaştın. İstersen yeni bir hedef belirleyebilirsin.",
+    "targetDate": "Hedef tarih: {{date}}",
+    "noteQuote": "“{{note}}”",
+    "form": {
+      "nameLabel": "Neye biriktiriyorsun?",
+      "namePlaceholder": "Örn. Yeni laptop",
+      "targetLabel": "Hedef tutar (TL)",
+      "targetPlaceholder": "Örn. 5000",
+      "savedLabel": "Şu ana kadar biriktirdiğin (TL)",
+      "savedHint": "Biriktirdikçe buradan güncelleyebilirsin. Henüz yoksa boş bırak.",
+      "savedPlaceholder": "Örn. 1200",
+      "dateLabel": "Hedef tarih",
+      "noteLabel": "Motivasyon notu (isteğe bağlı)",
+      "notePlaceholder": "Örn. Derslerimi kendi bilgisayarımda yapmak istiyorum.",
+      "save": "Kaydet",
+      "remove": "Hedefi kaldır",
+      "confirmRemove": "Birikim hedefin silinsin mi? Geri alınamaz.",
+      "confirmYes": "Evet, kaldır",
+      "cancel": "Vazgeç",
+      "saved": "Birikim hedefin kaydedildi.",
+      "removed": "Birikim hedefin kaldırıldı."
+    },
+    "errors": {
+      "noName": "Hedefine bir isim ver, örneğin \"Yeni laptop\".",
+      "targetEmpty": "Bir hedef tutarı yaz.",
+      "targetInvalid": "Tutarı sayı olarak yaz, örneğin 5000 veya 5000,50.",
+      "savedInvalid": "Biriktirdiğin tutarı sayı olarak yaz, örneğin 1200. Henüz biriktirmediysen boş bırak.",
+      "noDate": "Bir hedef tarihi seç.",
+      "pastDate": "Hedef tarihi bugün ya da daha sonrası olmalı."
+    }
   }
 }

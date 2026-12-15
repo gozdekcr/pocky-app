@@ -161,5 +161,47 @@
       "offline": "You seem to be offline. Try again when you're connected. Your message is still here.",
       "failed": "The message couldn't be sent. Try again in a moment. Your message is still here."
     }
+  },
+  "savingsGoal": {
+    "title": "Savings goal",
+    "cardTitle": "Your savings goal",
+    "noGoal": "You don't have a savings goal yet. Write what you're saving for and see your progress here.",
+    "setGoalLink": "Set a goal",
+    "editLink": "Edit goal",
+    "savedOf": "{{saved}} of {{target}} saved",
+    "left_one": "{{amount}} to go. {{count}} day until your target date.",
+    "left_other": "{{amount}} to go. {{count}} days until your target date.",
+    "dueToday": "{{amount}} to go. Your target date is today.",
+    "pastDue": "{{amount}} to go and your target date has passed. You can edit your goal and choose a new date.",
+    "reached": "You reached your goal. You can set a new one if you like.",
+    "targetDate": "Target date: {{date}}",
+    "noteQuote": "“{{note}}”",
+    "form": {
+      "nameLabel": "What are you saving for?",
+      "namePlaceholder": "e.g. New laptop",
+      "targetLabel": "Target amount (TL)",
+      "targetPlaceholder": "e.g. 5000",
+      "savedLabel": "Saved so far (TL)",
+      "savedHint": "Update this as you save. Leave it empty if you haven't started yet.",
+      "savedPlaceholder": "e.g. 1200",
+      "dateLabel": "Target date",
+      "noteLabel": "Motivation note (optional)",
+      "notePlaceholder": "e.g. I want to study on my own computer.",
+      "save": "Save",
+      "remove": "Remove goal",
+      "confirmRemove": "Remove your savings goal? This can't be undone.",
+      "confirmYes": "Yes, remove",
+      "cancel": "Cancel",
+      "saved": "Your savings goal is saved.",
+      "removed": "Your savings goal is removed."
+    },
+    "errors": {
+      "noName": "Give your goal a name, like \"New laptop\".",
+      "targetEmpty": "Enter a target amount.",
+      "targetInvalid": "Enter the amount as a number, like 5000 or 5000.50.",
+      "savedInvalid": "Enter the saved amount as a number, like 1200. Leave it empty if you haven't saved yet.",
+      "noDate": "Choose a target date.",
+      "pastDate": "The target date must be today or later."
+    }
   }
 }

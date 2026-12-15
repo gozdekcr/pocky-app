@@ -7,12 +7,27 @@ import Goals from './pages/Goals.jsx'
 import Reports from './pages/Reports.jsx'
 import Settings from './pages/Settings.jsx'
 import { TARGET_PERIOD } from './period.js'
-import { loadTargets, loadTransactions, saveTargets, saveTransactions } from './storage.js'
+import {
+  loadSavingsGoal,
+  loadTargets,
+  loadTransactions,
+  saveSavingsGoal,
+  saveTargets,
+  saveTransactions,
+} from './storage.js'
 
 function App() {
   // All data lives here, so every page sees the same values.
   const [transactions, setTransactions] = useState(loadTransactions)
   const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
+  const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
+
+  // Saves the savings goal. goal = null removes it.
+  // Returns false if it couldn't be saved to localStorage.
+  function updateSavingsGoal(goal) {
+    setSavingsGoal(goal)
+    return saveSavingsGoal(goal)
+  }
 
   // Adds one transaction. Returns false if it couldn't be saved to localStorage.
   function addTransaction(transaction) {
@@ -48,7 +63,14 @@ function App() {
         <Routes>
           <Route
             path="/"
-            element={<Home transactions={transactions} targets={targets} onAdd={addTransaction} />}
+            element={
+              <Home
+                transactions={transactions}
+                targets={targets}
+                savingsGoal={savingsGoal}
+                onAdd={addTransaction}
+              />
+            }
           />
           <Route
             path="/transactions"
@@ -63,7 +85,13 @@ function App() {
           <Route
             path="/goals"
             element={
-              <Goals transactions={transactions} targets={targets} onSetTarget={setTarget} />
+              <Goals
+                transactions={transactions}
+                targets={targets}
+                onSetTarget={setTarget}
+                savingsGoal={savingsGoal}
+                onSaveGoal={updateSavingsGoal}
+              />
             }
           />
           <Route path="/reports" element={<Reports />} />
