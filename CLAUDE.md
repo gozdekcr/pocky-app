@@ -51,7 +51,7 @@ Header (all pages): app name, nav, "Send feedback" button (opens Web3Forms modal
    - Dark / light mode, language
 
 ## Target history grid
-- Week under target: purple
+- Week under target: blue
 - Week over target: light gray
 - No data: empty outlined square
 - Current week: shown as in progress (e.g. partly filled or dashed outline)
@@ -67,7 +67,7 @@ Shown only for expenses, and only when there is a savings goal that isn't reache
 Used in Home: after quick add and in "What if I buy it?".
 
 ## Design
-- Font: Shantell Sans (weights 400, 500, 700). Corner radius: 16px.
+- Font: Nunito (weights 400, 600, 700). Corner radius: 16px.
 - Simple, minimal, easy to use. Few elements per screen.
 - Colors from docs/design-rules.md. Dark mode uses the dark variants defined there.
 - Charts: Recharts, chart palette from docs/design-rules.md.
