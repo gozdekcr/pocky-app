@@ -54,8 +54,7 @@
   --jar-lid-band: #3B648C;
   --jar-ribbon: #84333A;
   --jar-tag: #FBF3EC;
-  --jar-coin: #E2B65C; /* gold */
-  --jar-coin-edge: #B88A2E;
+  --jar-fill: rgba(24, 62, 100, 0.7); /* primary navy, 70% */
 
   /* Quick add tabs: the one not chosen */
   --color-tab: #EFE7E0;
@@ -123,8 +122,7 @@
   --jar-lid-band: #8FAAC2;
   --jar-ribbon: #E07A82;
   --jar-tag: #FBF3EC;
-  --jar-coin: #E2B65C;
-  --jar-coin-edge: #8F6A22;
+  --jar-fill: rgba(199, 216, 229, 0.7); /* dark-mode primary, 70% */
 
   --color-tab: #22394F;
 
@@ -875,13 +873,13 @@ h2 {
   align-self: stretch;
 }
 
-/* The coins rise smoothly when money is added */
-.jar-coins {
-  transition: transform 0.8s ease-out;
+/* The water rises when the page loads and when money is added */
+.jar-water {
+  transition: transform 0.6s ease-out;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .jar-coins {
+  .jar-water {
     transition: none;
   }
 }

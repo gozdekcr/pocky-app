@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { daysUntil, formatDate, formatMoney, parseAmount } from '../format.js'
 import Icon from './icons.jsx'
@@ -8,32 +8,38 @@ import SavingsGoalForm from './SavingsGoalForm.jsx'
 // The glass jar, in SVG units (120 × 150): a short neck, round shoulders,
 // straight sides, a flat bottom. Like the jar in docs/design/reference-home.png.
 const JAR_PATH = 'M38 30V36Q16 42 16 64V128Q16 144 32 144H88Q104 144 104 128V64Q104 42 82 36V30Z'
-const FILL_TOP = 32 // the coins reach the neck when the goal is reached
-const FILL_BOTTOM = 144
-const FILL_HEIGHT = FILL_BOTTOM - FILL_TOP
+const BODY_TOP = 30 // where the jar body starts (the neck)
+const BODY_BOTTOM = 144
+const BODY_HEIGHT = BODY_BOTTOM - BODY_TOP
 
-// A pile of coins that fills the whole jar: rows of flat coins, every other row shifted.
-const COINS = []
-for (let row = 0; ; row++) {
-  const cy = FILL_BOTTOM - 5 - row * 8
-  if (cy - 5 < FILL_TOP) break
-  for (let cx = row % 2 === 0 ? 24 : 35; cx <= 98; cx += 22) {
-    COINS.push({ key: `${row}-${cx}`, cx, cy })
-  }
+// The water: a soft wave along the top (2 units up and down around y = 0),
+// and a solid block under it, taller than the whole jar body.
+const WATER_PATH = 'M0 0Q7.5 -4 15 0T30 0T45 0T60 0T75 0T90 0T105 0T120 0V130H0Z'
+const WAVE = 2
+
+// Where the middle of the wave sits for "filled" (0–1).
+function waterLevel(filled) {
+  // Empty: the whole wave is below the bottom of the jar
+  if (filled <= 0) return BODY_BOTTOM + WAVE + 1
+  // Full: the low points of the wave are above the neck, so there is no gap
+  if (filled >= 1) return BODY_TOP - WAVE - 1
+  return BODY_BOTTOM - filled * BODY_HEIGHT
 }
 
-// Anything above 0 shows at least about one row of coins.
-const MIN_VISIBLE = 0.08
-
-// The drawing. "filled" is 0–1. The pile is pushed down by the empty part,
+// The drawing. "filled" is 0–1. The water is pushed down by the empty part,
 // and the jar shape cuts off everything outside it, so it looks like it fills up.
 // Colors are CSS variables (index.css), so the jar follows light / dark mode.
 // Hidden from screen readers: the same numbers are written as text next to it.
 function JarDrawing({ filled }) {
   // useId gives something like ":r1:"; only letters and numbers are safe in url(#...).
   const clipId = `jar-${useId().replace(/[^a-zA-Z0-9]/g, '')}`
-  const shown = filled > 0 ? Math.max(filled, MIN_VISIBLE) : 0
-  const pileOffset = FILL_HEIGHT * (1 - shown)
+  // Starts empty and moves to "filled" one frame later, so the water rises
+  // when the page loads; later changes (money added) rise the same way.
+  const [shown, setShown] = useState(0)
+  useEffect(() => {
+    const frame = requestAnimationFrame(() => setShown(filled))
+    return () => cancelAnimationFrame(frame)
+  }, [filled])
 
   return (
     <svg className="jar" viewBox="0 0 120 150" aria-hidden="true" focusable="false">
@@ -46,21 +52,13 @@ function JarDrawing({ filled }) {
       {/* light blue glass */}
       <path d={JAR_PATH} style={{ fill: 'var(--jar-glass)' }} />
 
-      {/* the coins, cut to the jar shape */}
+      {/* the water, cut to the jar shape */}
       <g clipPath={`url(#${clipId})`}>
-        <g className="jar-coins" style={{ transform: `translateY(${pileOffset}px)` }}>
-          {COINS.map((coin) => (
-            <ellipse
-              key={coin.key}
-              cx={coin.cx}
-              cy={coin.cy}
-              rx="11"
-              ry="5"
-              style={{ fill: 'var(--jar-coin)', stroke: 'var(--jar-coin-edge)' }}
-              strokeWidth="1.5"
-            />
-          ))}
-        </g>
+        <path
+          className="jar-water"
+          d={WATER_PATH}
+          style={{ fill: 'var(--jar-fill)', transform: `translateY(${waterLevel(shown)}px)` }}
+        />
       </g>
 
       {/* shine on the glass, then the glass outline */}
@@ -151,7 +149,7 @@ function AddMoneyForm({ onDone }) {
   )
 }
 
-// The savings goal as a glass jar that fills with coins. Used on Home and Goals.
+// The savings goal as a glass jar that fills with blue from the bottom up. Used on Home and Goals.
 // "Add money" and "Edit goal" both open a modal right here, so no page change is needed.
 function SavingsJar({ goal, onSaveGoal }) {
   const { t } = useTranslation()
