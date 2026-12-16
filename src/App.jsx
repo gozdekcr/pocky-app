@@ -122,7 +122,7 @@ function App() {
               />
             }
           />
-          <Route path="/reports" element={<Reports />} />
+          <Route path="/reports" element={<Reports transactions={allTransactions} />} />
           <Route path="/settings" element={<Settings />} />
           {/* Unknown addresses go back to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />

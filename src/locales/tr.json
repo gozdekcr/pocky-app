@@ -298,5 +298,22 @@
     "title": "Son işlemler",
     "seeAll": "Tümünü gör",
     "empty": "Henüz işlem yok. Hızlı ekle ile ilk harcamanı ya da gelirini ekleyebilirsin."
+  },
+  "reports": {
+    "viewLabel": "Rapor dönemi",
+    "monthly": "Aylık",
+    "yearly": "Yıllık",
+    "previousMonth": "Önceki ay",
+    "nextMonth": "Sonraki ay",
+    "previousYear": "Önceki yıl",
+    "nextYear": "Sonraki yıl",
+    "summaryTitle": "Gelir ve harcama",
+    "income": "Gelir",
+    "spending": "Harcama",
+    "net": "Kalan",
+    "categoryTitle": "Kategorilere göre harcama",
+    "monthlyTitle": "Aylara göre harcama",
+    "noSpending": "Bu dönemde harcama yok.",
+    "empty": "{{period}} için kayıt yok. Gelir ya da harcama ekledikçe raporun burada görünür."
   }
 }

@@ -81,3 +81,15 @@ export function todayString() {
 export function isThisMonth(dateString) {
   return dateString.slice(0, 7) === todayString().slice(0, 7)
 }
+
+// Year 2026, month 11 (0 = January) -> "Aralık 2026" / "December 2026".
+export function formatMonthYear(year, month) {
+  const locale = i18n.language === 'en' ? 'en-GB' : 'tr-TR'
+  return new Intl.DateTimeFormat(locale, { month: 'long', year: 'numeric' }).format(new Date(year, month, 1))
+}
+
+// Month 0 -> "Oca" / "Jan" (short month name, e.g. under a bar chart).
+export function formatMonthShort(month) {
+  const locale = i18n.language === 'en' ? 'en-GB' : 'tr-TR'
+  return new Intl.DateTimeFormat(locale, { month: 'short' }).format(new Date(2026, month, 1))
+}

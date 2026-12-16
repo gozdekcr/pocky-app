@@ -4,8 +4,9 @@ import { CATEGORIES } from '../categories.js'
 import { formatMoney } from '../format.js'
 import Icon from './icons.jsx'
 
-// Donut chart of this month's expenses by category, with the total in the middle.
-function SpendingChart({ expenses }) {
+// Donut chart of expenses by category, with the total in the middle.
+// Home shows this month; Reports passes its own title and empty text for the chosen month or year.
+function SpendingChart({ expenses, title, emptyText }) {
   const { t } = useTranslation()
 
   // One entry per category that has spending, in the fixed category order.
@@ -24,11 +25,11 @@ function SpendingChart({ expenses }) {
     <section className="card spend-card">
       <h2 className="card-title">
         <Icon name="chart" className="title-icon" />
-        {t('chart.title')}
+        {title ?? t('chart.title')}
       </h2>
 
       {data.length === 0 ? (
-        <p className="muted">{t('chart.empty')}</p>
+        <p className="muted">{emptyText ?? t('chart.empty')}</p>
       ) : (
         <div className="chart-layout">
           <div className="chart">

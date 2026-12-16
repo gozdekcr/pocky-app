@@ -1571,7 +1571,157 @@ body::after {
   }
 }
 
-/* ---------- Reports and Settings: not built yet ---------- */
+/* ---------- Reports (pages/Reports.jsx) ---------- */
+/* "Monthly | Yearly" tabs and the ‹ December 2026 › arrows. Side by side, or stacked on small screens. */
+.reports-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.reports-tabs {
+  flex: 0 1 320px;
+  margin-bottom: 0;
+}
+
+.period-nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+/* Fixed width, so the arrows don't jump when the month name gets longer or shorter */
+.period-name {
+  min-width: 9.5em;
+  margin: 0;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+.icon-button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.icon-button:disabled:hover {
+  border-color: var(--color-control-border);
+}
+
+/* Mobile: one column. Wide screens: see the media query below. */
+.reports-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: start;
+}
+
+/* Income, spending and what is left over, one row each */
+.summary-list {
+  margin: 0;
+}
+
+.summary-list div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.summary-list dt {
+  color: var(--color-text-secondary);
+}
+
+.summary-list dd {
+  margin: 0;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* "Left over": the last row, a bit bigger and without a line under it */
+.summary-list .summary-net {
+  border-bottom: none;
+  font-size: 1.25rem;
+}
+
+.summary-list .summary-net dt {
+  color: var(--color-text);
+  font-weight: 700;
+}
+
+/* Month names under the bars */
+.monthly-chart .recharts-cartesian-axis-tick-value {
+  fill: var(--color-text-secondary);
+}
+
+/* Which color is which category */
+.monthly-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  list-style: none;
+  margin: 12px 0 8px;
+  padding: 0;
+  font-size: 0.875rem;
+}
+
+.monthly-legend li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* The month totals: two columns when there is room, so the card isn't too long */
+@media (min-width: 641px) {
+  .monthly-list {
+    columns: 2;
+    column-gap: 32px;
+  }
+
+  .monthly-list li {
+    break-inside: avoid;
+  }
+}
+
+@media (min-width: 900px) {
+  /* Month: summary and donut side by side */
+  .reports-layout-month {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  }
+
+  /* Year: summary and donut on the left, bars by month on the right */
+  .reports-layout-year {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+    grid-template-areas:
+      'summary monthly'
+      'donut   monthly';
+    /* Extra height goes to the donut row, not to a gap under the summary */
+    grid-template-rows: auto 1fr;
+  }
+
+  .reports-layout-year .reports-summary { grid-area: summary; }
+  .reports-layout-year .reports-donut { grid-area: donut; }
+  .reports-layout-year .reports-monthly { grid-area: monthly; }
+
+  /* Both columns end on the same line: the donut card and the bar card fill their cells */
+  .reports-layout-year .reports-donut,
+  .reports-layout-year .reports-monthly {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .reports-layout-year .reports-donut > .card,
+  .reports-layout-year .reports-monthly > .card {
+    flex: 1;
+  }
+}
+
+/* ---------- Settings: not built yet ---------- */
 .empty-card {
   display: flex;
   align-items: center;

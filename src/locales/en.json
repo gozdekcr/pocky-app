@@ -298,5 +298,22 @@
     "title": "Recent transactions",
     "seeAll": "See all",
     "empty": "No transactions yet. Add your first expense or income with quick add."
+  },
+  "reports": {
+    "viewLabel": "Report period",
+    "monthly": "Monthly",
+    "yearly": "Yearly",
+    "previousMonth": "Previous month",
+    "nextMonth": "Next month",
+    "previousYear": "Previous year",
+    "nextYear": "Next year",
+    "summaryTitle": "Income and spending",
+    "income": "Income",
+    "spending": "Spending",
+    "net": "Left over",
+    "categoryTitle": "Spending by category",
+    "monthlyTitle": "Spending by month",
+    "noSpending": "No spending in this period.",
+    "empty": "Nothing recorded for {{period}}. Your report shows up here as you add income or expenses."
   }
 }
