@@ -49,6 +49,14 @@ function App() {
     return saveSubscriptions(next)
   }
 
+  // Replaces one subscription with its edited version (applySubscriptionEdit).
+  // Returns false if it couldn't be saved to localStorage.
+  function updateSubscription(updated) {
+    const next = subscriptions.map((sub) => (sub.id === updated.id ? updated : sub))
+    setSubscriptions(next)
+    return saveSubscriptions(next)
+  }
+
   // Ends a subscription today: past charges stay, no new ones are added.
   function endSubscription(id) {
     const next = subscriptions.map((sub) => (sub.id === id ? { ...sub, endDate: todayString() } : sub))
@@ -116,6 +124,7 @@ function App() {
                 onAdd={addTransaction}
                 onDelete={deleteTransaction}
                 onAddSubscription={addSubscription}
+                onUpdateSubscription={updateSubscription}
                 onEndSubscription={endSubscription}
               />
             }

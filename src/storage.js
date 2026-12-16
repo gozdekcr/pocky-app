@@ -123,13 +123,29 @@ function isValidSubscription(sub) {
   )
 }
 
+// One old price of a subscription (see pastPeriods in subscriptions.js).
+function isValidPastPeriod(past) {
+  return (
+    past !== null &&
+    typeof past === 'object' &&
+    typeof past.amount === 'number' &&
+    past.amount > 0 &&
+    (past.period === 'monthly' || past.period === 'yearly') &&
+    /^\d{4}-\d{2}-\d{2}$/.test(past.startDate) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(past.endDate)
+  )
+}
+
 export function loadSubscriptions() {
   const data = readJson(SUBSCRIPTIONS_KEY)
   if (!Array.isArray(data)) return []
   // Skip broken entries instead of crashing; a missing end date means "still running".
-  return data
-    .filter(isValidSubscription)
-    .map((sub) => ({ ...sub, endDate: typeof sub.endDate === 'string' ? sub.endDate : null }))
+  // Subscriptions saved before editing existed have no pastPeriods: they get an empty list.
+  return data.filter(isValidSubscription).map((sub) => ({
+    ...sub,
+    endDate: typeof sub.endDate === 'string' ? sub.endDate : null,
+    pastPeriods: Array.isArray(sub.pastPeriods) ? sub.pastPeriods.filter(isValidPastPeriod) : [],
+  }))
 }
 
 export function saveSubscriptions(list) {

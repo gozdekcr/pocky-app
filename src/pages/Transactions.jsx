@@ -2,23 +2,43 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import IncomeForm from '../components/IncomeForm.jsx'
 import Modal from '../components/Modal.jsx'
+import SubscriptionEditForm from '../components/SubscriptionEditForm.jsx'
 import SubscriptionForm from '../components/SubscriptionForm.jsx'
 import SubscriptionList from '../components/SubscriptionList.jsx'
 import TransactionList from '../components/TransactionList.jsx'
 import { formatDate, formatMoney } from '../format.js'
 
 // Income and subscriptions are added here (each in a modal), then the lists.
-function Transactions({ transactions, subscriptions, onAdd, onDelete, onAddSubscription, onEndSubscription }) {
+// Clicking a subscription opens it in a modal to change or end it.
+function Transactions({
+  transactions,
+  subscriptions,
+  onAdd,
+  onDelete,
+  onAddSubscription,
+  onUpdateSubscription,
+  onEndSubscription,
+}) {
   const { t } = useTranslation()
-  // Which modal is open: 'income', 'subscription' or null.
+  // Which modal is open: 'income', 'subscription', 'editSubscription' or null.
   const [openForm, setOpenForm] = useState(null)
-  // The last added item, for the message above the lists:
-  // { kind: 'income', amount, source, date, saved } | { kind: 'subscription', name, saved }
+  // The id of the subscription in the edit modal.
+  const [editingId, setEditingId] = useState(null)
+  // What just happened, for the message above the lists:
+  // { kind: 'income', amount, source, date, saved }
+  // | { kind: 'subscription' | 'subscriptionSaved' | 'subscriptionEnded', name, saved }
   const [added, setAdded] = useState(null)
+
+  const editing = subscriptions.find((sub) => sub.id === editingId) ?? null
 
   function open(form) {
     setAdded(null)
     setOpenForm(form)
+  }
+
+  function openEdit(id) {
+    setEditingId(id)
+    open('editSubscription')
   }
 
   function handleDone(result) {
@@ -27,8 +47,13 @@ function Transactions({ transactions, subscriptions, onAdd, onDelete, onAddSubsc
   }
 
   function addedText() {
-    if (added.kind === 'subscription') {
-      return added.saved ? t('subscriptions.success', { name: added.name }) : t('errors.saveFailed')
+    if (added.kind !== 'income') {
+      const keys = {
+        subscription: 'subscriptions.success',
+        subscriptionSaved: 'subscriptions.saved',
+        subscriptionEnded: 'subscriptions.ended',
+      }
+      return added.saved ? t(keys[added.kind], { name: added.name }) : t('errors.saveFailed')
     }
     return added.saved
       ? t('income.success', {
@@ -68,7 +93,7 @@ function Transactions({ transactions, subscriptions, onAdd, onDelete, onAddSubsc
           Mobile: one column, subscriptions first. */}
       <div className="transactions-layout">
         <div className="transactions-subs">
-          <SubscriptionList subscriptions={subscriptions} onEnd={onEndSubscription} />
+          <SubscriptionList subscriptions={subscriptions} onEdit={openEdit} />
         </div>
         <div className="transactions-list">
           <TransactionList transactions={transactions} onDelete={onDelete} />
@@ -81,6 +106,22 @@ function Transactions({ transactions, subscriptions, onAdd, onDelete, onAddSubsc
       </Modal>
       <Modal isOpen={openForm === 'subscription'} onClose={() => setOpenForm(null)} title={t('subscriptions.title')}>
         {openForm === 'subscription' && <SubscriptionForm onAdd={onAddSubscription} onDone={handleDone} />}
+      </Modal>
+      <Modal
+        isOpen={openForm === 'editSubscription' && editing !== null}
+        onClose={() => setOpenForm(null)}
+        title={t('subscriptions.editTitle')}
+      >
+        {/* key: a different subscription starts the form fresh with its own values */}
+        {openForm === 'editSubscription' && editing !== null && (
+          <SubscriptionEditForm
+            key={editing.id}
+            subscription={editing}
+            onSave={onUpdateSubscription}
+            onEnd={onEndSubscription}
+            onDone={handleDone}
+          />
+        )}
       </Modal>
     </div>
   )

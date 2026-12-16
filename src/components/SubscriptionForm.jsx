@@ -41,7 +41,15 @@ function SubscriptionForm({ onAdd, onDone }) {
       return
     }
 
-    const subscription = { id: createId(), name: name.trim(), amount, period, startDate, endDate: null }
+    const subscription = {
+      id: createId(),
+      name: name.trim(),
+      amount,
+      period,
+      startDate,
+      endDate: null,
+      pastPeriods: [],
+    }
     // It is in the list even if saving to the browser failed, so the modal closes either way.
     const saved = onAdd(subscription)
     onDone({ kind: 'subscription', name: subscription.name, saved })

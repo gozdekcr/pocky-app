@@ -280,17 +280,23 @@
     "next": "Sonraki ödeme: {{date}}",
     "endedOn": "Bitti: {{date}}",
     "end": "Aboneliği bitir",
-    "endLabel": "Aboneliği bitir: {{name}}",
     "confirmQuestion": "Bu abonelik bitsin mi? Geçmiş ödemeler kayıtlarda kalır, yenisi eklenmez.",
     "confirmEnd": "Evet, bitir",
     "cancel": "Vazgeç",
     "ended": "{{name}} aboneliği bitti. Yeni ödeme eklenmeyecek.",
+    "editTitle": "Aboneliği düzenle",
+    "nextLabel": "Sonraki ödeme tarihi",
+    "nextHint": "Yeni tutar bu ödemeden itibaren geçerli olur. Geçmiş ödemeler değişmez.",
+    "save": "Kaydet",
+    "saved": "{{name}} güncellendi.",
     "errors": {
       "noName": "Aboneliğin adını yaz.",
       "empty": "Tutarı yaz.",
       "invalid": "Tutarı sayı olarak yaz, örneğin 59,99.",
       "noDate": "İlk ödeme tarihini seç.",
-      "futureDate": "İlk ödeme tarihi bugünden sonra olamaz."
+      "futureDate": "İlk ödeme tarihi bugünden sonra olamaz.",
+      "noNextDate": "Sonraki ödeme tarihini seç.",
+      "nextNotFuture": "Sonraki ödeme tarihi yarın ya da daha sonra olmalı."
     }
   },
   "recent": {

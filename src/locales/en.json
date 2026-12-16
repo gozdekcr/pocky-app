@@ -280,17 +280,23 @@
     "next": "Next payment: {{date}}",
     "endedOn": "Ended: {{date}}",
     "end": "End subscription",
-    "endLabel": "End subscription: {{name}}",
     "confirmQuestion": "End this subscription? Past payments stay in your records; no new ones are added.",
     "confirmEnd": "Yes, end it",
     "cancel": "Cancel",
     "ended": "{{name}} has ended. No new payments will be added.",
+    "editTitle": "Edit subscription",
+    "nextLabel": "Next payment date",
+    "nextHint": "The new price applies from this payment on. Past payments stay the same.",
+    "save": "Save",
+    "saved": "{{name}} updated.",
     "errors": {
       "noName": "Enter the subscription name.",
       "empty": "Enter the amount.",
       "invalid": "Enter the amount as a number, like 59.99.",
       "noDate": "Choose the first payment date.",
-      "futureDate": "The first payment date can't be after today."
+      "futureDate": "The first payment date can't be after today.",
+      "noNextDate": "Choose the next payment date.",
+      "nextNotFuture": "The next payment date must be tomorrow or later."
     }
   },
   "recent": {

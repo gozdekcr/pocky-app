@@ -785,6 +785,94 @@ h2 {
   font-weight: 600;
 }
 
+/* Subscriptions (SubscriptionList.jsx): a running one is a button that opens the edit modal.
+   Circle with the first letter, name and next payment, price, and a › so it looks clickable. */
+.subscription-item {
+  padding: 4px 0;
+}
+
+.subscription-row {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  padding: 8px;
+  border: none;
+  border-radius: 12px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+}
+
+button.subscription-row {
+  cursor: pointer;
+}
+
+button.subscription-row:hover {
+  background: var(--color-tab);
+}
+
+button.subscription-row:active {
+  transform: scale(0.99);
+}
+
+/* Inside a button the texts are <span>s, so they need to be told to sit on their own lines */
+.subscription-row .transaction-name,
+.subscription-row .transaction-meta {
+  display: block;
+}
+
+/* On narrow screens the price and the arrow move to a second line, on the right */
+.subscription-row .transaction-amount {
+  margin-left: auto;
+}
+
+.round-letter {
+  font-weight: 700;
+  font-size: 1.125rem;
+}
+
+/* Ended ones can't be changed: a bit quieter */
+.subscription-row-ended .round-letter {
+  background: var(--color-tab);
+  color: var(--color-text-secondary);
+}
+
+.row-chevron {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  color: var(--color-text-secondary);
+}
+
+/* Edit modal: "End subscription" is set apart at the bottom */
+.modal-danger-zone {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-border);
+}
+
+/* A quieter red button: the action is serious, but it asks again before doing anything */
+.button-danger-outline {
+  min-height: var(--tap-size);
+  padding: 0 16px;
+  border: 1px solid var(--color-error);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--color-error);
+  font-weight: 700;
+}
+
+.button-danger-outline:hover {
+  background: var(--color-tab);
+}
+
+.button-danger-outline:active {
+  transform: scale(0.97);
+}
+
 /* Savings goal card on Home */
 .goal-name {
   margin: -8px 0 4px;
