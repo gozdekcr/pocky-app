@@ -223,6 +223,17 @@
         "empty": "Bir tutar yaz.",
         "invalid": "Tutarı sayı olarak yaz, örneğin 250 veya 250,50."
       }
+    },
+    "withdraw": {
+      "open": "Para çek",
+      "title": "Kavanozdan para çek",
+      "hint": "Bu tutar harcama olarak kaydedilmez, sadece kavanozdaki birikimi azaltır.",
+      "amountLabel": "Çektiğin tutar (TL)",
+      "submit": "Çek",
+      "success": "{{amount}} çektin. Kavanozda {{total}} kaldı.",
+      "errors": {
+        "tooMuch": "Kavanozda {{saved}} var. Bundan fazlasını çekemezsin."
+      }
     }
   },
   "modal": {

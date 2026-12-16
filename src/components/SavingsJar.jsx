@@ -96,8 +96,10 @@ function JarDrawing({ filled }) {
   )
 }
 
-// The form inside the "Add money" window.
-function AddMoneyForm({ onDone }) {
+// The form inside the "Add money" and "Take out money" windows.
+// "texts" is the translation group: 'savingsGoal.addMoney' or 'savingsGoal.withdraw'.
+// "max" is the most that can be entered (the saved amount when taking out), or null.
+function MoneyForm({ texts, max, onDone }) {
   const { t } = useTranslation()
   const [amountText, setAmountText] = useState('')
   // Translation key, so the message follows a language change.
@@ -109,9 +111,14 @@ function AddMoneyForm({ onDone }) {
       setErrorKey('savingsGoal.addMoney.errors.empty')
       return
     }
+    // null for text, zero or negative numbers
     const amount = parseAmount(amountText)
     if (amount === null) {
       setErrorKey('savingsGoal.addMoney.errors.invalid')
+      return
+    }
+    if (max !== null && amount > max) {
+      setErrorKey('savingsGoal.withdraw.errors.tooMuch')
       return
     }
     onDone(amount)
@@ -119,12 +126,12 @@ function AddMoneyForm({ onDone }) {
 
   return (
     <form onSubmit={handleSubmit} noValidate>
-      <p className="muted modal-intro">{t('savingsGoal.addMoney.hint')}</p>
-      <label htmlFor="add-money-amount" className="field-label">
-        {t('savingsGoal.addMoney.amountLabel')}
+      <p className="muted modal-intro">{t(`${texts}.hint`)}</p>
+      <label htmlFor="money-amount" className="field-label">
+        {t(`${texts}.amountLabel`)}
       </label>
       <input
-        id="add-money-amount"
+        id="money-amount"
         className="input"
         type="text"
         inputMode="decimal"
@@ -133,15 +140,16 @@ function AddMoneyForm({ onDone }) {
         value={amountText}
         onChange={(event) => setAmountText(event.target.value)}
         aria-invalid={errorKey !== ''}
-        aria-describedby="add-money-message"
+        aria-describedby="money-message"
       />
       <button type="submit" className="button-primary">
-        {t('savingsGoal.addMoney.submit')}
+        {t(`${texts}.submit`)}
       </button>
-      <div id="add-money-message">
+      <div id="money-message">
         {errorKey && (
           <p className="message-error" role="alert">
-            {t(errorKey)}
+            {/* "saved" is only used by the "too much" message */}
+            {t(errorKey, { saved: max === null ? '' : formatMoney(max) })}
           </p>
         )}
       </div>
@@ -150,13 +158,14 @@ function AddMoneyForm({ onDone }) {
 }
 
 // The savings goal as a glass jar that fills with blue from the bottom up. Used on Home and Goals.
-// "Add money" and "Edit goal" both open a modal right here, so no page change is needed.
+// "Add money", "Take out money" and "Edit goal" all open a modal right here, so no page change is needed.
 function SavingsJar({ goal, onSaveGoal }) {
   const { t } = useTranslation()
-  const [isAddOpen, setIsAddOpen] = useState(false)
+  // Which money window is open: null, 'addMoney' or 'withdraw' (also its translation group)
+  const [moneyModal, setMoneyModal] = useState(null)
   const [isEditOpen, setIsEditOpen] = useState(false)
   // The last thing that happened, for the message at the bottom of the card:
-  // { kind: 'added', ok, amount, total } | { kind: 'saved' | 'removed', ok }
+  // { kind: 'addMoney' | 'withdraw', ok, amount, total } | { kind: 'saved' | 'removed', ok }
   const [notice, setNotice] = useState(null)
 
   function openEdit() {
@@ -171,8 +180,8 @@ function SavingsJar({ goal, onSaveGoal }) {
 
   function noticeText() {
     if (!notice.ok) return t('errors.saveFailed')
-    if (notice.kind === 'added') {
-      return t('savingsGoal.addMoney.success', {
+    if (notice.kind === 'addMoney' || notice.kind === 'withdraw') {
+      return t(`savingsGoal.${notice.kind}.success`, {
         amount: formatMoney(notice.amount),
         total: formatMoney(notice.total),
       })
@@ -236,12 +245,19 @@ function SavingsJar({ goal, onSaveGoal }) {
     statusText = t('savingsGoal.left', { amount: formatMoney(left), count: days })
   }
 
-  function handleAddDone(amount) {
+  function openMoney(kind) {
+    setNotice(null)
+    setMoneyModal(kind)
+  }
+
+  // Adding or taking out only changes the saved amount: no expense, no weekly target change.
+  function handleMoneyDone(amount) {
+    const change = moneyModal === 'withdraw' ? -amount : amount
     // Round to kuruş, so 0.1 + 0.2 doesn't become 0.30000000000000004.
-    const total = Math.round((goal.savedAmount + amount) * 100) / 100
+    const total = Math.round((goal.savedAmount + change) * 100) / 100
     const ok = onSaveGoal({ ...goal, savedAmount: total })
-    setNotice({ kind: 'added', ok, amount, total })
-    setIsAddOpen(false)
+    setNotice({ kind: moneyModal, ok, amount, total })
+    setMoneyModal(null)
   }
 
   return (
@@ -285,14 +301,22 @@ function SavingsJar({ goal, onSaveGoal }) {
             type="button"
             className="button-primary jar-button"
             aria-haspopup="dialog"
-            onClick={() => {
-              setNotice(null)
-              setIsAddOpen(true)
-            }}
+            onClick={() => openMoney('addMoney')}
           >
             {t('savingsGoal.addMoney.open')}
             <Icon name="arrowRight" className="link-icon" />
           </button>
+          {/* Only when there is something to take out */}
+          {goal.savedAmount > 0 && (
+            <button
+              type="button"
+              className="button-secondary jar-button"
+              aria-haspopup="dialog"
+              onClick={() => openMoney('withdraw')}
+            >
+              {t('savingsGoal.withdraw.open')}
+            </button>
+          )}
           <button type="button" className="button-secondary jar-button" aria-haspopup="dialog" onClick={openEdit}>
             {t('savingsGoal.editLink')}
           </button>
@@ -300,9 +324,21 @@ function SavingsJar({ goal, onSaveGoal }) {
         {noticeLine}
       </div>
 
-      <Modal isOpen={isAddOpen} onClose={() => setIsAddOpen(false)} title={t('savingsGoal.addMoney.title')}>
-        {/* Only on the page while open, so it always starts empty */}
-        {isAddOpen && <AddMoneyForm onDone={handleAddDone} />}
+      <Modal
+        isOpen={moneyModal !== null}
+        onClose={() => setMoneyModal(null)}
+        title={moneyModal === null ? '' : t(`savingsGoal.${moneyModal}.title`)}
+      >
+        {/* Only on the page while open, so it always starts empty.
+            The key starts a fresh form when switching between add and take out. */}
+        {moneyModal !== null && (
+          <MoneyForm
+            key={moneyModal}
+            texts={`savingsGoal.${moneyModal}`}
+            max={moneyModal === 'withdraw' ? goal.savedAmount : null}
+            onDone={handleMoneyDone}
+          />
+        )}
       </Modal>
       {editModal}
     </section>

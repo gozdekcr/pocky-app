@@ -223,6 +223,17 @@
         "empty": "Enter an amount.",
         "invalid": "Enter the amount as a number, like 250 or 250.50."
       }
+    },
+    "withdraw": {
+      "open": "Take out",
+      "title": "Take money out of your jar",
+      "hint": "This isn't saved as an expense. It only lowers your savings.",
+      "amountLabel": "Amount to take out (TL)",
+      "submit": "Take out",
+      "success": "Took out {{amount}}. Your jar now has {{total}}.",
+      "errors": {
+        "tooMuch": "Your jar has {{saved}}. You can't take out more than that."
+      }
     }
   },
   "modal": {
