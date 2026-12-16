@@ -7,6 +7,7 @@
     "home": "Ana sayfa",
     "transactions": "İşlemler",
     "goals": "Hedefler",
+    "simulator": "Simülatör",
     "reports": "Raporlar",
     "settings": "Ayarlar"
   },
@@ -26,6 +27,9 @@
     },
     "goals": {
       "title": "Hedefler"
+    },
+    "simulator": {
+      "title": "Simülatör"
     },
     "reports": {
       "title": "Raporlar"
@@ -352,6 +356,62 @@
     "languageNames": {
       "tr": "Türkçe",
       "en": "English"
+    }
+  },
+  "plans": {
+    "intro": "Harcamadan önce planla: neler alacağını yaz, bu ayın net tutarından ne kalacağını gör. Planlar gerçek işlemlerini ve bakiyeni değiştirmez.",
+    "empty": "Henüz planın yok. Yeni plan kartıyla ilkini oluştur.",
+    "newTitle": "Yeni plan",
+    "newText": "Neler alacağını ve fiyatlarını yaz, ne kalacağını gör.",
+    "editTitle": "Planı düzenle",
+    "edit": "Düzenle",
+    "editLabel": "Düzenle: {{name}}",
+    "nameLabel": "Plan adı",
+    "namePlaceholder": "Örn. Yılbaşı planı",
+    "itemsLabel": "Neler alacaksın?",
+    "itemName": "{{row}}. satır: ne alacaksın",
+    "itemAmount": "{{row}}. satırın fiyatı",
+    "itemPlaceholder": "Örn. Hediye",
+    "amountPlaceholder": "Tutar",
+    "removeItem": "{{row}}. satırı kaldır",
+    "addItem": "+ Bir şey daha ekle",
+    "itemColumn": "Alınacak şey",
+    "amountColumn": "Tutar",
+    "net": "Bu ay net",
+    "total": "Plan toplamı",
+    "left": "Bu planla kalan",
+    "over": "Bu plan bu ayın net tutarını {{amount}} aşıyor.",
+    "create": "Planı oluştur",
+    "save": "Kaydet",
+    "created": "{{name}} oluşturuldu.",
+    "updated": "{{name}} kaydedildi.",
+    "deleted": "{{name}} silindi.",
+    "delete": "Planı sil",
+    "confirmDelete": "Bu plan silinsin mi? Geri alınamaz.",
+    "confirmYes": "Evet, sil",
+    "cancel": "Vazgeç",
+    "compare": {
+      "start": "Karşılaştır",
+      "stop": "Karşılaştırmayı kapat",
+      "add": "Karşılaştırmaya ekle: {{name}}",
+      "pick": "Karşılaştırmak istediğin 2 ya da 3 planı işaretle.",
+      "pickOneMore": "Karşılaştırmak için bir plan daha seç.",
+      "limit": "En fazla {{count}} plan seçebilirsin.",
+      "title": "Planları karşılaştır",
+      "items": "Alınacak şey",
+      "itemCount_one": "{{count}} şey",
+      "itemCount_other": "{{count}} şey",
+      "mostLeft": "En çok kalan",
+      "best": "{{name}} ile en çok para kalıyor: {{amount}}. Bu, {{other}} ile kalandan {{difference}} daha fazla.",
+      "tie": "{{names}} ile aynı tutar kalıyor, en çok bu planlarla: {{amount}}.",
+      "same": "Bu planlarla aynı tutar kalıyor."
+    },
+    "errors": {
+      "noName": "Plana bir ad ver.",
+      "noItems": "En az bir şey ve fiyatını yaz.",
+      "rowNoName": "{{row}}. satıra ne alacağını yaz.",
+      "rowNoAmount": "{{row}}. satırın fiyatını yaz.",
+      "rowInvalid": "{{row}}. satırın fiyatını sayı olarak yaz, örneğin 250 veya 250,50."
     }
   }
 }

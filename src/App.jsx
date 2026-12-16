@@ -5,16 +5,19 @@ import Home from './pages/Home.jsx'
 import Transactions from './pages/Transactions.jsx'
 import Goals from './pages/Goals.jsx'
 import Reports from './pages/Reports.jsx'
+import Simulator from './pages/Simulator.jsx'
 import Settings from './pages/Settings.jsx'
 import { todayString } from './format.js'
 import { TARGET_PERIOD } from './period.js'
 import { getTheme, setTheme } from './theme.js'
 import { getSubscriptionCharges } from './subscriptions.js'
 import {
+  loadPlans,
   loadSavingsGoal,
   loadSubscriptions,
   loadTargets,
   loadTransactions,
+  savePlans,
   saveSavingsGoal,
   saveSubscriptions,
   saveTargets,
@@ -27,6 +30,8 @@ function App() {
   const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
   const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
   const [subscriptions, setSubscriptions] = useState(loadSubscriptions)
+  // Simulator plans: only "what if" lists, they never change the real numbers.
+  const [plans, setPlans] = useState(loadPlans)
   // Light or dark. index.html already chose it before the page was drawn; we keep a copy
   // here so the header button and the Settings page always show the same choice.
   const [theme, setThemeState] = useState(getTheme)
@@ -47,6 +52,21 @@ function App() {
     const next = [...subscriptions, subscription]
     setSubscriptions(next)
     return saveSubscriptions(next)
+  }
+
+  // Adds a new plan, or replaces the one with the same id (edited or renamed).
+  // Returns false if it couldn't be saved to localStorage.
+  function savePlan(plan) {
+    const exists = plans.some((item) => item.id === plan.id)
+    const next = exists ? plans.map((item) => (item.id === plan.id ? plan : item)) : [...plans, plan]
+    setPlans(next)
+    return savePlans(next)
+  }
+
+  function deletePlan(id) {
+    const next = plans.filter((plan) => plan.id !== id)
+    setPlans(next)
+    return savePlans(next)
   }
 
   // Replaces one subscription with its edited version (applySubscriptionEdit).
@@ -138,6 +158,17 @@ function App() {
                 onSetTarget={setTarget}
                 savingsGoal={savingsGoal}
                 onSaveGoal={updateSavingsGoal}
+              />
+            }
+          />
+          <Route
+            path="/simulator"
+            element={
+              <Simulator
+                transactions={allTransactions}
+                plans={plans}
+                onSavePlan={savePlan}
+                onDeletePlan={deletePlan}
               />
             }
           />

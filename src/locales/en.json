@@ -7,6 +7,7 @@
     "home": "Home",
     "transactions": "Transactions",
     "goals": "Goals",
+    "simulator": "Simulator",
     "reports": "Reports",
     "settings": "Settings"
   },
@@ -26,6 +27,9 @@
     },
     "goals": {
       "title": "Goals"
+    },
+    "simulator": {
+      "title": "Simulator"
     },
     "reports": {
       "title": "Reports"
@@ -352,6 +356,62 @@
     "languageNames": {
       "tr": "Türkçe",
       "en": "English"
+    }
+  },
+  "plans": {
+    "intro": "Plan before you spend: list the items and see what's left of this month's net money. Plans don't change your real transactions or balance.",
+    "empty": "No plans yet. Use the New plan card to make your first one.",
+    "newTitle": "New plan",
+    "newText": "Write the items and amounts, see what's left.",
+    "editTitle": "Edit plan",
+    "edit": "Edit",
+    "editLabel": "Edit: {{name}}",
+    "nameLabel": "Plan name",
+    "namePlaceholder": "e.g. New Year plan",
+    "itemsLabel": "Items",
+    "itemName": "Item {{row}} name",
+    "itemAmount": "Item {{row}} amount",
+    "itemPlaceholder": "e.g. Gifts",
+    "amountPlaceholder": "Amount",
+    "removeItem": "Remove item {{row}}",
+    "addItem": "Add item",
+    "itemColumn": "Item",
+    "amountColumn": "Amount",
+    "net": "Net this month",
+    "total": "Plan total",
+    "left": "Left with this plan",
+    "over": "This plan is {{amount}} more than this month's net money.",
+    "create": "Create plan",
+    "save": "Save",
+    "created": "{{name}} created.",
+    "updated": "{{name}} saved.",
+    "deleted": "{{name}} deleted.",
+    "delete": "Delete plan",
+    "confirmDelete": "Delete this plan? This can't be undone.",
+    "confirmYes": "Yes, delete",
+    "cancel": "Cancel",
+    "compare": {
+      "start": "Compare",
+      "stop": "Stop comparing",
+      "add": "Add to comparison: {{name}}",
+      "pick": "Tick 2 or 3 plans you want to compare.",
+      "pickOneMore": "Pick one more plan to compare.",
+      "limit": "You can pick up to {{count}} plans.",
+      "title": "Compare plans",
+      "items": "Items",
+      "itemCount_one": "{{count}} item",
+      "itemCount_other": "{{count}} items",
+      "mostLeft": "Most left",
+      "best": "{{name}} leaves you the most: {{amount}}. That's {{difference}} more than with {{other}}.",
+      "tie": "{{names}} leave you the same amount, the most of these: {{amount}}.",
+      "same": "These plans leave you the same amount."
+    },
+    "errors": {
+      "noName": "Give the plan a name.",
+      "noItems": "Write at least one item and its amount.",
+      "rowNoName": "Write the name of item {{row}}.",
+      "rowNoAmount": "Write the amount of item {{row}}.",
+      "rowInvalid": "Write the amount of item {{row}} as a number, like 250 or 250.50."
     }
   }
 }

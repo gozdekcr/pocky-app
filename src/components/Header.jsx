@@ -9,6 +9,7 @@ const NAV_ITEMS = [
   { to: '/', key: 'nav.home', icon: 'home' },
   { to: '/transactions', key: 'nav.transactions', icon: 'transactions' },
   { to: '/goals', key: 'nav.goals', icon: 'goals' },
+  { to: '/simulator', key: 'nav.simulator', icon: 'simulator' },
   { to: '/reports', key: 'nav.reports', icon: 'reports' },
   { to: '/settings', key: 'nav.settings', icon: 'settings' },
 ]
@@ -47,7 +48,13 @@ function Header({ theme, onChangeTheme }) {
 
         <nav className="nav" aria-label={t('nav.label')}>
           {NAV_ITEMS.map((item) => (
-            <NavLink key={item.to} to={item.to} end={item.to === '/'} className="nav-link">
+            // Settings is left out of the bottom bar on phones (the gear button in the header opens it)
+            <NavLink
+              key={item.to}
+              to={item.to}
+              end={item.to === '/'}
+              className={item.to === '/settings' ? 'nav-link nav-link-settings' : 'nav-link'}
+            >
               <Icon name={item.icon} className="nav-icon" />
               <span>{t(item.key)}</span>
             </NavLink>
@@ -77,6 +84,15 @@ function Header({ theme, onChangeTheme }) {
           >
             <Icon name={theme === 'dark' ? 'sun' : 'moon'} className="button-icon" />
           </button>
+          {/* Phones only: Settings moves here from the bottom bar, so the bar's labels fit */}
+          <NavLink
+            to="/settings"
+            className="icon-button header-settings"
+            aria-label={t('nav.settings')}
+            title={t('nav.settings')}
+          >
+            <Icon name="settings" className="button-icon" />
+          </NavLink>
           <button
             type="button"
             className="button-secondary language-button"

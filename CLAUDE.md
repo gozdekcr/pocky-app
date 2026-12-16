@@ -67,6 +67,22 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    - Spending by month and year, by category
 5. Settings (not built yet: title + "coming soon" card)
    - Dark / light mode, language
+6. Simulator ("Simülatör" / "Simulator", in the nav after Goals)
+   - Spending plans: "what if" lists. Plans never change real transactions, the balance or the goal;
+     they are only saved as plans (localStorage "pocky-plans").
+   - A plan has a name (e.g. "Yılbaşı planı", "Ocak ayı harcama planı") and items (name + amount).
+     Many plans can exist. Plans can be created, renamed, edited and deleted (delete asks first).
+   - Under each plan: plan total, and what is left = this month's net money (the same number as
+     Home) − plan total. If it goes below zero, say so in words.
+   - Compare: a "Karşılaştır" button (only with 2+ plans) shows a checkbox on each plan card; tick 2–3
+     plans (at most 3) to see a table: one column per plan, rows = item count, plan total, left.
+     The plan that leaves the most gets a star and "En çok kalan", and a sentence says it in words.
+     The choice is not saved and never changes the plans.
+   Look: docs/design/simulator-plans.png and simulator-plan-detail.png: paper-clipped plan cards with
+   a colored name label; inside a plan, the item table and a note-paper summary box. Only for the look:
+   don't copy their texts or numbers. A dashed "new plan" card comes first.
+   Creating and editing open in a modal. Mobile: one column.
+   This is not the journal ("Pocky Günlüğü"); the journal is a separate feature for later.
 
 ## Target history grid
 - Week under target: blue
@@ -105,6 +121,7 @@ Under the number: "you need to save X a day (Y left, N days)".
 5. Feedback modal (Web3Forms) → deploy → v1 (Wednesday)
 6. Savings goal + goal delay + What if (Thursday)
 7. Subscriptions, Reports, Settings, dark mode
+8. Simulator: (a) plans: create, rename, edit, delete; (b) compare 2–3 plans
 
 ## How to work with me
 - Work in small steps. One step = one feature or fix = one commit.

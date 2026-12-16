@@ -151,3 +151,40 @@ export function loadSubscriptions() {
 export function saveSubscriptions(list) {
   return writeJson(SUBSCRIPTIONS_KEY, list)
 }
+
+// Simulator plans: see plans.js for what one looks like. Only saved here; they never
+// change transactions, the balance or the goal.
+const PLANS_KEY = 'pocky-plans'
+
+function isValidPlanItem(item) {
+  return (
+    item !== null &&
+    typeof item === 'object' &&
+    typeof item.id === 'string' &&
+    typeof item.name === 'string' &&
+    typeof item.amount === 'number' &&
+    Number.isFinite(item.amount) &&
+    item.amount > 0
+  )
+}
+
+function isValidPlan(plan) {
+  return (
+    plan !== null &&
+    typeof plan === 'object' &&
+    typeof plan.id === 'string' &&
+    typeof plan.name === 'string' &&
+    Array.isArray(plan.items)
+  )
+}
+
+export function loadPlans() {
+  const data = readJson(PLANS_KEY)
+  if (!Array.isArray(data)) return []
+  // Skip broken plans and broken items instead of crashing.
+  return data.filter(isValidPlan).map((plan) => ({ ...plan, items: plan.items.filter(isValidPlanItem) }))
+}
+
+export function savePlans(list) {
+  return writeJson(PLANS_KEY, list)
+}
