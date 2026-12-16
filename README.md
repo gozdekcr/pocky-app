@@ -18,6 +18,7 @@ The first version is live at https://pocky-app.vercel.app. Work on the next feat
 - Spending plan: a side notepad to plan how much goes to each category
 - Jar history: list of money added to and taken out of the savings jar
 - Monthly target option for the grid
+- Cards: add your cards and see the balance on each; Home shows the total
 
 ## License
 MIT
