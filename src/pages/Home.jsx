@@ -76,10 +76,10 @@ function Home({ transactions, targets, savingsGoal, onAdd, onSaveGoal }) {
           in the one column (see "order" in index.css). */}
       <div className="home-side">
         <div className="home-quick">
-          <QuickAdd onAdd={onAdd} monthlySaving={net} goal={savingsGoal} />
+          <QuickAdd onAdd={onAdd} goal={savingsGoal} />
         </div>
         <div className="home-whatif">
-          <WhatIfCard monthlySaving={net} goal={savingsGoal} />
+          <WhatIfCard goal={savingsGoal} />
         </div>
         <div className="home-recent">
           <RecentTransactions transactions={transactions} />

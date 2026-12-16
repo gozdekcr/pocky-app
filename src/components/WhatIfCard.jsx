@@ -1,21 +1,24 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney, parseAmount } from '../format.js'
-import { getDelayDays } from '../goalDelay.js'
+import { getGoalDelay } from '../goalDelay.js'
 
 // Home: "What if I buy it?" Type a price and see, right away, how many days it would
 // push the savings goal back. Nothing is saved; it is only a calculation.
-// monthlySaving = this month's net (before buying), goal = the savings goal (or null).
-function WhatIfCard({ monthlySaving, goal }) {
+// goal = the savings goal (or null).
+function WhatIfCard({ goal }) {
   const { t } = useTranslation()
   const [amountText, setAmountText] = useState('')
 
-  // Without a goal (or with a reached one) there is nothing to delay, so no price box.
-  if (goal === null || goal.savedAmount >= goal.targetAmount) {
+  // No goal, a reached goal or a past target date: there is nothing to delay, so no price box.
+  // The status doesn't depend on the price, so any price (0) tells us which case it is.
+  const { status } = getGoalDelay(0, goal)
+  if (status !== 'ok') {
+    const messageKey = { noGoal: 'whatIf.noGoal', reached: 'whatIf.reached', pastDue: 'goalDelay.pastDue' }[status]
     return (
       <section className="card">
         <h2>{t('whatIf.title')}</h2>
-        <p className="muted">{t(goal === null ? 'whatIf.noGoal' : 'whatIf.reached')}</p>
+        <p className="muted">{t(messageKey)}</p>
       </section>
     )
   }
@@ -31,16 +34,19 @@ function WhatIfCard({ monthlySaving, goal }) {
   } else if (isInvalid) {
     result = <p className="message-error">{t('whatIf.invalid')}</p>
   } else {
-    const days = getDelayDays(amount, monthlySaving)
-    result =
-      days === null ? (
-        <p className="muted">{t('goalDelay.noSaving')}</p>
-      ) : (
-        <>
-          <p className="what-if-days">{t('whatIf.days', { count: days })}</p>
-          <p className="muted">{t('goalDelay.basis', { amount: formatMoney(monthlySaving) })}</p>
-        </>
-      )
+    const delay = getGoalDelay(amount, goal)
+    result = (
+      <>
+        <p className="what-if-days">{t('whatIf.days', { count: delay.days })}</p>
+        <p className="muted">
+          {t('goalDelay.basis', {
+            amount: formatMoney(delay.dailyNeeded),
+            left: formatMoney(delay.left),
+            count: delay.daysLeft,
+          })}
+        </p>
+      </>
+    )
   }
 
   return (

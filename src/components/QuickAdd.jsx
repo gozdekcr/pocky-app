@@ -9,7 +9,7 @@ import {
   parseAmount,
   todayString,
 } from '../format.js'
-import { getDelayDays } from '../goalDelay.js'
+import { getGoalDelay } from '../goalDelay.js'
 import { createId } from '../storage.js'
 import Icon from './icons.jsx'
 
@@ -20,9 +20,9 @@ const CHOICES = {
 }
 
 // Home: add an expense or an income in a few taps.
-// monthlySaving = this month's net, goal = the savings goal (or null). They are used for
-// the "this expense delays your goal by N days" line after an expense is added.
-function QuickAdd({ onAdd, monthlySaving, goal }) {
+// goal = the savings goal (or null). It is used for the
+// "this expense delays your goal by N days" line after an expense is added.
+function QuickAdd({ onAdd, goal }) {
   const { t } = useTranslation()
   const [type, setType] = useState('expense') // 'expense' | 'income'
   const [amountText, setAmountText] = useState('')
@@ -76,22 +76,24 @@ function QuickAdd({ onAdd, monthlySaving, goal }) {
     const saved = onAdd(item)
 
     setErrorKey(saved ? '' : type === 'expense' ? 'quickAdd.errors.saveFailed' : 'income.errors.saveFailed')
-    // monthlySaving is still the net from before this expense (the page updates after),
-    // which is the number the delay is based on.
-    setAdded({ type, amount, choice, date, savingBefore: monthlySaving })
+    setAdded({ type, amount, choice, date })
     setAmountText('')
     setChoice(CHOICES[type][0])
     // The tab and the date stay, so several items from the same day are quick to add.
   }
 
   // The goal delay line under the success message, or null when it doesn't apply:
-  // only for expenses, and only while there is a goal that isn't reached yet.
+  // only for expenses. No goal or a reached goal: nothing, so the same hint doesn't
+  // repeat after every expense. A past target date: a message instead of a number.
   function delayLine() {
-    if (added.type !== 'expense' || goal === null || goal.savedAmount >= goal.targetAmount) return null
-    const days = getDelayDays(added.amount, added.savingBefore)
-    if (days === null) return t('goalDelay.noSaving')
-    return `${t('goalDelay.days', { count: days })} ${t('goalDelay.basis', {
-      amount: formatMoney(added.savingBefore),
+    if (added.type !== 'expense') return null
+    const delay = getGoalDelay(added.amount, goal)
+    if (delay.status === 'pastDue') return t('goalDelay.pastDue')
+    if (delay.status !== 'ok') return null
+    return `${t('goalDelay.days', { count: delay.days })} ${t('goalDelay.basis', {
+      amount: formatMoney(delay.dailyNeeded),
+      left: formatMoney(delay.left),
+      count: delay.daysLeft,
     })}`
   }
 

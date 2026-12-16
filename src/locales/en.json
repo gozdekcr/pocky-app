@@ -242,8 +242,9 @@
   "goalDelay": {
     "days_one": "This expense delays your savings goal by about {{count}} day.",
     "days_other": "This expense delays your savings goal by about {{count}} days.",
-    "basis": "Based on your net savings this month ({{amount}}).",
-    "noSaving": "You don't have net savings this month yet, so we can't work out the delay. Add your income to see it here."
+    "basis_one": "To reach your goal on time, you need to save {{amount}} a day ({{left}} left, {{count}} day).",
+    "basis_other": "To reach your goal on time, you need to save {{amount}} a day ({{left}} left, {{count}} days).",
+    "pastDue": "Your goal's target date has passed. Pick a new date for the goal to see the delay."
   },
   "whatIf": {
     "title": "What if I buy it?",

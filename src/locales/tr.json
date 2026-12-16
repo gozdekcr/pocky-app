@@ -242,8 +242,9 @@
   "goalDelay": {
     "days_one": "Bu harcama birikim hedefini yaklaşık {{count}} gün geciktirir.",
     "days_other": "Bu harcama birikim hedefini yaklaşık {{count}} gün geciktirir.",
-    "basis": "Bu ayki net birikimine ({{amount}}) göre hesaplandı.",
-    "noSaving": "Bu ay henüz net birikimin olmadığı için gecikmeyi hesaplayamıyoruz. Gelir ekleyince burada görürsün."
+    "basis_one": "Hedefine yetişmek için günde {{amount}} biriktirmen gerekiyor (kalan {{left}}, {{count}} gün).",
+    "basis_other": "Hedefine yetişmek için günde {{amount}} biriktirmen gerekiyor (kalan {{left}}, {{count}} gün).",
+    "pastDue": "Hedef tarihin geçti. Gecikmeyi görmek için hedefe yeni bir tarih seç."
   },
   "whatIf": {
     "title": "Alırsam ne olur?",

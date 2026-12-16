@@ -78,11 +78,15 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
 - Color is never the only signal; the tooltip always shows the numbers.
 
 ## Goal delay (Thursday)
-delay days = expense / (monthly saving / 30), rounded up. Code: src/goalDelay.js.
-Monthly saving = this month's net (income − expenses), taken before the expense is added.
-If monthly saving is 0 or less, show a message instead of a number.
-Shown only for expenses, and only when there is a savings goal that isn't reached yet.
-Used in Home: after quick add and in "What if I buy it?".
+daily saving needed = (goal target − saved amount) / days left until the goal's target date.
+delay days = price / daily saving needed, rounded up. Code: getGoalDelay() in src/goalDelay.js,
+the same function for quick add and "What if I buy it?".
+The target date itself counts as 1 day left. This month's income doesn't matter here.
+No goal, goal reached, or target date passed: a message instead of a number.
+- "What if I buy it?": shows the message for all three, without the price box.
+- Quick add: only for expenses. Shows the "date passed" message; says nothing when there is
+  no goal or it is reached (so the same hint doesn't repeat after every expense).
+Under the number: "you need to save X a day (Y left, N days)".
 
 ## Design
 - Fonts: Fraunces (weight 600) only for page titles (h1) and the "Pocky" wordmark;
