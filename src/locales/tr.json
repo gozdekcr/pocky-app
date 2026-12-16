@@ -179,7 +179,10 @@
     "emailPlaceholder": "ornek@eposta.com",
     "submit": "Gönder",
     "sending": "Gönderiliyor…",
-    "success": "Teşekkürler, mesajın bize ulaştı.",
+    "thanksTitle": "Teşekkürler!",
+    "thanksText": "Mesajını aldık, hepsini tek tek okuyoruz.",
+    "thanksOk": "Tamam",
+    "writeAnother": "Bir şey daha yaz",
     "errors": {
       "empty": "Bir mesaj yaz.",
       "invalidEmail": "E-posta adresini kontrol et, örneğin ornek@eposta.com. İstersen boş da bırakabilirsin.",

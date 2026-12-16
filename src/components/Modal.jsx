@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next'
 // A window that opens over the page: a title, a "Close" button and whatever is put inside.
 // Uses the browser's <dialog>, which already handles the Esc key and keeps keyboard focus
 // inside the window while it is open. Used by the feedback, income and savings goal windows.
-function Modal({ isOpen, onClose, title, children }) {
+// hideTitle: the title is only for screen readers (it still names the window); the content
+// has its own heading, like the feedback "Thank you!" view.
+function Modal({ isOpen, onClose, title, hideTitle = false, children }) {
   const { t } = useTranslation()
   const dialogRef = useRef(null)
   const titleId = useId()
@@ -30,8 +32,10 @@ function Modal({ isOpen, onClose, title, children }) {
       onClose={onClose}
       onClick={handleDialogClick}
     >
-      <div className="modal-header">
-        <h2 id={titleId}>{title}</h2>
+      <div className={hideTitle ? 'modal-header modal-header-no-title' : 'modal-header'}>
+        <h2 id={titleId} className={hideTitle ? 'visually-hidden' : undefined}>
+          {title}
+        </h2>
         <button type="button" className="button-secondary" onClick={onClose}>
           {t('modal.close')}
         </button>

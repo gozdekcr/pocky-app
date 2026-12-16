@@ -179,7 +179,10 @@
     "emailPlaceholder": "name@example.com",
     "submit": "Send",
     "sending": "Sending…",
-    "success": "Thanks, we got your message.",
+    "thanksTitle": "Thank you!",
+    "thanksText": "We got your message and we read every one.",
+    "thanksOk": "OK",
+    "writeAnother": "Write something else",
     "errors": {
       "empty": "Write a message.",
       "invalidEmail": "Check the email address, like name@example.com. You can also leave it empty.",

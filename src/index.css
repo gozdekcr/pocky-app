@@ -1137,6 +1137,65 @@ button.subscription-row:active {
   margin: 0;
 }
 
+/* Title hidden (only for screen readers): "Close" stays on the right */
+.modal-header-no-title {
+  justify-content: flex-end;
+}
+
+/* Feedback: the thank-you view after sending (FeedbackModal.jsx) */
+.feedback-thanks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 8px 0 4px;
+  text-align: center;
+}
+
+/* The pig logo pops in gently */
+.thanks-logo {
+  width: 72px;
+  height: 72px;
+  animation: thanks-pop 450ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes thanks-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .thanks-logo {
+    animation: none;
+  }
+}
+
+.thanks-title {
+  margin: 16px 0 8px;
+  font-size: 1.5rem;
+}
+
+/* It gets the focus from code only (not with Tab), so no focus ring is needed */
+.thanks-title:focus {
+  outline: none;
+}
+
+.thanks-text {
+  max-width: 32ch;
+  margin: 0;
+  color: var(--color-text-secondary);
+}
+
+.thanks-buttons {
+  justify-content: center;
+  margin-top: 24px;
+}
+
 .modal-intro {
   margin-bottom: 16px;
 }

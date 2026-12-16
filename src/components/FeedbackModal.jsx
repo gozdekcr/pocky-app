@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import Modal from './Modal.jsx'
 
@@ -41,6 +41,24 @@ function FeedbackModal({ isOpen, onClose }) {
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent'
   // We store translation keys, not text, so messages follow a language change.
   const [errorKey, setErrorKey] = useState('')
+  const thanksHeadingRef = useRef(null)
+  const messageRef = useRef(null)
+
+  // After sending, the form (and the focused "Send" button) is gone. Move the focus to
+  // "Thank you!", so keyboard users stay in the window and screen readers read it out.
+  useEffect(() => {
+    if (status === 'sent') thanksHeadingRef.current?.focus()
+  }, [status])
+
+  // "Write something else": the empty form again, ready to type in.
+  function writeAnother() {
+    setMessage('')
+    setEmail('')
+    setBotcheck(false)
+    setStatus('idle')
+    // The form is drawn again on the next frame; then the message box can get the focus.
+    requestAnimationFrame(() => messageRef.current?.focus())
+  }
 
   // A fresh start next time: no old "thanks" or error, but an unsent message is kept.
   function handleClose() {
@@ -97,11 +115,24 @@ function FeedbackModal({ isOpen, onClose }) {
   const emailError = errorKey === 'feedback.errors.invalidEmail'
 
   return (
-    <Modal isOpen={isOpen} onClose={handleClose} title={t('feedback.title')}>
+    <Modal isOpen={isOpen} onClose={handleClose} title={t('feedback.title')} hideTitle={status === 'sent'}>
       {status === 'sent' ? (
-        <p className="message-success" role="status">
-          {t('feedback.success')}
-        </p>
+        // Thank-you view instead of the form. The logo is decoration (empty alt).
+        <div className="feedback-thanks">
+          <img className="thanks-logo" src="/favicon.png" alt="" width="72" height="72" />
+          <h3 ref={thanksHeadingRef} className="thanks-title" tabIndex={-1}>
+            {t('feedback.thanksTitle')}
+          </h3>
+          <p className="thanks-text">{t('feedback.thanksText')}</p>
+          <div className="button-row thanks-buttons">
+            <button type="button" className="button-primary" onClick={handleClose}>
+              {t('feedback.thanksOk')}
+            </button>
+            <button type="button" className="button-secondary" onClick={writeAnother}>
+              {t('feedback.writeAnother')}
+            </button>
+          </div>
+        </div>
       ) : (
         <form onSubmit={handleSubmit} noValidate>
           <p className="muted modal-intro">{t('feedback.intro')}</p>
@@ -110,6 +141,7 @@ function FeedbackModal({ isOpen, onClose }) {
             {t('feedback.messageLabel')}
           </label>
           <textarea
+            ref={messageRef}
             id="feedback-message"
             className="input textarea"
             rows={5}
