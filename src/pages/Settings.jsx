@@ -1,19 +1,69 @@
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/icons.jsx'
 
-// Not built yet (step 7). Same title and card style as the other pages.
-function Settings() {
-  const { t } = useTranslation()
+const THEMES = [
+  { key: 'light', icon: 'sun' },
+  { key: 'dark', icon: 'moon' },
+]
+const LANGUAGES = ['tr', 'en']
+
+// Appearance (light / dark) and language. Each choice is used and saved right away,
+// so there is no "Save" button. The header buttons change the same values:
+// - theme comes from App.jsx (theme.js saves it),
+// - language is i18next's (i18n.js saves it).
+// The user's choice stays, even if the device setting is different.
+function Settings({ theme, onChangeTheme }) {
+  const { t, i18n } = useTranslation()
 
   return (
     <div className="stack">
       <h1>{t('pages.settings.title')}</h1>
-      <section className="card empty-card">
-        <span className="round-icon">
-          <Icon name="settings" />
-        </span>
-        <p className="muted">{t('pages.comingSoon')}</p>
-      </section>
+
+      <div className="settings-layout">
+        <section className="card">
+          <h2 className="card-title">
+            <Icon name={theme === 'dark' ? 'moon' : 'sun'} className="title-icon" />
+            {t('settings.themeTitle')}
+          </h2>
+          <div className="segmented settings-options" role="group" aria-label={t('settings.themeLabel')}>
+            {THEMES.map((option) => (
+              <button
+                key={option.key}
+                type="button"
+                className="segmented-option"
+                aria-pressed={theme === option.key}
+                onClick={() => onChangeTheme(option.key)}
+              >
+                <Icon name={option.icon} className="button-icon" />
+                {t(`settings.${option.key}`)}
+              </button>
+            ))}
+          </div>
+        </section>
+
+        <section className="card">
+          <h2 className="card-title">
+            <Icon name="globe" className="title-icon" />
+            {t('settings.languageTitle')}
+          </h2>
+          <div className="segmented settings-options" role="group" aria-label={t('settings.languageLabel')}>
+            {LANGUAGES.map((language) => (
+              <button
+                key={language}
+                type="button"
+                className="segmented-option"
+                lang={language}
+                aria-pressed={i18n.language === language}
+                onClick={() => i18n.changeLanguage(language)}
+              >
+                {t(`settings.languageNames.${language}`)}
+              </button>
+            ))}
+          </div>
+        </section>
+      </div>
+
+      <p className="muted">{t('settings.note')}</p>
     </div>
   )
 }

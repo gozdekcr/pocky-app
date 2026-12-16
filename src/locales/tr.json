@@ -32,8 +32,7 @@
     },
     "settings": {
       "title": "Ayarlar"
-    },
-    "comingSoon": "Bu sayfa yakında hazır olacak."
+    }
   },
   "money": "{{amount}} TL",
   "percent": "%{{value}}",
@@ -315,5 +314,18 @@
     "monthlyTitle": "Aylara göre harcama",
     "noSpending": "Bu dönemde harcama yok.",
     "empty": "{{period}} için kayıt yok. Gelir ya da harcama ekledikçe raporun burada görünür."
+  },
+  "settings": {
+    "themeTitle": "Görünüm",
+    "themeLabel": "Görünüm seç",
+    "light": "Açık",
+    "dark": "Koyu",
+    "languageTitle": "Dil",
+    "languageLabel": "Dil seç",
+    "note": "Seçimin bu cihazda saklanır. İstediğin zaman değiştirebilirsin.",
+    "languageNames": {
+      "tr": "Türkçe",
+      "en": "English"
+    }
   }
 }

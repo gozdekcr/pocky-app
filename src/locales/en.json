@@ -32,8 +32,7 @@
     },
     "settings": {
       "title": "Settings"
-    },
-    "comingSoon": "This page is coming soon."
+    }
   },
   "money": "{{amount}} TL",
   "percent": "{{value}}%",
@@ -315,5 +314,18 @@
     "monthlyTitle": "Spending by month",
     "noSpending": "No spending in this period.",
     "empty": "Nothing recorded for {{period}}. Your report shows up here as you add income or expenses."
+  },
+  "settings": {
+    "themeTitle": "Appearance",
+    "themeLabel": "Choose appearance",
+    "light": "Light",
+    "dark": "Dark",
+    "languageTitle": "Language",
+    "languageLabel": "Choose language",
+    "note": "Your choice is saved on this device. You can change it any time.",
+    "languageNames": {
+      "tr": "Türkçe",
+      "en": "English"
+    }
   }
 }

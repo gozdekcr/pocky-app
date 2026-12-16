@@ -1721,7 +1721,34 @@ body::after {
   }
 }
 
-/* ---------- Settings: not built yet ---------- */
+/* ---------- Settings (pages/Settings.jsx) ---------- */
+/* Mobile: the two cards one under the other. Wide screens: side by side. */
+.settings-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+}
+
+@media (min-width: 900px) {
+  .settings-layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* The tabs are the only thing in the card, so no space under them */
+.settings-options {
+  margin-bottom: 0;
+}
+
+/* Sun / moon icon next to the label */
+.settings-options .segmented-option {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+/* ---------- "Nothing here yet" card (e.g. a report with no records) ---------- */
 .empty-card {
   display: flex;
   align-items: center;

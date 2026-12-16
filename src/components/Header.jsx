@@ -1,7 +1,6 @@
 import { useState } from 'react'
 import { Link, NavLink } from 'react-router'
 import { useTranslation } from 'react-i18next'
-import { getTheme, setTheme } from '../theme.js'
 import FeedbackModal from './FeedbackModal.jsx'
 import Icon from './icons.jsx'
 
@@ -24,20 +23,17 @@ function Sparkle() {
   )
 }
 
-function Header() {
+// theme ('light' or 'dark') and onChangeTheme come from App.jsx, shared with the Settings page.
+function Header({ theme, onChangeTheme }) {
   const { t, i18n } = useTranslation()
   const [isFeedbackOpen, setIsFeedbackOpen] = useState(false)
-  // index.html already chose the theme; we only keep a copy so the button can show it.
-  const [theme, setThemeState] = useState(getTheme)
 
   function toggleLanguage() {
     i18n.changeLanguage(i18n.language === 'tr' ? 'en' : 'tr')
   }
 
   function toggleTheme() {
-    const next = theme === 'dark' ? 'light' : 'dark'
-    setTheme(next)
-    setThemeState(next)
+    onChangeTheme(theme === 'dark' ? 'light' : 'dark')
   }
 
   return (

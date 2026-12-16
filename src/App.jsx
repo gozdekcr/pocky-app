@@ -8,6 +8,7 @@ import Reports from './pages/Reports.jsx'
 import Settings from './pages/Settings.jsx'
 import { todayString } from './format.js'
 import { TARGET_PERIOD } from './period.js'
+import { getTheme, setTheme } from './theme.js'
 import { getSubscriptionCharges } from './subscriptions.js'
 import {
   loadSavingsGoal,
@@ -26,6 +27,15 @@ function App() {
   const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
   const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
   const [subscriptions, setSubscriptions] = useState(loadSubscriptions)
+  // Light or dark. index.html already chose it before the page was drawn; we keep a copy
+  // here so the header button and the Settings page always show the same choice.
+  const [theme, setThemeState] = useState(getTheme)
+
+  // Changes and saves the theme (theme.js), from the header button or from Settings.
+  function changeTheme(next) {
+    setTheme(next)
+    setThemeState(next)
+  }
 
   // Saved transactions + every subscription charge up to today.
   // The pages use this list, so net money, the weekly target, the grid and the
@@ -82,7 +92,7 @@ function App() {
 
   return (
     <>
-      <Header />
+      <Header theme={theme} onChangeTheme={changeTheme} />
       <main className="page">
         <Routes>
           <Route
@@ -123,7 +133,7 @@ function App() {
             }
           />
           <Route path="/reports" element={<Reports transactions={allTransactions} />} />
-          <Route path="/settings" element={<Settings />} />
+          <Route path="/settings" element={<Settings theme={theme} onChangeTheme={changeTheme} />} />
           {/* Unknown addresses go back to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
