@@ -137,6 +137,23 @@
       "saveFailed": "Gelir eklendi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir."
     }
   },
+  "expense": {
+    "title": "Harcama ekle",
+    "amountLabel": "Tutar (TL)",
+    "amountPlaceholder": "Örn. 64,50",
+    "categoryLabel": "Kategori",
+    "dateLabel": "Tarih",
+    "submit": "Ekle",
+    "success": "{{date}} tarihli {{amount}} {{category}} harcaması eklendi.",
+    "errors": {
+      "empty": "Bir tutar yaz.",
+      "invalid": "Tutarı sayı olarak yaz, örneğin 64 veya 64,50.",
+      "noCategory": "Bir kategori seç.",
+      "noDate": "Bir tarih seç.",
+      "futureDate": "İleri bir tarih seçilemez. Harcamayı yaptığın günü seç.",
+      "saveFailed": "Harcama eklendi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir."
+    }
+  },
   "transactionList": {
     "title": "Tüm işlemler",
     "empty": "Henüz işlem yok. Gelirini yukarıdan, harcamalarını Ana sayfadan ekleyebilirsin.",

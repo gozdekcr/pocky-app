@@ -137,6 +137,23 @@
       "saveFailed": "The income was added but couldn't be saved in this browser. It may be lost if you reload the page."
     }
   },
+  "expense": {
+    "title": "Add expense",
+    "amountLabel": "Amount (TL)",
+    "amountPlaceholder": "e.g. 64.50",
+    "categoryLabel": "Category",
+    "dateLabel": "Date",
+    "submit": "Add",
+    "success": "Added a {{amount}} {{category}} expense on {{date}}.",
+    "errors": {
+      "empty": "Enter an amount.",
+      "invalid": "Enter the amount as a number, like 64 or 64.50.",
+      "noCategory": "Choose a category.",
+      "noDate": "Choose a date.",
+      "futureDate": "The date can't be in the future. Choose the day you spent the money.",
+      "saveFailed": "The expense was added but couldn't be saved in this browser. It may be lost if you reload the page."
+    }
+  },
   "transactionList": {
     "title": "All transactions",
     "empty": "No transactions yet. Add your income above and your expenses on Home.",

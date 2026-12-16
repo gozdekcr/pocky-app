@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
+import ExpenseForm from '../components/ExpenseForm.jsx'
 import IncomeForm from '../components/IncomeForm.jsx'
 import Modal from '../components/Modal.jsx'
 import SubscriptionEditForm from '../components/SubscriptionEditForm.jsx'
@@ -8,7 +9,7 @@ import SubscriptionList from '../components/SubscriptionList.jsx'
 import TransactionList from '../components/TransactionList.jsx'
 import { formatDate, formatMoney } from '../format.js'
 
-// Income and subscriptions are added here (each in a modal), then the lists.
+// Income, expenses and subscriptions are added here (each in a modal), then the lists.
 // Clicking a subscription opens it in a modal to change or end it.
 function Transactions({
   transactions,
@@ -20,12 +21,13 @@ function Transactions({
   onEndSubscription,
 }) {
   const { t } = useTranslation()
-  // Which modal is open: 'income', 'subscription', 'editSubscription' or null.
+  // Which modal is open: 'income', 'expense', 'subscription', 'editSubscription' or null.
   const [openForm, setOpenForm] = useState(null)
   // The id of the subscription in the edit modal.
   const [editingId, setEditingId] = useState(null)
   // What just happened, for the message above the lists:
   // { kind: 'income', amount, source, date, saved }
+  // | { kind: 'expense', amount, category, date, saved }
   // | { kind: 'subscription' | 'subscriptionSaved' | 'subscriptionEnded', name, saved }
   const [added, setAdded] = useState(null)
 
@@ -47,6 +49,15 @@ function Transactions({
   }
 
   function addedText() {
+    if (added.kind === 'expense') {
+      return added.saved
+        ? t('expense.success', {
+            category: t(`categories.${added.category}`),
+            amount: formatMoney(added.amount),
+            date: formatDate(added.date),
+          })
+        : t('expense.errors.saveFailed')
+    }
     if (added.kind !== 'income') {
       const keys = {
         subscription: 'subscriptions.success',
@@ -71,6 +82,14 @@ function Transactions({
         <div className="button-row">
           <button type="button" className="button-primary" aria-haspopup="dialog" onClick={() => open('income')}>
             {t('income.title')}
+          </button>
+          <button
+            type="button"
+            className="button-secondary"
+            aria-haspopup="dialog"
+            onClick={() => open('expense')}
+          >
+            {t('expense.title')}
           </button>
           <button
             type="button"
@@ -103,6 +122,9 @@ function Transactions({
       {/* The forms are only on the page while open, so every time they start empty */}
       <Modal isOpen={openForm === 'income'} onClose={() => setOpenForm(null)} title={t('income.title')}>
         {openForm === 'income' && <IncomeForm onAdd={onAdd} onDone={handleDone} />}
+      </Modal>
+      <Modal isOpen={openForm === 'expense'} onClose={() => setOpenForm(null)} title={t('expense.title')}>
+        {openForm === 'expense' && <ExpenseForm onAdd={onAdd} onDone={handleDone} />}
       </Modal>
       <Modal isOpen={openForm === 'subscription'} onClose={() => setOpenForm(null)} title={t('subscriptions.title')}>
         {openForm === 'subscription' && <SubscriptionForm onAdd={onAddSubscription} onDone={handleDone} />}
