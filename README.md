@@ -6,6 +6,12 @@ For students who want to save money but lose track of where it goes: set a weekl
 
 ![Pocky home page](docs/screenshots/before-after/after-home.png)
 
+| Dark mode | Goals and target history |
+| --- | --- |
+| ![Home page in dark mode](docs/screenshots/home-dark.png) | ![Goals page with the weekly target and savings jar](docs/screenshots/goals.png) |
+| **Transactions and subscriptions** | **Reports** |
+| ![Transactions page with subscriptions](docs/screenshots/transactions.png) | ![Monthly report with spending by category](docs/screenshots/reports.png) |
+
 ---
 
 ## Why?
@@ -17,7 +23,10 @@ The two budget apps I tested ([comparison](docs/comparison.md)) show lists and c
 ## What's inside
 
 - **Weekly spending target:** set an amount, see how much you have spent this week and how much is left.
-- **Target history grid:** one square per week. Blue means you stayed under the target, gray means you went over. Tap a square to see the dates and amounts.
+- **Target history grid:** one square per week for the last 52 weeks. Navy means you stayed under the target, gray means you went over, and the dashed square is the current week. Tap a square to see the dates and amounts.
+
+  ![Target history grid](docs/screenshots/target-grid.png)
+
 - **Quick add:** type an amount, pick a category, done. Works for expenses and income.
 - **Savings jar:** set a goal with a target date. The jar fills as you add money, and you can take money out.
 - **"Alırsam ne olur?" (What if I buy it?):** enter a price before you buy something and see how many days it delays your savings goal.
