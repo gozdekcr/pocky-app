@@ -14,18 +14,18 @@ For students who want to save money but lose track of where it goes: set a weekl
 
 ## Why?
 
-Money runs out before the month ends, and it is hard to say where it went. Usually it is not one big purchase but many small ones that nobody counts.
+Money runs out before we even realize it. We don't even understand where it went. Small expenses add up, making it difficult to track money and save.
 
-The two budget apps I tested ([comparison](docs/comparison.md)) show lists and charts of numbers. Pocky asks one question each week: did I stay under the amount I set? Each answer becomes a square, so after a few weeks the pattern is easy to see.
+The two budget apps I tested ([comparison](docs/comparison.md)) show lists and charts of numbers. In Pocky, a spending target is set for each week. Depending on whether you stay below or exceed the selected target at the end of that week, there is a colorful target history table. You can easily track your spending there.
 
 ## What's inside
 
-- **Weekly spending target:** set an amount, see how much you have spent this week and how much is left.
+- **Weekly spending target:** set a weekly spending target and track your spending through the colors on the graph.
 - **Target history grid:** one square per week for the last 52 weeks. Green means you stayed under the target, gray means you went over, and the dashed square is the current week. Tap a square to see the dates and amounts.
 - **Quick add:** type an amount, pick a category, done. Works for expenses and income.
 - **Savings jar:** set a goal with a target date. The jar fills as you add money, and you can take money out.
-- **"Alırsam ne olur?" (What if I buy it?):** enter a price before you buy something and see how many days it delays your savings goal.
-- **Simulator:** make named plans (for example a New Year plan), list what you would buy and see what is left of this month's net money. Plans never change your real balance.
+- **What if I buy it?:** enter any spending amount. See how many days this expense would delay your savings goal.
+- **Simulator:** make named plans, you can add a list of expenses with their prices. Create multiple plans and compare them. Plans won't affect real balance.
 
   ![Simulator with a plan card](docs/screenshots/simulator.png)
 
@@ -109,11 +109,8 @@ CLAUDE.md           # rules and build plan for Claude Code
 
 ## Future ideas
 
-- Compare two or three simulator plans side by side
 - Pocky Journal: a small notebook with a wishlist and notes
-- Choose a weekly or monthly target for the grid
 - Jar history: a list of money added to and taken out of the jar
-- Cards: add your cards, see the balance on each and the total on Home
 - Spending insights: weekly and monthly comparisons by category
 
 ## License
