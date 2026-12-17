@@ -141,12 +141,20 @@
 /* A few big soft blue blobs in the corners, like the reference design.
    Drawn as SVG shapes in masks, so the color comes from --blob-color (light / dark mode). */
 /* The page color is painted by <html> (:root), not here: a body color would cover the blobs. */
+/* The blobs stick out past the right edge on purpose. They are cut off at the body's edge
+   (clip), so the page never gets wider than the screen and can't be scrolled sideways.
+   html has its own overflow value so the browser keeps the clip on body itself,
+   instead of moving it to the window (where phones ignore it). */
+html {
+  overflow-x: hidden;
+}
+
 body {
   margin: 0;
   position: relative;
   min-height: 100vh;
   min-width: 320px;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Page titles: big Fraunces on every page, like Home */
