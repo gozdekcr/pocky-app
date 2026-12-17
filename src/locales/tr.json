@@ -357,6 +357,39 @@
     "languageNames": {
       "tr": "Türkçe",
       "en": "English"
+    },
+    "helpTitle": "Yardım",
+    "helpText": "Pocky'nin nasıl kullanıldığını kısaca tekrar gör.",
+    "helpButton": "Tanıtımı tekrar göster"
+  },
+  "onboarding": {
+    "title": "Pocky nasıl kullanılır?",
+    "step": "Adım {{current}} / {{total}}",
+    "back": "Geri",
+    "next": "İleri",
+    "skip": "Atla",
+    "start": "Başlayalım",
+    "steps": {
+      "welcome": {
+        "title": "Pocky'ye hoş geldin",
+        "text": "Harcamalarını takip et, haftalık hedef koy, birikimini büyüt."
+      },
+      "add": {
+        "title": "Harcama ve gelir ekle",
+        "text": "Ana sayfadaki Hızlı ekle ile saniyeler içinde harcama ya da gelir ekle. Net tutarın hemen güncellenir."
+      },
+      "target": {
+        "title": "Haftalık hedef",
+        "text": "Bir haftalık harcama sınırı koy. Hedefin altında kaldığın haftalar yeşil kare olur."
+      },
+      "jar": {
+        "title": "Birikim kavanozu ve Simülatör",
+        "text": "Neye biriktirdiğini yaz, kavanozun dolsun. Bir şey almadan önce Simülatör'de planla."
+      },
+      "data": {
+        "title": "Verilerin sende",
+        "text": "Her şey sadece bu cihazda saklanır. Ayarlar'dan yedek alabilir, bu tanıtımı tekrar açabilirsin."
+      }
     }
   },
   "data": {

@@ -357,6 +357,39 @@
     "languageNames": {
       "tr": "Türkçe",
       "en": "English"
+    },
+    "helpTitle": "Help",
+    "helpText": "See a short tour of how to use Pocky again.",
+    "helpButton": "Show the tour again"
+  },
+  "onboarding": {
+    "title": "How to use Pocky",
+    "step": "Step {{current}} of {{total}}",
+    "back": "Back",
+    "next": "Next",
+    "skip": "Skip",
+    "start": "Let's start",
+    "steps": {
+      "welcome": {
+        "title": "Welcome to Pocky",
+        "text": "Track your spending, set a weekly target and grow your savings."
+      },
+      "add": {
+        "title": "Add expenses and income",
+        "text": "Use Quick add on the home page to add an expense or income in seconds. Your net amount updates right away."
+      },
+      "target": {
+        "title": "Weekly target",
+        "text": "Set a spending limit for the week. Weeks where you stay under it turn into green squares."
+      },
+      "jar": {
+        "title": "Savings jar and Simulator",
+        "text": "Write what you're saving for and watch your jar fill up. Before you buy something, plan it in the Simulator."
+      },
+      "data": {
+        "title": "Your data stays with you",
+        "text": "Everything is stored only on this device. In Settings you can download a backup or open this tour again."
+      }
     }
   },
   "data": {

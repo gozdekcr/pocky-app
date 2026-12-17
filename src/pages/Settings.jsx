@@ -8,13 +8,13 @@ const THEMES = [
 ]
 const LANGUAGES = ['tr', 'en']
 
-// Appearance (light / dark), language, and the user's data (DataSettings).
+// Appearance (light / dark), language, the user's data (DataSettings) and the tour again.
 // Appearance and language: Each choice is used and saved right away,
 // so there is no "Save" button. The header buttons change the same values:
 // - theme comes from App.jsx (theme.js saves it),
 // - language is i18next's (i18n.js saves it).
 // The user's choice stays, even if the device setting is different.
-function Settings({ theme, onChangeTheme }) {
+function Settings({ theme, onChangeTheme, onShowOnboarding }) {
   const { t, i18n } = useTranslation()
 
   return (
@@ -64,8 +64,20 @@ function Settings({ theme, onChangeTheme }) {
           </div>
         </section>
 
-        {/* Download or delete all data (full width under the two cards) */}
+        {/* Download or delete all data */}
         <DataSettings />
+
+        {/* Opens the "how to use Pocky" tour again (App.jsx) */}
+        <section className="card">
+          <h2 className="card-title">
+            <Icon name="help" className="title-icon" />
+            {t('settings.helpTitle')}
+          </h2>
+          <p className="muted settings-help-text">{t('settings.helpText')}</p>
+          <button type="button" className="button-secondary" onClick={onShowOnboarding}>
+            {t('settings.helpButton')}
+          </button>
+        </section>
       </div>
 
       <p className="muted">{t('settings.note')}</p>

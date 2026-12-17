@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Navigate, Route, Routes } from 'react-router'
 import Header from './components/Header.jsx'
+import Onboarding from './components/Onboarding.jsx'
 import Home from './pages/Home.jsx'
 import Transactions from './pages/Transactions.jsx'
 import Goals from './pages/Goals.jsx'
@@ -12,6 +13,7 @@ import { TARGET_PERIOD } from './period.js'
 import { getTheme, setTheme } from './theme.js'
 import { getSubscriptionCharges } from './subscriptions.js'
 import {
+  loadOnboardingSeen,
   loadPlans,
   loadSavingsGoal,
   loadSubscriptions,
@@ -21,6 +23,7 @@ import {
   saveSavingsGoal,
   saveSubscriptions,
   saveTargets,
+  saveOnboardingSeen,
   saveTransactions,
 } from './storage.js'
 
@@ -35,6 +38,23 @@ function App() {
   // Light or dark. index.html already chose it before the page was drawn; we keep a copy
   // here so the header button and the Settings page always show the same choice.
   const [theme, setThemeState] = useState(getTheme)
+  // "How to use Pocky" tour: opens by itself on the first visit when there is no data yet
+  // (and it wasn't seen before). Settings can open it again any time.
+  const [isOnboardingOpen, setIsOnboardingOpen] = useState(
+    () =>
+      !loadOnboardingSeen() &&
+      transactions.length === 0 &&
+      subscriptions.length === 0 &&
+      plans.length === 0 &&
+      savingsGoal === null &&
+      Object.keys(targets).length === 0,
+  )
+
+  // Closing the tour (Skip, Close, Esc or the last step) marks it as seen.
+  function closeOnboarding() {
+    saveOnboardingSeen()
+    setIsOnboardingOpen(false)
+  }
 
   // Changes and saves the theme (theme.js), from the header button or from Settings.
   function changeTheme(next) {
@@ -173,11 +193,12 @@ function App() {
             }
           />
           <Route path="/reports" element={<Reports transactions={allTransactions} />} />
-          <Route path="/settings" element={<Settings theme={theme} onChangeTheme={changeTheme} />} />
+          <Route path="/settings" element={<Settings theme={theme} onChangeTheme={changeTheme} onShowOnboarding={() => setIsOnboardingOpen(true)} />} />
           {/* Unknown addresses go back to Home */}
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </main>
+      {isOnboardingOpen && <Onboarding onClose={closeOnboarding} />}
     </>
   )
 }

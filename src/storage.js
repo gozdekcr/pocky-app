@@ -189,11 +189,23 @@ export function savePlans(list) {
   return writeJson(PLANS_KEY, list)
 }
 
+// The "how to use Pocky" tour (Onboarding.jsx): shown once, on the first visit with no data.
+// Kept on reset (see KEEP_ON_RESET): the user already knows the app.
+const ONBOARDING_KEY = 'pocky-onboarding-seen'
+
+export function loadOnboardingSeen() {
+  return readJson(ONBOARDING_KEY) === true
+}
+
+export function saveOnboardingSeen() {
+  return writeJson(ONBOARDING_KEY, true)
+}
+
 // ---------- All data at once (Settings: download / reset) ----------
 // Every Pocky value in localStorage starts with "pocky-".
 const PREFIX = 'pocky-'
-// Kept when resetting: these are choices, not data.
-const KEEP_ON_RESET = ['pocky-theme', 'pocky-language']
+// Kept when resetting: these are choices, not data (and the tour was already seen).
+const KEEP_ON_RESET = ['pocky-theme', 'pocky-language', 'pocky-onboarding-seen']
 
 function getPockyKeys() {
   try {
