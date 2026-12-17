@@ -359,6 +359,23 @@
       "en": "English"
     }
   },
+  "data": {
+    "title": "Verilerin",
+    "download": "Verilerimi indir",
+    "reset": "Verilerimi sıfırla",
+    "localNote": "Verilerin sadece bu cihazda, bu tarayıcıda saklanır. Hiçbir sunucuya gönderilmez.",
+    "fileName": "yedek",
+    "downloadTitle": "Verilerin indirilsin mi?",
+    "downloadText": "İşlemlerin, aboneliklerin, haftalık hedeflerin, birikim hedefin ve planların tek bir dosya olarak bu cihaza indirilir.",
+    "downloadConfirm": "İndir",
+    "downloadFailed": "Dosya oluşturulamadı. Tekrar dene.",
+    "resetTitle": "Tüm verilerin silinsin mi?",
+    "resetText": "İşlemlerin, aboneliklerin, haftalık hedeflerin, birikim hedefin ve planların silinir. Bu geri alınamaz. Görünüm ve dil seçimin kalır.",
+    "resetTip": "Silmeden önce \"Verilerimi indir\" ile bir kopyasını alabilirsin.",
+    "resetConfirm": "Sıfırla",
+    "resetFailed": "Veriler silinemedi. Sayfayı yenileyip tekrar dene.",
+    "cancel": "Vazgeç"
+  },
   "plans": {
     "intro": "Harcamadan önce planla: neler alacağını yaz, bu ayın net tutarından ne kalacağını gör. Planlar gerçek işlemlerini ve bakiyeni değiştirmez.",
     "empty": "Henüz planın yok. Yeni plan kartıyla ilkini oluştur.",

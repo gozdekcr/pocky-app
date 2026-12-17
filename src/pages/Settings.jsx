@@ -1,5 +1,6 @@
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/icons.jsx'
+import DataSettings from '../components/DataSettings.jsx'
 
 const THEMES = [
   { key: 'light', icon: 'sun' },
@@ -7,7 +8,8 @@ const THEMES = [
 ]
 const LANGUAGES = ['tr', 'en']
 
-// Appearance (light / dark) and language. Each choice is used and saved right away,
+// Appearance (light / dark), language, and the user's data (DataSettings).
+// Appearance and language: Each choice is used and saved right away,
 // so there is no "Save" button. The header buttons change the same values:
 // - theme comes from App.jsx (theme.js saves it),
 // - language is i18next's (i18n.js saves it).
@@ -61,6 +63,9 @@ function Settings({ theme, onChangeTheme }) {
             ))}
           </div>
         </section>
+
+        {/* Download or delete all data (full width under the two cards) */}
+        <DataSettings />
       </div>
 
       <p className="muted">{t('settings.note')}</p>

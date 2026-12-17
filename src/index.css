@@ -2268,6 +2268,15 @@ body::after {
   }
 }
 
+/* "Your data" card: full width under the two cards */
+.data-card {
+  grid-column: 1 / -1;
+}
+
+.data-note {
+  margin-top: 16px;
+}
+
 /* The tabs are the only thing in the card, so no space under them */
 .settings-options {
   margin-bottom: 0;

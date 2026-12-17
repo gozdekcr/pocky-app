@@ -188,3 +188,42 @@ export function loadPlans() {
 export function savePlans(list) {
   return writeJson(PLANS_KEY, list)
 }
+
+// ---------- All data at once (Settings: download / reset) ----------
+// Every Pocky value in localStorage starts with "pocky-".
+const PREFIX = 'pocky-'
+// Kept when resetting: these are choices, not data.
+const KEEP_ON_RESET = ['pocky-theme', 'pocky-language']
+
+function getPockyKeys() {
+  try {
+    return Object.keys(localStorage).filter((key) => key.startsWith(PREFIX))
+  } catch {
+    return []
+  }
+}
+
+// Everything Pocky saved on this device, for the download file:
+// { app: 'pocky', exportedAt: '2026-12-17T10:00:00.000Z', data: { 'pocky-transactions': [...], ... } }
+export function exportAllData() {
+  const data = {}
+  for (const key of getPockyKeys()) {
+    const value = readJson(key)
+    // theme and language are saved as plain text, not JSON
+    data[key] = value ?? localStorage.getItem(key)
+  }
+  return { app: 'pocky', exportedAt: new Date().toISOString(), data }
+}
+
+// Deletes all data (transactions, subscriptions, targets, goal, plans).
+// Theme and language stay. Returns false if it couldn't be done.
+export function resetAllData() {
+  try {
+    for (const key of getPockyKeys()) {
+      if (!KEEP_ON_RESET.includes(key)) localStorage.removeItem(key)
+    }
+    return true
+  } catch {
+    return false
+  }
+}

@@ -359,6 +359,23 @@
       "en": "English"
     }
   },
+  "data": {
+    "title": "Your data",
+    "download": "Download my data",
+    "reset": "Reset my data",
+    "localNote": "Your data is stored only on this device, in this browser. It's never sent to a server.",
+    "fileName": "backup",
+    "downloadTitle": "Download your data?",
+    "downloadText": "Your transactions, subscriptions, weekly targets, savings goal and plans are saved to this device as one file.",
+    "downloadConfirm": "Download",
+    "downloadFailed": "Couldn't create the file. Try again.",
+    "resetTitle": "Delete all your data?",
+    "resetText": "Your transactions, subscriptions, weekly targets, savings goal and plans will be deleted. This can't be undone. Your appearance and language choices stay.",
+    "resetTip": "Before deleting, you can keep a copy with \"Download my data\".",
+    "resetConfirm": "Reset",
+    "resetFailed": "Couldn't delete the data. Reload the page and try again.",
+    "cancel": "Cancel"
+  },
   "plans": {
     "intro": "Plan before you spend: list the items and see what's left of this month's net money. Plans don't change your real transactions or balance.",
     "empty": "No plans yet. Use the New plan card to make your first one.",
