@@ -54,6 +54,7 @@ If there is no goal, the goal is reached, or the target date has passed, Pocky s
 | Before | After |
 | --- | --- |
 | ![Home page before the redesign](docs/screenshots/before-after/before-home.png) | ![Home page after the redesign](docs/screenshots/before-after/after-home.png) |
+| ![Goals page before the redesign](docs/screenshots/before-after/before-goals.png) | ![Goals page after the redesign](docs/screenshots/goals.png) |
 
 The redesign follows a reference image I described to ChatGPT ([`docs/design/reference-home.png`](docs/design/reference-home.png)). I changed parts of it: the weekly grid replaced its bar chart, the category list was fixed, and there is no fake greeting or motivational text.
 
