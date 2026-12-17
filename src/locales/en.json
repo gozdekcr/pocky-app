@@ -52,6 +52,7 @@
   "home": {
     "netThisMonth": "Net this month",
     "noIncomeNote": "Add your income to see your net amount here.",
+    "noIncomeYetNote": "You haven't added any income this month, so your net amount is negative. Add your income to see the real amount.",
     "heading": "Make peace with your money."
   },
   "quickAdd": {

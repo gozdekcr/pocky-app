@@ -47,7 +47,10 @@ function Home({ transactions, targets, savingsGoal, onAdd, onSaveGoal }) {
             {t('home.netThisMonth')}
           </p>
           <p className="balance-amount">{formatMoney(net)}</p>
-          {income === 0 && <p className="balance-note">{t('home.noIncomeNote')}</p>}
+          {/* No income this month: nothing at all yet, or only expenses (then the net is negative) */}
+          {income === 0 && (
+            <p className="balance-note">{t(expenses > 0 ? 'home.noIncomeYetNote' : 'home.noIncomeNote')}</p>
+          )}
           {/* Decoration: a little squiggle and one sparkle */}
           <svg className="balance-deco" viewBox="0 0 120 40" aria-hidden="true" focusable="false">
             <path className="balance-squiggle" d="M4 26C14 12 24 12 30 22S44 34 52 22 66 10 74 20 86 30 92 24" />

@@ -52,6 +52,7 @@
   "home": {
     "netThisMonth": "Bu ay net",
     "noIncomeNote": "Gelir ekleyince net tutarın burada görünür.",
+    "noIncomeYetNote": "Bu ay henüz gelir eklemedin, o yüzden net tutar eksi görünüyor. Gelirini ekleyince doğru hesaplanır.",
     "heading": "Paranla aranı iyi tut."
   },
   "quickAdd": {
