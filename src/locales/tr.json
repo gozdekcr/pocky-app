@@ -407,7 +407,25 @@
     "resetTip": "Silmeden önce \"Verilerimi indir\" ile bir kopyasını alabilirsin.",
     "resetConfirm": "Sıfırla",
     "resetFailed": "Veriler silinemedi. Sayfayı yenileyip tekrar dene.",
-    "cancel": "Vazgeç"
+    "cancel": "Vazgeç",
+    "upload": "Verilerimi yükle",
+    "uploadTitle": "Bu dosya yüklensin mi?",
+    "uploadIntro": "Dosyada şunlar var:",
+    "summary": {
+      "transactions_one": "{{count}} işlem",
+      "transactions_other": "{{count}} işlem",
+      "subscriptions_one": "{{count}} abonelik",
+      "subscriptions_other": "{{count}} abonelik",
+      "plans_one": "{{count}} plan",
+      "plans_other": "{{count}} plan",
+      "goal": "Birikim hedefi var",
+      "noGoal": "Birikim hedefi yok"
+    },
+    "uploadReplace": "Bu cihazdaki mevcut verilerin silinip dosyadakilerle değiştirilir. Bu geri alınamaz.",
+    "uploadConfirm": "Yükle",
+    "uploadFailed": "Veriler yüklenemedi. Sayfayı yenileyip tekrar dene.",
+    "fileInvalid": "Bu dosya bir Pocky yedeği değil. \"Verilerimi indir\" ile aldığın .json dosyasını seç.",
+    "fileUnreadable": "Dosya okunamadı. Tekrar dene."
   },
   "plans": {
     "intro": "Harcamadan önce planla: neler alacağını yaz, bu ayın net tutarından ne kalacağını gör. Planlar gerçek işlemlerini ve bakiyeni değiştirmez.",
@@ -462,7 +480,21 @@
       "noItems": "En az bir şey ve fiyatını yaz.",
       "rowNoName": "{{row}}. satıra ne alacağını yaz.",
       "rowNoAmount": "{{row}}. satırın fiyatını yaz.",
-      "rowInvalid": "{{row}}. satırın fiyatını sayı olarak yaz, örneğin 250 veya 250,50."
+      "rowInvalid": "{{row}}. satırın fiyatını sayı olarak yaz, örneğin 250 veya 250,50.",
+      "createdFailed": "{{name}} oluşturuldu ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen kaybolabilir.",
+      "updatedFailed": "{{name}} planındaki değişiklikler bu tarayıcıya kaydedilemedi. Sayfayı yenilersen eski haline dönebilir.",
+      "deletedFailed": "{{name}} silindi ama bu tarayıcıya kaydedilemedi. Sayfayı yenilersen geri gelebilir."
     }
+  },
+  "storage": {
+    "blocked": "Bu tarayıcı veri kaydetmeye izin vermiyor. Gizli sekmede olabilirsin ya da site verileri kapalı olabilir. Eklediklerin sayfayı yenileyince kaybolur.",
+    "full": "Tarayıcının hafızası dolu, son değişiklik kaydedilemedi. Ayarlar'dan verilerini indirip tarayıcıda yer açmayı deneyebilirsin.",
+    "unreadable": "Kayıtlı verilerinin bir kısmı okunamadı, okunabilenler gösteriliyor. Yeni bir şey eklemeden önce Ayarlar'dan verilerini indirip yedek almanı öneririz.",
+    "dismiss": "Tamam"
+  },
+  "crash": {
+    "title": "Bir şeyler ters gitti",
+    "text": "Bu sayfa açılırken bir hata oldu. Verilerin cihazında duruyor, silinmedi. Sayfayı yenilemeyi ya da menüden başka bir sayfaya geçmeyi dene.",
+    "reload": "Sayfayı yenile"
   }
 }

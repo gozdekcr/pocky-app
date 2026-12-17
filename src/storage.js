@@ -1,7 +1,47 @@
 // Reads and writes Pocky's data in localStorage.
 const TRANSACTIONS_KEY = 'pocky-transactions'
 
-// Returns the saved value, or null if there is none or it can't be read.
+// ---------- Storage problems (StorageBanner.jsx shows them on every page) ----------
+// blocked:    this browser doesn't let Pocky save (e.g. some private windows, site data turned off)
+// full:       the browser's storage is full
+// unreadable: some saved data was broken; only the readable part is shown
+let problems = { blocked: false, full: false, unreadable: false }
+const listeners = new Set()
+
+function setProblem(name, value) {
+  if (problems[name] === value) return
+  problems = { ...problems, [name]: value }
+  listeners.forEach((listener) => listener())
+}
+
+// For React's useSyncExternalStore: the banner updates when a problem starts or ends.
+export function subscribeStorageProblems(listener) {
+  listeners.add(listener)
+  return () => listeners.delete(listener)
+}
+
+export function getStorageProblems() {
+  return problems
+}
+
+export function dismissUnreadable() {
+  setProblem('unreadable', false)
+}
+
+function isFullError(error) {
+  return error?.name === 'QuotaExceededError' || error?.name === 'NS_ERROR_DOM_QUOTA_REACHED'
+}
+
+// Checked once when the app starts: can we save at all?
+try {
+  localStorage.setItem('__pocky-test', '1')
+  localStorage.removeItem('__pocky-test')
+} catch (error) {
+  setProblem(isFullError(error) ? 'full' : 'blocked', true)
+}
+
+// Returns the saved value, or null if there is none or it can't be read. Never reports a problem
+// (also used for small choices like the tour, and for the download file).
 function readJson(key) {
   try {
     const raw = localStorage.getItem(key)
@@ -11,12 +51,44 @@ function readJson(key) {
   }
 }
 
-// Returns true if saving worked, false if it failed (e.g. storage full or blocked).
+// Same as readJson, for the user's data: if a value is there but broken, the banner says so.
+function readData(key) {
+  let raw
+  try {
+    raw = localStorage.getItem(key)
+  } catch {
+    return null // blocked: the banner already says so
+  }
+  if (!raw) return null
+  try {
+    return JSON.parse(raw)
+  } catch {
+    setProblem('unreadable', true)
+    return null
+  }
+}
+
+// Keeps the valid entries of a saved list. If some were broken, the banner says so.
+// Broken entries stay in localStorage until the list is saved again.
+function keepValid(data, isValid) {
+  if (data === null) return []
+  if (!Array.isArray(data)) {
+    setProblem('unreadable', true)
+    return []
+  }
+  const valid = data.filter(isValid)
+  if (valid.length < data.length) setProblem('unreadable', true)
+  return valid
+}
+
+// Returns true if saving worked, false if it failed (storage full or blocked; the banner says which).
 function writeJson(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value))
+    setProblem('full', false)
     return true
-  } catch {
+  } catch (error) {
+    setProblem(isFullError(error) ? 'full' : 'blocked', true)
     return false
   }
 }
@@ -29,20 +101,23 @@ export function createId() {
 // A transaction looks like:
 // expense: { id: '...', type: 'expense', amount: 64.5, category: 'food', date: '2026-12-15' }
 // income:  { id: '...', type: 'income', amount: 2500, source: 'salary', date: '2026-12-01' }
+// "YYYY-MM-DD" (a broken date would crash the pages that show it)
+const DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/
+
 function isValidTransaction(item) {
   return (
     item !== null &&
     typeof item === 'object' &&
     typeof item.amount === 'number' &&
     Number.isFinite(item.amount) &&
-    typeof item.date === 'string'
+    typeof item.date === 'string' &&
+    DATE_PATTERN.test(item.date)
   )
 }
 
 export function loadTransactions() {
-  const data = readJson(TRANSACTIONS_KEY)
   // Skip broken entries instead of crashing.
-  return Array.isArray(data) ? data.filter(isValidTransaction) : []
+  return keepValid(readData(TRANSACTIONS_KEY), isValidTransaction)
 }
 
 export function saveTransactions(list) {
@@ -62,14 +137,19 @@ function isValidSavingsGoal(goal) {
     goal.targetAmount > 0 &&
     typeof goal.savedAmount === 'number' &&
     goal.savedAmount >= 0 &&
-    typeof goal.targetDate === 'string'
+    typeof goal.targetDate === 'string' &&
+    DATE_PATTERN.test(goal.targetDate)
   )
 }
 
 // Returns the saved goal, or null if there is none (or it is broken).
 export function loadSavingsGoal() {
-  const goal = readJson(SAVINGS_GOAL_KEY)
-  if (!isValidSavingsGoal(goal)) return null
+  const goal = readData(SAVINGS_GOAL_KEY)
+  if (goal === null) return null
+  if (!isValidSavingsGoal(goal)) {
+    setProblem('unreadable', true)
+    return null
+  }
   return { ...goal, note: typeof goal.note === 'string' ? goal.note : '' }
 }
 
@@ -91,13 +171,22 @@ function targetsKey(periodId) {
   return `pocky-targets-${periodId}`
 }
 
-export function loadTargets(periodId) {
-  const data = readJson(targetsKey(periodId))
+// Keeps only the targets that are a positive number (also used when loading a backup file).
+function cleanTargets(data) {
   if (data === null || typeof data !== 'object' || Array.isArray(data)) return {}
 
   const targets = {}
   for (const [periodKey, amount] of Object.entries(data)) {
     if (typeof amount === 'number' && amount > 0) targets[periodKey] = amount
+  }
+  return targets
+}
+
+export function loadTargets(periodId) {
+  const data = readData(targetsKey(periodId))
+  const targets = cleanTargets(data)
+  if (data !== null && (typeof data !== 'object' || Object.keys(targets).length < Object.keys(data).length)) {
+    setProblem('unreadable', true)
   }
   return targets
 }
@@ -137,11 +226,9 @@ function isValidPastPeriod(past) {
 }
 
 export function loadSubscriptions() {
-  const data = readJson(SUBSCRIPTIONS_KEY)
-  if (!Array.isArray(data)) return []
   // Skip broken entries instead of crashing; a missing end date means "still running".
   // Subscriptions saved before editing existed have no pastPeriods: they get an empty list.
-  return data.filter(isValidSubscription).map((sub) => ({
+  return keepValid(readData(SUBSCRIPTIONS_KEY), isValidSubscription).map((sub) => ({
     ...sub,
     endDate: typeof sub.endDate === 'string' ? sub.endDate : null,
     pastPeriods: Array.isArray(sub.pastPeriods) ? sub.pastPeriods.filter(isValidPastPeriod) : [],
@@ -179,10 +266,11 @@ function isValidPlan(plan) {
 }
 
 export function loadPlans() {
-  const data = readJson(PLANS_KEY)
-  if (!Array.isArray(data)) return []
   // Skip broken plans and broken items instead of crashing.
-  return data.filter(isValidPlan).map((plan) => ({ ...plan, items: plan.items.filter(isValidPlanItem) }))
+  return keepValid(readData(PLANS_KEY), isValidPlan).map((plan) => ({
+    ...plan,
+    items: keepValid(plan.items, isValidPlanItem),
+  }))
 }
 
 export function savePlans(list) {
@@ -238,4 +326,58 @@ export function resetAllData() {
   } catch {
     return false
   }
+}
+
+// ---------- Loading a backup file (Settings: "Load my data") ----------
+// The file is the one exportAllData() makes. Only data is taken from it, cleaned with the same
+// checks as above (broken entries are skipped). Theme and language stay as they are on this device.
+// Returns null if the text isn't a Pocky backup, otherwise:
+// { transactions: [...], subscriptions: [...], plans: [...], savingsGoal: {...} or null,
+//   targets: { 'pocky-targets-week': {...} } }
+export function readBackup(text) {
+  let file
+  try {
+    file = JSON.parse(text)
+  } catch {
+    return null
+  }
+  const isObject = (value) => value !== null && typeof value === 'object' && !Array.isArray(value)
+  if (!isObject(file) || file.app !== 'pocky' || !isObject(file.data)) return null
+
+  const data = file.data
+  const list = (key) => (Array.isArray(data[key]) ? data[key] : [])
+  const targets = {}
+  for (const key of Object.keys(data)) {
+    if (key.startsWith('pocky-targets-')) targets[key] = cleanTargets(data[key])
+  }
+
+  return {
+    transactions: list(TRANSACTIONS_KEY).filter(isValidTransaction),
+    subscriptions: list(SUBSCRIPTIONS_KEY).filter(isValidSubscription),
+    plans: list(PLANS_KEY)
+      .filter(isValidPlan)
+      .map((plan) => ({ ...plan, items: plan.items.filter(isValidPlanItem) })),
+    savingsGoal: isValidSavingsGoal(data[SAVINGS_GOAL_KEY]) ? data[SAVINGS_GOAL_KEY] : null,
+    targets,
+  }
+}
+
+// True if this device already has data (then loading a file replaces it).
+export function hasSavedData() {
+  return getPockyKeys().some((key) => !KEEP_ON_RESET.includes(key))
+}
+
+// Replaces all data on this device with the backup from readBackup().
+// The tour is marked as seen: the user already knows Pocky. Returns false if it couldn't be saved.
+export function loadBackup(backup) {
+  if (!resetAllData()) return false
+  const results = [
+    writeJson(TRANSACTIONS_KEY, backup.transactions),
+    writeJson(SUBSCRIPTIONS_KEY, backup.subscriptions),
+    writeJson(PLANS_KEY, backup.plans),
+    backup.savingsGoal ? writeJson(SAVINGS_GOAL_KEY, backup.savingsGoal) : true,
+    ...Object.entries(backup.targets).map(([key, targets]) => writeJson(key, targets)),
+    saveOnboardingSeen(),
+  ]
+  return results.every(Boolean)
 }

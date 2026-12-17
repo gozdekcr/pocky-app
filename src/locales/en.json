@@ -407,7 +407,25 @@
     "resetTip": "Before deleting, you can keep a copy with \"Download my data\".",
     "resetConfirm": "Reset",
     "resetFailed": "Couldn't delete the data. Reload the page and try again.",
-    "cancel": "Cancel"
+    "cancel": "Cancel",
+    "upload": "Load my data",
+    "uploadTitle": "Load this file?",
+    "uploadIntro": "The file has:",
+    "summary": {
+      "transactions_one": "{{count}} transaction",
+      "transactions_other": "{{count}} transactions",
+      "subscriptions_one": "{{count}} subscription",
+      "subscriptions_other": "{{count}} subscriptions",
+      "plans_one": "{{count}} plan",
+      "plans_other": "{{count}} plans",
+      "goal": "A savings goal",
+      "noGoal": "No savings goal"
+    },
+    "uploadReplace": "The data on this device will be deleted and replaced with the file's data. This can't be undone.",
+    "uploadConfirm": "Load",
+    "uploadFailed": "Couldn't load the data. Reload the page and try again.",
+    "fileInvalid": "This file isn't a Pocky backup. Choose the .json file you got with \"Download my data\".",
+    "fileUnreadable": "Couldn't read the file. Try again."
   },
   "plans": {
     "intro": "Plan before you spend: list the items and see what's left of this month's net money. Plans don't change your real transactions or balance.",
@@ -462,7 +480,21 @@
       "noItems": "Write at least one item and its amount.",
       "rowNoName": "Write the name of item {{row}}.",
       "rowNoAmount": "Write the amount of item {{row}}.",
-      "rowInvalid": "Write the amount of item {{row}} as a number, like 250 or 250.50."
+      "rowInvalid": "Write the amount of item {{row}} as a number, like 250 or 250.50.",
+      "createdFailed": "{{name}} was created but couldn't be saved in this browser. It may be lost if you reload the page.",
+      "updatedFailed": "The changes to {{name}} couldn't be saved in this browser. It may go back to how it was if you reload the page.",
+      "deletedFailed": "{{name}} was deleted but this couldn't be saved in this browser. It may come back if you reload the page."
     }
+  },
+  "storage": {
+    "blocked": "This browser doesn't allow saving data. You may be in a private window, or site data may be turned off. What you add will be lost when you reload the page.",
+    "full": "Your browser's storage is full, so the last change couldn't be saved. You can download your data in Settings and try freeing up space in your browser.",
+    "unreadable": "Some of your saved data couldn't be read, so only the readable part is shown. Before adding anything new, we suggest downloading a backup in Settings.",
+    "dismiss": "OK"
+  },
+  "crash": {
+    "title": "Something went wrong",
+    "text": "There was an error opening this page. Your data is still on your device; nothing was deleted. Try reloading the page or going to another page from the menu.",
+    "reload": "Reload the page"
   }
 }

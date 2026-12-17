@@ -89,7 +89,7 @@ function Simulator({ transactions, plans, onSavePlan, onDeletePlan }) {
 
       {result && (
         <p className={result.ok ? 'message-success' : 'message-error'} role="status">
-          {result.ok ? t(`plans.${result.kind}`, { name: result.name }) : t('errors.saveFailed')}
+          {t(result.ok ? `plans.${result.kind}` : `plans.errors.${result.kind}Failed`, { name: result.name })}
         </p>
       )}
 

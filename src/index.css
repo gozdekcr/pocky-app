@@ -2269,6 +2269,19 @@ body::after {
 }
 
 /* "Your data" card */
+.data-summary {
+  margin: 0 0 16px;
+  padding-left: 20px;
+}
+
+.data-summary li + li {
+  margin-top: 4px;
+}
+
+.data-replace {
+  margin-bottom: 16px;
+}
+
 .data-note {
   margin-top: 16px;
 }
@@ -2394,4 +2407,39 @@ body::after {
   border: none;
   background: none;
   text-decoration: underline;
+}
+
+/* ---------- Storage problems (components/StorageBanner.jsx) ---------- */
+/* A card-like strip above the page: red text with the warning sign (.message-error) */
+.storage-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+  padding: 14px 16px;
+  border: 2px solid var(--color-error);
+  border-radius: var(--radius);
+  background: var(--color-surface);
+}
+
+.storage-banner-text {
+  flex: 1 1 260px;
+  margin: 0;
+}
+
+/* ---------- Page crashed (components/ErrorBoundary.jsx) ---------- */
+.crash-card {
+  max-width: 560px;
+  margin: 24px auto;
+  text-align: center;
+}
+
+.crash-card h1 {
+  margin-bottom: 12px;
+}
+
+.crash-card p {
+  margin: 0 0 20px;
 }

@@ -1,6 +1,8 @@
 import { useState } from 'react'
-import { Navigate, Route, Routes } from 'react-router'
+import { Navigate, Route, Routes, useLocation } from 'react-router'
 import Header from './components/Header.jsx'
+import ErrorBoundary from './components/ErrorBoundary.jsx'
+import StorageBanner from './components/StorageBanner.jsx'
 import Onboarding from './components/Onboarding.jsx'
 import Home from './pages/Home.jsx'
 import Transactions from './pages/Transactions.jsx'
@@ -28,6 +30,8 @@ import {
 } from './storage.js'
 
 function App() {
+  // Used to give the error screen a fresh start on every page change.
+  const location = useLocation()
   // All data lives here, so every page sees the same values.
   const [transactions, setTransactions] = useState(loadTransactions)
   const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
@@ -142,61 +146,66 @@ function App() {
     <>
       <Header theme={theme} onChangeTheme={changeTheme} />
       <main className="page">
-        <Routes>
-          <Route
-            path="/"
-            element={
-              <Home
-                transactions={allTransactions}
-                targets={targets}
-                savingsGoal={savingsGoal}
-                onAdd={addTransaction}
-                onSaveGoal={updateSavingsGoal}
-              />
-            }
-          />
-          <Route
-            path="/transactions"
-            element={
-              <Transactions
-                transactions={allTransactions}
-                subscriptions={subscriptions}
-                onAdd={addTransaction}
-                onDelete={deleteTransaction}
-                onAddSubscription={addSubscription}
-                onUpdateSubscription={updateSubscription}
-                onEndSubscription={endSubscription}
-              />
-            }
-          />
-          <Route
-            path="/goals"
-            element={
-              <Goals
-                transactions={allTransactions}
-                targets={targets}
-                onSetTarget={setTarget}
-                savingsGoal={savingsGoal}
-                onSaveGoal={updateSavingsGoal}
-              />
-            }
-          />
-          <Route
-            path="/simulator"
-            element={
-              <Simulator
-                transactions={allTransactions}
-                plans={plans}
-                onSavePlan={savePlan}
-                onDeletePlan={deletePlan}
-              />
-            }
-          />
-          <Route path="/reports" element={<Reports transactions={allTransactions} />} />
-          <Route path="/settings" element={<Settings theme={theme} onChangeTheme={changeTheme} onShowOnboarding={() => setIsOnboardingOpen(true)} />} />
-          {/* Unknown addresses go back to Home */}
-          <Route path="*" element={<Navigate to="/" replace />} />
-        </Routes>
+        {/* Can't save, storage full, or broken saved data: a note on every page */}
+        <StorageBanner />
+        {/* If a page crashes: a friendly message instead of a white page */}
+        <ErrorBoundary key={location.pathname}>
+          <Routes>
+            <Route
+              path="/"
+              element={
+                <Home
+                  transactions={allTransactions}
+                  targets={targets}
+                  savingsGoal={savingsGoal}
+                  onAdd={addTransaction}
+                  onSaveGoal={updateSavingsGoal}
+                />
+              }
+            />
+            <Route
+              path="/transactions"
+              element={
+                <Transactions
+                  transactions={allTransactions}
+                  subscriptions={subscriptions}
+                  onAdd={addTransaction}
+                  onDelete={deleteTransaction}
+                  onAddSubscription={addSubscription}
+                  onUpdateSubscription={updateSubscription}
+                  onEndSubscription={endSubscription}
+                />
+              }
+            />
+            <Route
+              path="/goals"
+              element={
+                <Goals
+                  transactions={allTransactions}
+                  targets={targets}
+                  onSetTarget={setTarget}
+                  savingsGoal={savingsGoal}
+                  onSaveGoal={updateSavingsGoal}
+                />
+              }
+            />
+            <Route
+              path="/simulator"
+              element={
+                <Simulator
+                  transactions={allTransactions}
+                  plans={plans}
+                  onSavePlan={savePlan}
+                  onDeletePlan={deletePlan}
+                />
+              }
+            />
+            <Route path="/reports" element={<Reports transactions={allTransactions} />} />
+            <Route path="/settings" element={<Settings theme={theme} onChangeTheme={changeTheme} onShowOnboarding={() => setIsOnboardingOpen(true)} />} />
+            {/* Unknown addresses go back to Home */}
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </ErrorBoundary>
       </main>
       {isOnboardingOpen && <Onboarding onClose={closeOnboarding} />}
     </>
