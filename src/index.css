@@ -32,7 +32,7 @@
   --color-disabled-text: #1B2733;
 
   /* Target history grid */
-  --grid-under: #183E64;
+  --grid-under: #50C878; /* green */
   --grid-over: #B5ACA3;
   --grid-empty: #C7D8E5;
   --grid-current: #183E64;
@@ -102,7 +102,7 @@
   --color-disabled-bg: #6B4A47;
   --color-disabled-text: #FBF3EC;
 
-  --grid-under: #C7D8E5;
+  --grid-under: #50C878; /* same green as light mode */
   --grid-over: #4A5560;
   --grid-empty: #2E4A66;
   --grid-current: #C7D8E5;

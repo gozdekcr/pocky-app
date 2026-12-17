@@ -85,7 +85,7 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    This is not the journal ("Pocky Günlüğü"); the journal is a separate feature for later.
 
 ## Target history grid
-- Week under target: blue
+- Week under target: green (#50C878)
 - Week over target: light gray
 - No data: empty outlined square
 - Current week: shown as in progress (e.g. partly filled or dashed outline)

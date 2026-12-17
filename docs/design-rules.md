@@ -52,7 +52,7 @@ Soft blue and pink are never used for text.
 
 | State | Light | Dark |
 |---|---|---|
-| Week under target | #183E64 (navy) | #C7D8E5 |
+| Week under target | #50C878 (green) | #50C878 (green) |
 | Week over target | #B5ACA3 (warm gray) | #4A5560 |
 | No data | outline only, #C7D8E5 | outline only, #2E4A66 |
 | Current week (in progress) | dashed outline, #183E64 | dashed outline, #C7D8E5 |
