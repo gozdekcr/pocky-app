@@ -10,10 +10,13 @@ Vite + React, localStorage (no backend), deployed on Vercel.
 Header (all pages): "Pocky" wordmark (Fraunces) with one sparkle, nav items with icons (active item is a
 navy pill), then on the right: round envelope button (opens the Web3Forms feedback modal), moon / sun
 button (dark / light mode, saved in localStorage, first visit follows the device), language button.
-On mobile the nav moves to a bar at the bottom (icon above the label).
+On mobile the nav moves to a bar at the bottom (icon above the label). Settings is not in the
+bottom bar on mobile: a gear button in the header (next to the language button) opens it.
 
 1. Home
-   - Net money this month (income − expenses − subscriptions): large, at the top, not in a card
+   - Net money this month (income − expenses − subscriptions): large, at the top, not in a card.
+     No income this month: a note under it. Nothing added yet: "add income to see your net amount";
+     only expenses: says the net is negative because no income was added yet.
    - This week's spending target: "64 TL of 100 TL spent"
      Shown as a big "196,50 TL" with a smaller "/ 1.000,00 TL" next to it, then the progress bar.
    - Quick add (one-time expense or income):
@@ -48,10 +51,15 @@ All pages: big Fraunces h1 title, same cards, colors, icons, buttons and chips a
 Forms (add income, add subscription, savings goal) open in modals; the page shows lists and summaries.
 
 2. Transactions
-   - Add income with date (salary, allowance, scholarship)
+   - Add income with date (salary, allowance, scholarship) and expenses ("Harcama ekle")
    - Add subscriptions once (monthly or yearly); applied automatically each period
+     (src/subscriptions.js: charges are worked out every time, never saved).
+   - Subscriptions can be edited: tap a row (first letter in a circle, name, next payment, price,
+     chevron) to open a modal with name, price, period and next payment date. A new price applies
+     from the next payment on; past payments keep the old price (pastPeriods).
+     "Aboneliği bitir" is in that modal and asks first.
    - List of all income and expenses
-   Title row: h1 with "Gelir ekle" and "Abonelik ekle" buttons (each opens a modal).
+   Title row: h1 with "Gelir ekle", "Harcama ekle" and "Abonelik ekle" buttons (each opens a modal).
    Desktop: all transactions on the left (wider), subscriptions on the right.
    Mobile (one column): subscriptions → all transactions. Rows have a round category icon.
 3. Goals
@@ -63,10 +71,25 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    Desktop: left column = weekly target form (a card, not a modal) → target history band;
    savings jar on the right. Both columns end on the same line.
    Mobile (one column): savings jar → weekly target form → grid.
-4. Reports (not built yet: title + "coming soon" card)
-   - Spending by month and year, by category
-5. Settings (not built yet: title + "coming soon" card)
-   - Dark / light mode, language
+4. Reports
+   - "Monthly" / "Yearly" switch; arrows move back in time (the future can't be chosen).
+   - Month: income / spending summary and the category donut, side by side on wide screens.
+   - Year: the same two on the left, a stacked bar chart by month (category colors) on the right.
+   - Subscription charges count as expenses. Mobile: one column.
+5. Settings
+   - Appearance (light / dark) and language: used and saved right away, no "Save" button.
+     The user's choice stays even if the device setting is different.
+   - "Your data" card (src/components/DataSettings.jsx). Each action asks first in a window:
+     - Download my data: a .json file ("pocky-yedek-YYYY-MM-DD.json") with everything Pocky saved.
+     - Load my data: picks that .json file, shows what's in it (counts), then replaces the data on
+       this device (warns if there is data). Not a Pocky file, empty or over 5 MB: an error, nothing
+       changes. Broken entries are skipped. Theme and language are not taken from the file.
+     - Reset my data: deletes transactions, subscriptions, targets, savings goal and plans.
+       Theme, language and "tour seen" stay. Suggests downloading first.
+     - After load / reset the page opens Home again, so every page shows the new data.
+     - Note under the buttons: data is stored only on this device and never sent to a server.
+   - "Help" card: "Show the tour again" opens the how-to-use tour.
+   Wide screens: the cards two per row. Mobile: one column.
 6. Simulator ("Simülatör" / "Simulator", in the nav after Goals)
    - Spending plans: "what if" lists. Plans never change real transactions, the balance or the goal;
      they are only saved as plans (localStorage "pocky-plans").
@@ -83,6 +106,32 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    don't copy their texts or numbers. A dashed "new plan" card comes first.
    Creating and editing open in a modal. Mobile: one column.
    This is not the journal ("Pocky Günlüğü"); the journal is a separate feature for later.
+
+## How-to-use tour (src/components/Onboarding.jsx)
+- Opens by itself on the first visit when there is no data and it wasn't seen before
+  (localStorage "pocky-onboarding-seen"). Settings → Help can open it again any time.
+- A modal with one step at a time: drawing, "Step 2 / 5", title, one sentence, dots.
+  "Skip", "Back", "Next"; the last step says "Let's start". ← / → also move between steps.
+- Steps: welcome, add expenses / income, weekly target, savings jar + Simulator, your data.
+  To add a step: add it to STEPS and its texts to both locale files.
+- Closing it in any way (Skip, Close, Esc, last step) marks it as seen. Not shown again after
+  a reset or after loading a file.
+
+## Errors and storage problems
+- Every save returns true / false; a failed save shows a message where it happened
+  (e.g. "the plan was created but couldn't be saved in this browser").
+- src/storage.js also tracks why, and src/components/StorageBanner.jsx shows a strip at the top of
+  every page (only the most important one):
+  1. blocked: the browser doesn't allow saving (checked once at start, and on every failed save).
+  2. full: the browser's storage is full (cleared after the next successful save).
+  3. unreadable: some saved data was broken; only the readable part is shown. Can be closed.
+     Broken entries stay in localStorage until that list is saved again.
+- Saved records are checked when loading (e.g. dates must be "YYYY-MM-DD"), so broken data can't
+  crash a page.
+- If a page still crashes: src/components/ErrorBoundary.jsx shows "Something went wrong" with a
+  "Reload the page" button instead of a white page. The header still works, and moving to another
+  page starts fresh.
+- The only network request is the feedback form (Web3Forms); it has its own "no connection" message.
 
 ## Target history grid
 - Week under target: green (#50C878)
@@ -122,6 +171,8 @@ Under the number: "you need to save X a day (Y left, N days)".
 6. Savings goal + goal delay + What if (Thursday)
 7. Subscriptions, Reports, Settings, dark mode
 8. Simulator: (a) plans: create, rename, edit, delete; (b) compare 2–3 plans
+9. Settings: download / load / reset data; how-to-use tour
+10. Clear errors for storage problems and page crashes
 
 ## How to work with me
 - Work in small steps. One step = one feature or fix = one commit.
@@ -141,6 +192,8 @@ Under the number: "you need to save X a day (Y left, N days)".
 - Colors and layout follow docs/design-rules.md.
 - Handle empty and invalid input without crashing.
 - Every list/screen has an empty state, and errors show a clear message.
+- All saved data goes through src/storage.js (keys start with "pocky-"). New data needs a loader that
+  checks every entry, and it must be added to download / load / reset.
 - Must work on mobile.
 - Add a favicon and share preview (Open Graph title, description, image).
 - Currency is TL only, in both languages. No currency selector.
