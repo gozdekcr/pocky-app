@@ -8,9 +8,7 @@ For students who want to save money but lose track of where it goes: set a weekl
 
 | Dark mode | Goals and target history |
 | --- | --- |
-| ![Home page in dark mode](docs/screenshots/home-dark.png) | ![Goals page with the weekly target and savings jar](docs/screenshots/goals.png) |
-| **Transactions and subscriptions** | **Reports** |
-| ![Transactions page with subscriptions](docs/screenshots/transactions.png) | ![Monthly report with spending by category](docs/screenshots/reports.png) |
+| ![Home page in dark mode](docs/screenshots/home-dark.png) | ![Goals page with the weekly target, target history and savings jar](docs/screenshots/goals.png) |
 
 ---
 
@@ -23,13 +21,15 @@ The two budget apps I tested ([comparison](docs/comparison.md)) show lists and c
 ## What's inside
 
 - **Weekly spending target:** set an amount, see how much you have spent this week and how much is left.
-- **Target history grid:** one square per week for the last 52 weeks. Navy means you stayed under the target, gray means you went over, and the dashed square is the current week. Tap a square to see the dates and amounts.
-
-  ![Target history grid](docs/screenshots/target-grid.png)
-
+- **Target history grid:** one square per week for the last 52 weeks. Green means you stayed under the target, gray means you went over, and the dashed square is the current week. Tap a square to see the dates and amounts.
 - **Quick add:** type an amount, pick a category, done. Works for expenses and income.
 - **Savings jar:** set a goal with a target date. The jar fills as you add money, and you can take money out.
 - **"Alırsam ne olur?" (What if I buy it?):** enter a price before you buy something and see how many days it delays your savings goal.
+- **Simulator:** make named plans (for example a New Year plan), list what you would buy and see what is left of this month's net money. Plans never change your real balance.
+
+  ![Simulator with a plan card](docs/screenshots/simulator.png)
+
+- **Transactions:** add income and expenses with a date, and delete them.
 - **Subscriptions:** add them once (monthly or yearly). Tap one to change its price or end it.
 - **Reports:** income, spending and what is left, by month or year, with a category breakdown.
 - **Dark mode and two languages:** Turkish and English. Amounts are always in TL.
@@ -46,6 +46,8 @@ delay in days       = price / daily saving needed   (rounded up)
 
 Example: 41.000 TL left and 128 days to go means about 320 TL a day. A 2.000 TL purchase delays the goal by 7 days.
 If there is no goal, the goal is reached, or the target date has passed, Pocky shows a message instead of a number. The code is in [`src/goalDelay.js`](src/goalDelay.js).
+
+![What if I buy it card showing a 3-day delay](docs/screenshots/what-if.png)
 
 ## Before / after
 
@@ -83,7 +85,7 @@ React and Vite, React Router, react-i18next for the two languages, Recharts for 
 
 ```
 src/
-├── pages/          # Home, Transactions, Goals, Reports, Settings
+├── pages/          # Home, Transactions, Goals, Simulator, Reports, Settings
 ├── components/     # QuickAdd, TargetGrid, SavingsJar, WhatIfCard, modals and forms
 ├── locales/        # tr.json and en.json (every UI text lives here)
 ├── goalDelay.js    # goal delay calculation
@@ -107,11 +109,12 @@ CLAUDE.md           # rules and build plan for Claude Code
 
 ## Future ideas
 
-- Add expenses from the Transactions page too
+- Compare two or three simulator plans side by side
+- Pocky Journal: a small notebook with a wishlist and notes
 - Choose a weekly or monthly target for the grid
 - Jar history: a list of money added to and taken out of the jar
-- Spending plan: a side notepad to plan how much goes to each category
 - Cards: add your cards, see the balance on each and the total on Home
+- Spending insights: weekly and monthly comparisons by category
 
 ## License
 
