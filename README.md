@@ -113,6 +113,7 @@ CLAUDE.md           # rules and build plan for Claude Code
 - Pocky Journal: a small notebook with a wishlist and notes
 - Jar history: a list of money added to and taken out of the jar
 - Spending insights: weekly and monthly comparisons by category
+- A small celebration when a week ends under the target
 
 ## License
 
