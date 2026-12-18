@@ -200,9 +200,6 @@
     "intro": "Found a bug or have an idea? Tell us. We improve Pocky based on what you write.",
     "messageLabel": "Your message",
     "messagePlaceholder": "e.g. I'd like to pick a date when I add an expense.",
-    "emailLabel": "Email (optional)",
-    "emailHint": "We only use it to reply to you.",
-    "emailPlaceholder": "name@example.com",
     "submit": "Send",
     "sending": "Sending…",
     "thanksTitle": "Thank you!",
@@ -211,7 +208,6 @@
     "writeAnother": "Write something else",
     "errors": {
       "empty": "Write a message.",
-      "invalidEmail": "Check the email address, like name@example.com. You can also leave it empty.",
       "offline": "You seem to be offline. Try again when you're connected. Your message is still here.",
       "failed": "The message couldn't be sent. Try again in a moment. Your message is still here."
     }

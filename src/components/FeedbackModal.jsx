@@ -7,13 +7,9 @@ import Modal from './Modal.jsx'
 const WEB3FORMS_KEY = '6a27fa52-2453-4163-984b-0733fab6b3ae'
 const WEB3FORMS_URL = 'https://api.web3forms.com/submit'
 
-// A simple check: something@something.something
-function isValidEmail(text) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(text)
-}
-
 // Sends the message. Returns true if Web3Forms accepted it.
-async function sendFeedback({ message, email, language }) {
+// Only the message and the app language are sent: no email or other personal data.
+async function sendFeedback({ message, language }) {
   const response = await fetch(WEB3FORMS_URL, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
@@ -23,8 +19,6 @@ async function sendFeedback({ message, email, language }) {
       from_name: 'Pocky',
       message,
       language,
-      // Only sent if the user wrote one
-      ...(email ? { email } : {}),
     }),
   })
   const result = await response.json().catch(() => null)
@@ -36,7 +30,6 @@ async function sendFeedback({ message, email, language }) {
 function FeedbackModal({ isOpen, onClose }) {
   const { t, i18n } = useTranslation()
   const [message, setMessage] = useState('')
-  const [email, setEmail] = useState('')
   const [botcheck, setBotcheck] = useState(false) // hidden field; only bots tick it
   const [status, setStatus] = useState('idle') // 'idle' | 'sending' | 'sent'
   // We store translation keys, not text, so messages follow a language change.
@@ -53,7 +46,6 @@ function FeedbackModal({ isOpen, onClose }) {
   // "Write something else": the empty form again, ready to type in.
   function writeAnother() {
     setMessage('')
-    setEmail('')
     setBotcheck(false)
     setStatus('idle')
     // The form is drawn again on the next frame; then the message box can get the focus.
@@ -72,13 +64,8 @@ function FeedbackModal({ isOpen, onClose }) {
     if (status === 'sending') return
 
     const trimmedMessage = message.trim()
-    const trimmedEmail = email.trim()
     if (trimmedMessage === '') {
       setErrorKey('feedback.errors.empty')
-      return
-    }
-    if (trimmedEmail !== '' && !isValidEmail(trimmedEmail)) {
-      setErrorKey('feedback.errors.invalidEmail')
       return
     }
 
@@ -93,13 +80,11 @@ function FeedbackModal({ isOpen, onClose }) {
     try {
       const sent = await sendFeedback({
         message: trimmedMessage,
-        email: trimmedEmail,
         language: i18n.language,
       })
       if (sent) {
         setStatus('sent')
         setMessage('')
-        setEmail('')
       } else {
         setStatus('idle')
         setErrorKey('feedback.errors.failed')
@@ -112,7 +97,6 @@ function FeedbackModal({ isOpen, onClose }) {
   }
 
   const messageError = errorKey === 'feedback.errors.empty'
-  const emailError = errorKey === 'feedback.errors.invalidEmail'
 
   return (
     <Modal isOpen={isOpen} onClose={handleClose} title={t('feedback.title')} hideTitle={status === 'sent'}>
@@ -151,24 +135,6 @@ function FeedbackModal({ isOpen, onClose }) {
             onChange={(event) => setMessage(event.target.value)}
             aria-invalid={messageError}
             aria-describedby="feedback-error"
-          />
-
-          <label htmlFor="feedback-email" className="field-label">
-            {t('feedback.emailLabel')}
-          </label>
-          <p id="feedback-email-hint" className="muted field-hint">
-            {t('feedback.emailHint')}
-          </p>
-          <input
-            id="feedback-email"
-            className="input"
-            type="email"
-            autoComplete="email"
-            placeholder={t('feedback.emailPlaceholder')}
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            aria-invalid={emailError}
-            aria-describedby="feedback-email-hint feedback-error"
           />
 
           {/* Spam trap: hidden from people and screen readers, bots fill it in */}

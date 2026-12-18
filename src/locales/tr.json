@@ -200,9 +200,6 @@
     "intro": "Bir hata gördüysen ya da bir fikrin varsa yaz. Pocky'yi senin yorumlarınla geliştiriyoruz.",
     "messageLabel": "Mesajın",
     "messagePlaceholder": "Örn. Harcama eklerken tarih de seçebilmek isterdim.",
-    "emailLabel": "E-posta (isteğe bağlı)",
-    "emailHint": "Sadece sana cevap vermek için kullanırız.",
-    "emailPlaceholder": "ornek@eposta.com",
     "submit": "Gönder",
     "sending": "Gönderiliyor…",
     "thanksTitle": "Teşekkürler!",
@@ -211,7 +208,6 @@
     "writeAnother": "Bir şey daha yaz",
     "errors": {
       "empty": "Bir mesaj yaz.",
-      "invalidEmail": "E-posta adresini kontrol et, örneğin ornek@eposta.com. İstersen boş da bırakabilirsin.",
       "offline": "İnternet bağlantın yok gibi görünüyor. Bağlanınca tekrar dene, mesajın burada duruyor.",
       "failed": "Mesaj gönderilemedi. Biraz sonra tekrar dene, mesajın burada duruyor."
     }
