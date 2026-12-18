@@ -118,6 +118,22 @@
       "gridSummary_other": "Hedef koyduğun {{count}} haftanın {{under}} tanesinde hedefinin altında kaldın.",
       "legendCurrent": "Bu hafta"
     },
+    "month": {
+      "title": "Bu ayın hedefi",
+      "noTarget": "Bu ay için hedef koymadın.",
+      "left": "Bu ay {{amount}} daha harcayabilirsin.",
+      "over": "Bu ay hedefini {{amount}} aştın. Yeni ayda yeni bir hedef koyabilirsin.",
+      "formTitle": "Aylık harcama hedefi",
+      "amountLabel": "Bu ayın hedefi (TL)",
+      "saved": "Bu ayın hedefi kaydedildi.",
+      "removed": "Bu ayın hedefi kaldırıldı.",
+      "gridSubtitle_one": "Son {{count}} ay",
+      "gridSubtitle_other": "Son {{count}} ay",
+      "gridEmpty": "Henüz aylık hedef koymadın. Bu ay için bir hedef belirleyince ayların burada görünür.",
+      "gridSummary_one": "Hedef koyduğun {{count}} ayın {{under}} tanesinde hedefinin altında kaldın.",
+      "gridSummary_other": "Hedef koyduğun {{count}} ayın {{under}} tanesinde hedefinin altında kaldın.",
+      "legendCurrent": "Bu ay"
+    },
     "ofTarget": "/ {{target}}"
   },
   "incomeSources": {
@@ -360,7 +376,14 @@
     },
     "helpTitle": "Yardım",
     "helpText": "Pocky'nin nasıl kullanıldığını kısaca tekrar gör.",
-    "helpButton": "Tanıtımı tekrar göster"
+    "helpButton": "Tanıtımı tekrar göster",
+    "targetPeriodTitle": "Harcama hedefi",
+    "targetPeriodLabel": "Hedef dönemini seç",
+    "targetPeriods": {
+      "week": "Haftalık",
+      "month": "Aylık"
+    },
+    "targetPeriodNote": "Ana sayfa ve Hedefler bu döneme göre gösterilir. Diğer dönemdeki hedeflerin silinmez."
   },
   "onboarding": {
     "title": "Pocky nasıl kullanılır?",
@@ -379,8 +402,8 @@
         "text": "Ana sayfadaki Hızlı ekle ile saniyeler içinde harcama ya da gelir ekle. Net tutarın hemen güncellenir."
       },
       "target": {
-        "title": "Haftalık hedef",
-        "text": "Bir haftalık harcama sınırı koy. Hedefin altında kaldığın haftalar yeşil kare olur."
+        "title": "Harcama hedefi",
+        "text": "Haftalık ya da aylık bir harcama sınırı koy. Hedefin altında kaldığın dönemler yeşil kare olur."
       },
       "jar": {
         "title": "Birikim kavanozu ve Simülatör",

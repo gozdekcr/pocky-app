@@ -277,6 +277,19 @@ export function savePlans(list) {
   return writeJson(PLANS_KEY, list)
 }
 
+// Target period chosen in Settings: 'week' or 'month' (period.js). A choice, like the theme:
+// kept on reset, not taken from a backup file.
+const TARGET_PERIOD_KEY = 'pocky-target-period'
+
+export function loadTargetPeriodId() {
+  const id = readJson(TARGET_PERIOD_KEY)
+  return id === 'week' || id === 'month' ? id : 'week'
+}
+
+export function saveTargetPeriodId(id) {
+  return writeJson(TARGET_PERIOD_KEY, id)
+}
+
 // The "how to use Pocky" tour (Onboarding.jsx): shown once, on the first visit with no data.
 // Kept on reset (see KEEP_ON_RESET): the user already knows the app.
 const ONBOARDING_KEY = 'pocky-onboarding-seen'
@@ -293,7 +306,7 @@ export function saveOnboardingSeen() {
 // Every Pocky value in localStorage starts with "pocky-".
 const PREFIX = 'pocky-'
 // Kept when resetting: these are choices, not data (and the tour was already seen).
-const KEEP_ON_RESET = ['pocky-theme', 'pocky-language', 'pocky-onboarding-seen']
+const KEEP_ON_RESET = ['pocky-theme', 'pocky-language', 'pocky-onboarding-seen', 'pocky-target-period']
 
 function getPockyKeys() {
   try {

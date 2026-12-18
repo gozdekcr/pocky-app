@@ -1,5 +1,5 @@
 import i18n from './i18n'
-import { TARGET_PERIOD, parseDate, toDateString } from './period.js'
+import { parseDate, toDateString } from './period.js'
 
 // 1840.5 -> "1.840,50 TL" in Turkish, "1,840.50 TL" in English.
 export function formatMoney(amount) {
@@ -11,9 +11,11 @@ export function formatMoney(amount) {
   return i18n.t('money', { amount: number })
 }
 
-// A period's first day -> "8–14 Ara" / "8–14 Dec", or "29 Ara – 4 Oca" across months.
-export function formatPeriodRange(start) {
-  const end = TARGET_PERIOD.getEnd(start)
+// A period's first day -> "8–14 Ara" / "8–14 Dec", or "29 Ara – 4 Oca" across months (week).
+export function formatPeriodRange(period, start) {
+  // A month is shown by its name: "Aralık 2026" / "December 2026".
+  if (period.id === 'month') return formatMonthYear(start.getFullYear(), start.getMonth())
+  const end = period.getEnd(start)
   const locale = i18n.language === 'en' ? 'en-GB' : 'tr-TR'
   const dayAndMonth = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short' })
 

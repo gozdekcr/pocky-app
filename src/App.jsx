@@ -11,7 +11,7 @@ import Reports from './pages/Reports.jsx'
 import Simulator from './pages/Simulator.jsx'
 import Settings from './pages/Settings.jsx'
 import { todayString } from './format.js'
-import { TARGET_PERIOD } from './period.js'
+import { PERIODS } from './period.js'
 import { getTheme, setTheme } from './theme.js'
 import { getSubscriptionCharges } from './subscriptions.js'
 import {
@@ -19,11 +19,13 @@ import {
   loadPlans,
   loadSavingsGoal,
   loadSubscriptions,
+  loadTargetPeriodId,
   loadTargets,
   loadTransactions,
   savePlans,
   saveSavingsGoal,
   saveSubscriptions,
+  saveTargetPeriodId,
   saveTargets,
   saveOnboardingSeen,
   saveTransactions,
@@ -34,7 +36,15 @@ function App() {
   const location = useLocation()
   // All data lives here, so every page sees the same values.
   const [transactions, setTransactions] = useState(loadTransactions)
-  const [targets, setTargets] = useState(() => loadTargets(TARGET_PERIOD.id))
+  // Targets of each period, saved apart: switching week <-> month in Settings never deletes any.
+  const [targetsByPeriod, setTargetsByPeriod] = useState(() => ({
+    week: loadTargets('week'),
+    month: loadTargets('month'),
+  }))
+  // Weekly or monthly target, chosen in Settings. The pages show only this one.
+  const [targetPeriodId, setTargetPeriodId] = useState(loadTargetPeriodId)
+  const targetPeriod = PERIODS[targetPeriodId]
+  const targets = targetsByPeriod[targetPeriodId]
   const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
   const [subscriptions, setSubscriptions] = useState(loadSubscriptions)
   // Simulator plans: only "what if" lists, they never change the real numbers.
@@ -51,13 +61,20 @@ function App() {
       subscriptions.length === 0 &&
       plans.length === 0 &&
       savingsGoal === null &&
-      Object.keys(targets).length === 0,
+      Object.keys(targetsByPeriod.week).length === 0 &&
+      Object.keys(targetsByPeriod.month).length === 0,
   )
 
   // Closing the tour (Skip, Close, Esc or the last step) marks it as seen.
   function closeOnboarding() {
     saveOnboardingSeen()
     setIsOnboardingOpen(false)
+  }
+
+  // Settings: weekly or monthly target. Returns false if the choice couldn't be saved.
+  function changeTargetPeriod(id) {
+    setTargetPeriodId(id)
+    return saveTargetPeriodId(id)
   }
 
   // Changes and saves the theme (theme.js), from the header button or from Settings.
@@ -129,7 +146,7 @@ function App() {
     return saveTransactions(next)
   }
 
-  // Sets the target of one period. amount = null removes it.
+  // Sets the target of one period (of the chosen kind: week or month). amount = null removes it.
   // Returns false if it couldn't be saved to localStorage.
   function setTarget(periodKey, amount) {
     const next = { ...targets }
@@ -138,8 +155,8 @@ function App() {
     } else {
       next[periodKey] = amount
     }
-    setTargets(next)
-    return saveTargets(TARGET_PERIOD.id, next)
+    setTargetsByPeriod({ ...targetsByPeriod, [targetPeriodId]: next })
+    return saveTargets(targetPeriodId, next)
   }
 
   return (
@@ -156,6 +173,7 @@ function App() {
               element={
                 <Home
                   transactions={allTransactions}
+                  targetPeriod={targetPeriod}
                   targets={targets}
                   savingsGoal={savingsGoal}
                   onAdd={addTransaction}
@@ -182,6 +200,7 @@ function App() {
               element={
                 <Goals
                   transactions={allTransactions}
+                  targetPeriod={targetPeriod}
                   targets={targets}
                   onSetTarget={setTarget}
                   savingsGoal={savingsGoal}
@@ -201,7 +220,13 @@ function App() {
               }
             />
             <Route path="/reports" element={<Reports transactions={allTransactions} />} />
-            <Route path="/settings" element={<Settings theme={theme} onChangeTheme={changeTheme} onShowOnboarding={() => setIsOnboardingOpen(true)} />} />
+            <Route path="/settings" element={<Settings
+                  theme={theme}
+                  onChangeTheme={changeTheme}
+                  targetPeriodId={targetPeriodId}
+                  onChangeTargetPeriod={changeTargetPeriod}
+                  onShowOnboarding={() => setIsOnboardingOpen(true)}
+                />} />
             {/* Unknown addresses go back to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>

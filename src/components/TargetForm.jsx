@@ -1,15 +1,17 @@
 import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatPeriodRange, parseAmount } from '../format.js'
-import { TARGET_PERIOD, getCurrentPeriodStart, toDateString } from '../period.js'
+import { getCurrentPeriodStart, toDateString } from '../period.js'
 import Icon from './icons.jsx'
 
 // Goals: set, change or remove the target of the current period only.
-function TargetForm({ targets, onSetTarget }) {
+// period = the week or the month (period.js), as chosen in Settings. Goals.jsx gives the form a new
+// key when the period changes, so the box starts again with that period's target.
+function TargetForm({ period, targets, onSetTarget }) {
   const { t, i18n } = useTranslation()
   // Texts that name the period ("this week") live under target.<period id>.
-  const periodText = `target.${TARGET_PERIOD.id}`
-  const periodStart = getCurrentPeriodStart()
+  const periodText = `target.${period.id}`
+  const periodStart = getCurrentPeriodStart(period)
   const periodKey = toDateString(periodStart)
   const target = targets[periodKey]
 
@@ -56,7 +58,7 @@ function TargetForm({ targets, onSetTarget }) {
         <Icon name="calendar" className="title-icon" />
         {t(`${periodText}.formTitle`)}
       </h2>
-      <p className="muted card-subtitle">{formatPeriodRange(periodStart)}</p>
+      <p className="muted card-subtitle">{formatPeriodRange(period, periodStart)}</p>
 
       <form onSubmit={handleSubmit} noValidate>
         <label htmlFor="target-amount" className="field-label">

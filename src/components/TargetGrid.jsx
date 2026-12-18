@@ -2,7 +2,6 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney, formatPeriodRange } from '../format.js'
 import {
-  TARGET_PERIOD,
   getCurrentPeriodKey,
   getLastPeriods,
   getPeriodSpending,
@@ -20,23 +19,25 @@ function getStatus(isCurrent, target, spent) {
 
 // Goals and Home: one square per period, like GitHub's contribution graph.
 // band = Home's wide band at the bottom: text on the left, squares on the right (index.css).
-function TargetGrid({ transactions, targets, band = false }) {
+// period = the week or the month (period.js).
+function TargetGrid({ period, transactions, targets, band = false }) {
   const boxClass = band ? 'grid-band' : 'card'
   const { t } = useTranslation()
   // Texts that name the period ("this week") live under target.<period id>.
-  const periodText = `target.${TARGET_PERIOD.id}`
-  const currentKey = getCurrentPeriodKey()
+  const periodText = `target.${period.id}`
+  const currentKey = getCurrentPeriodKey(period)
   // The period whose details are shown under the grid (hovered, focused or tapped).
   const [selectedKey, setSelectedKey] = useState(currentKey)
 
-  const periods = getLastPeriods().map((start) => {
+  // "squares" rather than "periods", so the names don't mix with the `period` prop.
+  const squares = getLastPeriods(period).map((start) => {
     const key = toDateString(start)
     const target = targets[key]
-    const spent = getPeriodSpending(transactions, key)
+    const spent = getPeriodSpending(period, transactions, key)
     return { key, start, target, spent, status: getStatus(key === currentKey, target, spent) }
   })
 
-  const hasAnyTarget = periods.some((period) => period.target !== undefined)
+  const hasAnyTarget = squares.some((square) => square.target !== undefined)
   if (!hasAnyTarget) {
     return (
       <section className={boxClass}>
@@ -47,24 +48,24 @@ function TargetGrid({ transactions, targets, band = false }) {
   }
 
   // The text for one period, e.g. "8–14 Ara: 64,00 TL / 100,00 TL".
-  function describe(period) {
-    const range = formatPeriodRange(period.start)
+  function describe(square) {
+    const range = formatPeriodRange(period, square.start)
     const text =
-      period.target === undefined
+      square.target === undefined
         ? t('target.grid.noTarget', { range })
         : t('target.grid.spentOf', {
             range,
-            spent: formatMoney(period.spent),
-            target: formatMoney(period.target),
+            spent: formatMoney(square.spent),
+            target: formatMoney(square.target),
           })
-    return period.status === 'current' ? t('target.grid.inProgress', { text }) : text
+    return square.status === 'current' ? t('target.grid.inProgress', { text }) : text
   }
 
-  const selected = periods.find((period) => period.key === selectedKey) ?? periods[periods.length - 1]
+  const selected = squares.find((square) => square.key === selectedKey) ?? squares[squares.length - 1]
 
   // Finished periods that had a target, for the summary line.
-  const finished = periods.filter((period) => period.status === 'under' || period.status === 'over')
-  const underCount = finished.filter((period) => period.status === 'under').length
+  const finished = squares.filter((square) => square.status === 'under' || square.status === 'over')
+  const underCount = finished.filter((square) => square.status === 'under').length
 
   // Legend texts: the "current" one names the period ("This week").
   const legend = [
@@ -78,22 +79,22 @@ function TargetGrid({ transactions, targets, band = false }) {
     <section className={boxClass}>
       <h2 className="grid-title">{t('target.grid.title')}</h2>
       <p className="muted card-subtitle grid-subtitle">
-        {t(`${periodText}.gridSubtitle`, { count: TARGET_PERIOD.gridCount })}
+        {t(`${periodText}.gridSubtitle`, { count: period.gridCount })}
       </p>
 
       <div
         className="grid"
-        style={{ gridTemplateColumns: `repeat(${TARGET_PERIOD.gridColumns}, 1fr)` }}
+        style={{ gridTemplateColumns: `repeat(${period.gridColumns}, 1fr)` }}
       >
-        {periods.map((period) => (
+        {squares.map((square) => (
           <button
-            key={period.key}
+            key={square.key}
             type="button"
-            className={`square square-${period.status}${period.key === selected.key ? ' square-selected' : ''}`}
-            aria-label={describe(period)}
-            onClick={() => setSelectedKey(period.key)}
-            onMouseEnter={() => setSelectedKey(period.key)}
-            onFocus={() => setSelectedKey(period.key)}
+            className={`square square-${square.status}${square.key === selected.key ? ' square-selected' : ''}`}
+            aria-label={describe(square)}
+            onClick={() => setSelectedKey(square.key)}
+            onMouseEnter={() => setSelectedKey(square.key)}
+            onFocus={() => setSelectedKey(square.key)}
           />
         ))}
       </div>

@@ -1,9 +1,8 @@
-// The target period. Everything that depends on "week" lives in this file.
+// Target periods: a week or a month. Everything that depends on "week" or "month" lives here.
+// The user picks one in Settings (App.jsx keeps the choice); the helpers below take the period.
 //
-// To add a monthly target later:
-// 1. Write a MONTH object with the same fields as WEEK.
-// 2. Point TARGET_PERIOD at it (or read the user's choice from Settings).
-// 3. Add the "target.month" texts to the locale files.
+// To add another period: write an object with the same fields as WEEK, add it to PERIODS,
+// and add its "target.<id>" texts to the locale files.
 //
 // A period is identified by its first day as "YYYY-MM-DD" (the "period key").
 
@@ -50,35 +49,58 @@ const WEEK = {
   },
 }
 
-export const TARGET_PERIOD = WEEK
+const MONTH = {
+  id: 'month',
+  gridCount: 12, // the last 12 months: one year, like the 52 weeks
+  gridColumns: 12, // one row, so the squares are as big as the week squares
+
+  // The 1st of the month that contains this date.
+  getStart(date) {
+    return new Date(date.getFullYear(), date.getMonth(), 1)
+  },
+
+  // Last day of the month that starts on `start` (day 0 of the next month).
+  getEnd(start) {
+    return new Date(start.getFullYear(), start.getMonth() + 1, 0)
+  },
+
+  // Moves a month start forward (count > 0) or back (count < 0).
+  shift(start, count) {
+    return new Date(start.getFullYear(), start.getMonth() + count, 1)
+  },
+}
+
+// The periods the user can choose in Settings. Week is the default.
+export const PERIODS = { week: WEEK, month: MONTH }
+export const DEFAULT_PERIOD_ID = 'week'
 
 // --- Helpers below work for any period ---
 
-export function getPeriodKey(date) {
-  return toDateString(TARGET_PERIOD.getStart(date))
+export function getPeriodKey(period, date) {
+  return toDateString(period.getStart(date))
 }
 
-export function getCurrentPeriodStart() {
-  return TARGET_PERIOD.getStart(new Date())
+export function getCurrentPeriodStart(period) {
+  return period.getStart(new Date())
 }
 
-export function getCurrentPeriodKey() {
-  return toDateString(getCurrentPeriodStart())
+export function getCurrentPeriodKey(period) {
+  return toDateString(getCurrentPeriodStart(period))
 }
 
 // Start dates of the last `gridCount` periods, oldest first, ending with the current one.
-export function getLastPeriods() {
-  const current = getCurrentPeriodStart()
+export function getLastPeriods(period) {
+  const current = getCurrentPeriodStart(period)
   const periods = []
-  for (let i = TARGET_PERIOD.gridCount - 1; i >= 0; i--) {
-    periods.push(TARGET_PERIOD.shift(current, -i))
+  for (let i = period.gridCount - 1; i >= 0; i--) {
+    periods.push(period.shift(current, -i))
   }
   return periods
 }
 
-// Total one-time expenses in the period with this key.
-export function getPeriodSpending(transactions, periodKey) {
+// Total expenses (subscription charges included) in the period with this key.
+export function getPeriodSpending(period, transactions, periodKey) {
   return transactions
-    .filter((item) => item.type === 'expense' && getPeriodKey(parseDate(item.date)) === periodKey)
+    .filter((item) => item.type === 'expense' && getPeriodKey(period, parseDate(item.date)) === periodKey)
     .reduce((total, item) => total + item.amount, 0)
 }

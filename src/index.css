@@ -2291,6 +2291,11 @@ body::after {
   margin-bottom: 0;
 }
 
+/* A short sentence under the tabs (target period) */
+.settings-option-note {
+  margin-top: 12px;
+}
+
 /* Sun / moon icon next to the label */
 .settings-options .segmented-option {
   display: inline-flex;

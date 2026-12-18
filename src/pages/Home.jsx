@@ -22,7 +22,8 @@ function sumOfType(list, type) {
 //   and on the right: quick add, what if, recent transactions.
 // - Mobile: one column: heading, balance, quick add, what if, weekly target, jar,
 //   donut, grid, recent.
-function Home({ transactions, targets, savingsGoal, onAdd, onSaveGoal }) {
+// targetPeriod = week or month (chosen in Settings), for the target card and the grid.
+function Home({ transactions, targetPeriod, targets, savingsGoal, onAdd, onSaveGoal }) {
   const { t } = useTranslation()
 
   const thisMonth = transactions.filter((item) => isThisMonth(item.date))
@@ -59,7 +60,7 @@ function Home({ transactions, targets, savingsGoal, onAdd, onSaveGoal }) {
         </section>
 
         <div className="home-target">
-          <TargetCard transactions={transactions} targets={targets} />
+          <TargetCard period={targetPeriod} transactions={transactions} targets={targets} />
         </div>
 
         <div className="home-spend">
@@ -72,7 +73,7 @@ function Home({ transactions, targets, savingsGoal, onAdd, onSaveGoal }) {
       </div>
 
       <div className="home-band">
-        <TargetGrid transactions={transactions} targets={targets} band />
+        <TargetGrid key={targetPeriod.id} period={targetPeriod} transactions={transactions} targets={targets} band />
       </div>
 
       {/* Right column on wide screens. On mobile its cards take their own places

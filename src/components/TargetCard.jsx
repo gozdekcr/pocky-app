@@ -2,14 +2,15 @@ import { Link } from 'react-router'
 import { useTranslation } from 'react-i18next'
 import { formatMoney } from '../format.js'
 import Icon from './icons.jsx'
-import { TARGET_PERIOD, getCurrentPeriodKey, getPeriodSpending } from '../period.js'
+import { getCurrentPeriodKey, getPeriodSpending } from '../period.js'
 
 // Home: how much of the current period's target is spent.
-function TargetCard({ transactions, targets }) {
+// period = the week or the month (period.js), as chosen in Settings.
+function TargetCard({ period, transactions, targets }) {
   const { t } = useTranslation()
   // Texts that name the period ("this week") live under target.<period id>.
-  const periodText = `target.${TARGET_PERIOD.id}`
-  const periodKey = getCurrentPeriodKey()
+  const periodText = `target.${period.id}`
+  const periodKey = getCurrentPeriodKey(period)
   const target = targets[periodKey]
 
   if (target === undefined) {
@@ -29,7 +30,7 @@ function TargetCard({ transactions, targets }) {
     )
   }
 
-  const spent = getPeriodSpending(transactions, periodKey)
+  const spent = getPeriodSpending(period, transactions, periodKey)
   const isOver = spent > target
   const filledPercent = Math.min(100, (spent / target) * 100)
 

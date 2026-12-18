@@ -118,6 +118,22 @@
       "gridSummary_other": "You stayed under your target in {{under}} of {{count}} weeks with a target.",
       "legendCurrent": "This week"
     },
+    "month": {
+      "title": "This month's target",
+      "noTarget": "You haven't set a target for this month.",
+      "left": "You can spend {{amount}} more this month.",
+      "over": "You're {{amount}} over this month's target. You can set a new target next month.",
+      "formTitle": "Monthly spending target",
+      "amountLabel": "This month's target (TL)",
+      "saved": "This month's target is saved.",
+      "removed": "This month's target is removed.",
+      "gridSubtitle_one": "Last {{count}} month",
+      "gridSubtitle_other": "Last {{count}} months",
+      "gridEmpty": "No monthly targets yet. Set a target for this month and your months will show up here.",
+      "gridSummary_one": "You stayed under your target in {{under}} of {{count}} month with a target.",
+      "gridSummary_other": "You stayed under your target in {{under}} of {{count}} months with a target.",
+      "legendCurrent": "This month"
+    },
     "ofTarget": "/ {{target}}"
   },
   "incomeSources": {
@@ -360,7 +376,14 @@
     },
     "helpTitle": "Help",
     "helpText": "See a short tour of how to use Pocky again.",
-    "helpButton": "Show the tour again"
+    "helpButton": "Show the tour again",
+    "targetPeriodTitle": "Spending target",
+    "targetPeriodLabel": "Choose the target period",
+    "targetPeriods": {
+      "week": "Weekly",
+      "month": "Monthly"
+    },
+    "targetPeriodNote": "Home and Goals follow this period. Your targets for the other period are not deleted."
   },
   "onboarding": {
     "title": "How to use Pocky",
@@ -379,8 +402,8 @@
         "text": "Use Quick add on the home page to add an expense or income in seconds. Your net amount updates right away."
       },
       "target": {
-        "title": "Weekly target",
-        "text": "Set a spending limit for the week. Weeks where you stay under it turn into green squares."
+        "title": "Spending target",
+        "text": "Set a weekly or monthly spending limit. Periods where you stay under it turn into green squares."
       },
       "jar": {
         "title": "Savings jar and Simulator",

@@ -4,10 +4,12 @@ import TargetForm from '../components/TargetForm.jsx'
 import TargetGrid from '../components/TargetGrid.jsx'
 
 // Same look as Home:
-// - Desktop: left column (weekly target form, then the target history band), the savings jar
+// - Desktop: left column (target form, then the target history band), the savings jar
 //   on the right. Both columns end on the same line; extra height goes to the jar drawing.
-// - Mobile: one column: jar, weekly target form, grid.
-function Goals({ transactions, targets, onSetTarget, savingsGoal, onSaveGoal }) {
+// - Mobile: one column: jar, target form, grid.
+// targetPeriod = week or month (chosen in Settings). The form gets a new key when it changes,
+// so it starts again with that period's target.
+function Goals({ transactions, targetPeriod, targets, onSetTarget, savingsGoal, onSaveGoal }) {
   const { t } = useTranslation()
 
   return (
@@ -17,8 +19,8 @@ function Goals({ transactions, targets, onSetTarget, savingsGoal, onSaveGoal }) 
         <SavingsJar goal={savingsGoal} onSaveGoal={onSaveGoal} />
       </div>
       <div className="goals-left">
-        <TargetForm targets={targets} onSetTarget={onSetTarget} />
-        <TargetGrid transactions={transactions} targets={targets} band />
+        <TargetForm key={targetPeriod.id} period={targetPeriod} targets={targets} onSetTarget={onSetTarget} />
+        <TargetGrid key={targetPeriod.id} period={targetPeriod} transactions={transactions} targets={targets} band />
       </div>
     </div>
   )
