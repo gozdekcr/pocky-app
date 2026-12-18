@@ -175,6 +175,7 @@ function App() {
                   transactions={allTransactions}
                   targetPeriod={targetPeriod}
                   targets={targets}
+                  targetsByPeriod={targetsByPeriod}
                   savingsGoal={savingsGoal}
                   onAdd={addTransaction}
                   onSaveGoal={updateSavingsGoal}
@@ -202,6 +203,7 @@ function App() {
                   transactions={allTransactions}
                   targetPeriod={targetPeriod}
                   targets={targets}
+                  targetsByPeriod={targetsByPeriod}
                   onSetTarget={setTarget}
                   savingsGoal={savingsGoal}
                   onSaveGoal={updateSavingsGoal}

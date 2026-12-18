@@ -9,7 +9,8 @@ import TargetGrid from '../components/TargetGrid.jsx'
 // - Mobile: one column: jar, target form, grid.
 // targetPeriod = week or month (chosen in Settings). The form gets a new key when it changes,
 // so it starts again with that period's target.
-function Goals({ transactions, targetPeriod, targets, onSetTarget, savingsGoal, onSaveGoal }) {
+// The grid gets both kinds of targets (targetsByPeriod), so it can switch between weeks and months.
+function Goals({ transactions, targetPeriod, targets, targetsByPeriod, onSetTarget, savingsGoal, onSaveGoal }) {
   const { t } = useTranslation()
 
   return (
@@ -20,7 +21,13 @@ function Goals({ transactions, targetPeriod, targets, onSetTarget, savingsGoal, 
       </div>
       <div className="goals-left">
         <TargetForm key={targetPeriod.id} period={targetPeriod} targets={targets} onSetTarget={onSetTarget} />
-        <TargetGrid key={targetPeriod.id} period={targetPeriod} transactions={transactions} targets={targets} band />
+        <TargetGrid
+          key={targetPeriod.id}
+          defaultPeriodId={targetPeriod.id}
+          transactions={transactions}
+          targetsByPeriod={targetsByPeriod}
+          band
+        />
       </div>
     </div>
   )

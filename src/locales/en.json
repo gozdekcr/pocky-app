@@ -93,6 +93,11 @@
     },
     "grid": {
       "title": "Target history",
+      "switchLabel": "Show history by",
+      "switch": {
+        "week": "Weekly",
+        "month": "Monthly"
+      },
       "spentOf": "{{range}}: {{spent}} / {{target}}",
       "noTarget": "{{range}}: no target",
       "inProgress": "{{text}} (in progress)",

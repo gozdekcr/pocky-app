@@ -2,6 +2,7 @@ import { useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { formatMoney, formatPeriodRange } from '../format.js'
 import {
+  PERIODS,
   getCurrentPeriodKey,
   getLastPeriods,
   getPeriodSpending,
@@ -19,15 +20,42 @@ function getStatus(isCurrent, target, spent) {
 
 // Goals and Home: one square per period, like GitHub's contribution graph.
 // band = Home's wide band at the bottom: text on the left, squares on the right (index.css).
-// period = the week or the month (period.js).
-function TargetGrid({ period, transactions, targets, band = false }) {
+// A "Weekly | Monthly" switch on top shows either history. It starts with the period chosen in
+// Settings (defaultPeriodId); the switch is only for looking, it doesn't change that choice.
+// targetsByPeriod = { week: {...}, month: {...} } (App.jsx).
+function TargetGrid({ defaultPeriodId, transactions, targetsByPeriod, band = false }) {
   const boxClass = band ? 'grid-band' : 'card'
   const { t } = useTranslation()
+  const [periodId, setPeriodId] = useState(defaultPeriodId)
+  const period = PERIODS[periodId]
+  const targets = targetsByPeriod[periodId]
   // Texts that name the period ("this week") live under target.<period id>.
   const periodText = `target.${period.id}`
   const currentKey = getCurrentPeriodKey(period)
   // The period whose details are shown under the grid (hovered, focused or tapped).
   const [selectedKey, setSelectedKey] = useState(currentKey)
+
+  // Switching starts again at the current week or month.
+  function switchPeriod(id) {
+    setPeriodId(id)
+    setSelectedKey(getCurrentPeriodKey(PERIODS[id]))
+  }
+
+  const periodSwitch = (
+    <div className="segmented grid-switch" role="group" aria-label={t('target.grid.switchLabel')}>
+      {Object.keys(PERIODS).map((id) => (
+        <button
+          key={id}
+          type="button"
+          className="segmented-option"
+          aria-pressed={periodId === id}
+          onClick={() => switchPeriod(id)}
+        >
+          {t(`target.grid.switch.${id}`)}
+        </button>
+      ))}
+    </div>
+  )
 
   // "squares" rather than "periods", so the names don't mix with the `period` prop.
   const squares = getLastPeriods(period).map((start) => {
@@ -42,6 +70,7 @@ function TargetGrid({ period, transactions, targets, band = false }) {
     return (
       <section className={boxClass}>
         <h2 className="grid-title">{t('target.grid.title')}</h2>
+        {periodSwitch}
         <p className="muted grid-subtitle">{t(`${periodText}.gridEmpty`)}</p>
       </section>
     )
@@ -78,6 +107,7 @@ function TargetGrid({ period, transactions, targets, band = false }) {
   return (
     <section className={boxClass}>
       <h2 className="grid-title">{t('target.grid.title')}</h2>
+      {periodSwitch}
       <p className="muted card-subtitle grid-subtitle">
         {t(`${periodText}.gridSubtitle`, { count: period.gridCount })}
       </p>

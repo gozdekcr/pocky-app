@@ -93,6 +93,11 @@
     },
     "grid": {
       "title": "Hedef geçmişi",
+      "switchLabel": "Geçmişi göster",
+      "switch": {
+        "week": "Haftalık",
+        "month": "Aylık"
+      },
       "spentOf": "{{range}}: {{spent}} / {{target}}",
       "noTarget": "{{range}}: hedef yok",
       "inProgress": "{{text}} (devam ediyor)",

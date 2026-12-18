@@ -1,7 +1,7 @@
 # Pocky
 
 ## What it is
-An app for students who want to save money. Users set a weekly spending target and see each week marked on a grid, like GitHub's contribution graph.
+An app for students who want to save money. Users set a weekly or monthly spending target and see each week or month marked on a grid, like GitHub's contribution graph.
 
 ## Stack
 Vite + React, localStorage (no backend), deployed on Vercel.
@@ -17,7 +17,7 @@ bottom bar on mobile: a gear button in the header (next to the language button) 
    - Net money this month (income − expenses − subscriptions): large, at the top, not in a card.
      No income this month: a note under it. Nothing added yet: "add income to see your net amount";
      only expenses: says the net is negative because no income was added yet.
-   - This week's spending target: "64 TL of 100 TL spent"
+   - This week's (or this month's, see Settings) spending target: "64 TL of 100 TL spent"
      Shown as a big "196,50 TL" with a smaller "/ 1.000,00 TL" next to it, then the progress bar.
    - Quick add (one-time expense or income):
      - Two tabs: "Harcama" / "Gelir".
@@ -38,13 +38,13 @@ bottom bar on mobile: a gear button in the header (next to the language button) 
    Look: docs/design/reference-home.png. Every page is 1400px wide, like the header.
    Desktop (≥900px):
    - Top of left + middle: big Fraunces heading (home.heading, "Paranla aranı iyi tut." for now).
-   - Left: wide, short navy balance banner (tilted top edge) → weekly target → donut chart with category list.
+   - Left: wide, short navy balance banner (tilted top edge) → target card → donut chart with category list.
    - Middle: savings jar card (glass jar with lid, ribbon and tag; gold coins fill by percent).
    - Below left + middle: the target history grid as a soft blue band.
    - Right: quick add (navy title band with a wavy edge, red button) → "What if I buy it?" → recent transactions.
    The left column and the jar end on the same line; extra height goes to the donut card or the
    jar drawing, never to empty space inside a card.
-   Mobile (one column): heading → balance → quick add → what if → weekly target → savings jar →
+   Mobile (one column): heading → balance → quick add → what if → target card → savings jar →
    donut → grid band → recent transactions.
    No row of identical stat cards.
 All pages: big Fraunces h1 title, same cards, colors, icons, buttons and chips as Home.
@@ -66,11 +66,12 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    - Savings goal: name, target amount, saved so far, target date, motivation note.
      Shown as the same savings jar card as Home. "Hedef belirle" / "Hedefi düzenle" opens the
      form in a modal (also on Home, no page change); removing asks for confirmation first.
-   - Weekly spending target: user sets an amount (e.g. 100 TL)
-   - Target history grid, like GitHub's contribution graph. One square = one week.
-   Desktop: left column = weekly target form (a card, not a modal) → target history band;
+   - Spending target: user sets an amount (e.g. 100 TL) for this week or this month, whichever
+     period is chosen in Settings.
+   - Target history grid, like GitHub's contribution graph. One square = one week or one month.
+   Desktop: left column = target form (a card, not a modal) → target history band;
    savings jar on the right. Both columns end on the same line.
-   Mobile (one column): savings jar → weekly target form → grid.
+   Mobile (one column): savings jar → target form → grid.
 4. Reports
    - "Monthly" / "Yearly" switch; arrows move back in time (the future can't be chosen).
    - Month: income / spending summary and the category donut, side by side on wide screens.
@@ -79,6 +80,9 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
 5. Settings
    - Appearance (light / dark) and language: used and saved right away, no "Save" button.
      The user's choice stays even if the device setting is different.
+   - Spending target: "Weekly" / "Monthly" (localStorage "pocky-target-period", default weekly).
+     Home's target card and the Goals form follow it. Weekly and monthly targets are saved apart
+     ("pocky-targets-week", "pocky-targets-month"); switching never deletes either.
    - "Your data" card (src/components/DataSettings.jsx). Each action asks first in a window:
      - Download my data: a .json file ("pocky-yedek-YYYY-MM-DD.json") with everything Pocky saved.
      - Load my data: picks that .json file, shows what's in it (counts), then replaces the data on
@@ -112,7 +116,7 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
   (localStorage "pocky-onboarding-seen"). Settings → Help can open it again any time.
 - A modal with one step at a time: drawing, "Step 2 / 5", title, one sentence, dots.
   "Skip", "Back", "Next"; the last step says "Let's start". ← / → also move between steps.
-- Steps: welcome, add expenses / income, weekly target, savings jar + Simulator, your data.
+- Steps: welcome, add expenses / income, spending target, savings jar + Simulator, your data.
   To add a step: add it to STEPS and its texts to both locale files.
 - Closing it in any way (Skip, Close, Esc, last step) marks it as seen. Not shown again after
   a reset or after loading a file.
@@ -134,11 +138,15 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
 - The only network request is the feedback form (Web3Forms); it has its own "no connection" message.
 
 ## Target history grid
-- Week under target: green (#50C878)
+- A "Weekly | Monthly" switch on top shows either history with one tap. It starts with the period
+  chosen in Settings; switching is only for looking (not saved, doesn't change Settings).
+- Weekly: the last 52 weeks (13 × 4). Monthly: the last 12 months, in one row.
+- Periods live in src/period.js (WEEK, MONTH in PERIODS); the helpers take the period.
+- Week (or month) under target: green (#50C878)
 - Week over target: light gray
 - No data: empty outlined square
 - Current week: shown as in progress (e.g. partly filled or dashed outline)
-- Hover / tap a square: show "8–14 Dec: 64 TL / 100 TL"
+- Hover / tap a square: show "8–14 Dec: 64 TL / 100 TL" (month: "December 2026: 640 TL / 1,000 TL")
 - Weeks start on Monday.
 - Color is never the only signal; the tooltip always shows the numbers.
 
@@ -173,6 +181,7 @@ Under the number: "you need to save X a day (Y left, N days)".
 8. Simulator: (a) plans: create, rename, edit, delete; (b) compare 2–3 plans
 9. Settings: download / load / reset data; how-to-use tour
 10. Clear errors for storage problems and page crashes
+11. Monthly target: (a) weekly / monthly choice in Settings; (b) Weekly | Monthly switch on the grid
 
 ## How to work with me
 - Work in small steps. One step = one feature or fix = one commit.
