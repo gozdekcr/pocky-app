@@ -95,6 +95,20 @@ The list next to the chart repeats every value as text, so color is never the on
 | Tag | #FBF3EC | #FBF3EC |
 | Coins (gold) / coin edge | #E2B65C / #B88A2E | #E2B65C / #8F6A22 |
 
+## Jar colors
+Each savings jar has one of these colors (src/jarColors.js). The color changes the lid, the band
+on the lid, the water (the lid color at 70%) and the progress bar. Navy is the default.
+The color chips in the form always show the name too, so color is never the only signal.
+
+| Color | Lid / band (light) | Lid / band (dark) |
+|---|---|---|
+| Navy (Lacivert) | #183E64 / #3B648C | #C7D8E5 / #8FAAC2 |
+| Blue (Mavi) | #6F98BF / #9DB8CF | #6F98BF / #9DB8CF |
+| Rose (Gül) | #84333A / #A9545B, ribbon #183E64 | #E07A82 / #B85F67, ribbon #C7D8E5 |
+| Peach (Şeftali) | #E39A8C / #EDB8AD | #F2B8AC / #E39A8C |
+| Gold (Altın) | #C9963E / #D9AE5F | #D9AE5F / #C9963E |
+| Sage (Adaçayı) | #7F9C83 / #A3C0A6 | #A3C0A6 / #7F9C83 |
+
 ## Visual Hierarchy
 1. Use distinct sizes and font weights for headings, subheadings, and body text.
 2. Make important information easy to identify.

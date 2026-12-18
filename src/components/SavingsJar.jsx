@@ -157,9 +157,12 @@ function MoneyForm({ texts, max, onDone }) {
   )
 }
 
-// The savings goal as a glass jar that fills with blue from the bottom up. Used on Home and Goals.
+// One savings jar (goal) as a glass jar that fills up from the bottom. Used on Home and Goals.
 // "Add money", "Take out money" and "Edit goal" all open a modal right here, so no page change is needed.
-function SavingsJar({ goal, onSaveGoal }) {
+// The jar's color (goal.color, jarColors.js) is a class on the card: index.css sets the jar colors for it.
+// Goals (inList): the jar's name is the title, and the card says whether it is the one on Home
+// (isOnHome) or offers "Show on Home" (onShowOnHome).
+function SavingsJar({ goal, onSaveGoal, onDeleteGoal, inList = false, isOnHome = false, onShowOnHome }) {
   const { t } = useTranslation()
   // Which money window is open: null, 'addMoney' or 'withdraw' (also its translation group)
   const [moneyModal, setMoneyModal] = useState(null)
@@ -203,7 +206,9 @@ function SavingsJar({ goal, onSaveGoal }) {
       title={t(goal === null ? 'savingsGoal.setGoalLink' : 'savingsGoal.editLink')}
     >
       {/* Only on the page while open, so it always starts from the saved goal */}
-      {isEditOpen && <SavingsGoalForm goal={goal} onSave={onSaveGoal} onDone={handleEditDone} />}
+      {isEditOpen && (
+        <SavingsGoalForm goal={goal} onSave={onSaveGoal} onDelete={onDeleteGoal} onDone={handleEditDone} />
+      )}
     </Modal>
   )
 
@@ -261,12 +266,34 @@ function SavingsJar({ goal, onSaveGoal }) {
   }
 
   return (
-    <section className="card home-card jar-card">
-      <h2 className="card-title">
-        <Icon name="goals" className="title-icon" />
-        {t('savingsGoal.cardTitle')}
-      </h2>
-      <p className="goal-name">{goal.name}</p>
+    <section className={`card home-card jar-card jar-color-${goal.color}`}>
+      {inList ? (
+        <>
+          <h3 className="card-title jar-list-title">
+            <Icon name="goals" className="title-icon" />
+            {goal.name}
+          </h3>
+          {isOnHome ? (
+            <p className="jar-home-badge">
+              <Icon name="home" className="title-icon" />
+              {t('savingsGoal.onHome')}
+            </p>
+          ) : (
+            <button type="button" className="button-secondary jar-home-button" onClick={onShowOnHome}>
+              <Icon name="home" className="title-icon" />
+              {t('savingsGoal.showOnHome')}
+            </button>
+          )}
+        </>
+      ) : (
+        <>
+          <h2 className="card-title">
+            <Icon name="goals" className="title-icon" />
+            {t('savingsGoal.cardTitle')}
+          </h2>
+          <p className="goal-name">{goal.name}</p>
+        </>
+      )}
 
       {/* Centered, top to bottom: percent, amounts, bar, the jar, dates */}
       <p className="jar-percent">{t('percent', { value: percent })}</p>

@@ -1,3 +1,5 @@
+import { DEFAULT_JAR_COLOR, JAR_COLORS } from './jarColors.js'
+
 // Reads and writes Pocky's data in localStorage.
 const TRANSACTIONS_KEY = 'pocky-transactions'
 
@@ -124,9 +126,14 @@ export function saveTransactions(list) {
   return writeJson(TRANSACTIONS_KEY, list)
 }
 
-// Savings goal: only one at a time. Looks like:
-// { name: 'New laptop', targetAmount: 5000, savedAmount: 1200, targetDate: '2027-06-01', note: '...' }
-const SAVINGS_GOAL_KEY = 'pocky-savings-goal'
+// Savings goals ("jars"): a list, at most MAX_JARS (jarColors.js). One looks like:
+// { id: '...', name: 'New laptop', targetAmount: 5000, savedAmount: 1200, targetDate: '2027-06-01',
+//   note: '...', color: 'navy' }
+// Home shows one of them: the one in HOME_GOAL_KEY, or the first one if that is missing.
+const SAVINGS_GOALS_KEY = 'pocky-savings-goals'
+const HOME_GOAL_KEY = 'pocky-home-goal'
+// Before there could be many jars, the one goal was saved here (no id, no color).
+const OLD_SAVINGS_GOAL_KEY = 'pocky-savings-goal'
 
 function isValidSavingsGoal(goal) {
   return (
@@ -142,26 +149,58 @@ function isValidSavingsGoal(goal) {
   )
 }
 
-// Returns the saved goal, or null if there is none (or it is broken).
-export function loadSavingsGoal() {
-  const goal = readData(SAVINGS_GOAL_KEY)
-  if (goal === null) return null
-  if (!isValidSavingsGoal(goal)) {
-    setProblem('unreadable', true)
-    return null
-  }
-  return { ...goal, note: typeof goal.note === 'string' ? goal.note : '' }
+function isValidListGoal(goal) {
+  return isValidSavingsGoal(goal) && typeof goal.id === 'string'
 }
 
-// goal = null removes it. Returns false if saving failed.
-export function saveSavingsGoal(goal) {
-  if (goal !== null) return writeJson(SAVINGS_GOAL_KEY, goal)
-  try {
-    localStorage.removeItem(SAVINGS_GOAL_KEY)
-    return true
-  } catch {
-    return false
+// Fills in what may be missing: an empty note, the default color.
+function normalizeGoal(goal) {
+  return {
+    ...goal,
+    note: typeof goal.note === 'string' ? goal.note : '',
+    color: JAR_COLORS.includes(goal.color) ? goal.color : DEFAULT_JAR_COLOR,
   }
+}
+
+// An old single goal becomes the first jar (navy).
+function goalFromOldGoal(goal) {
+  return normalizeGoal({ ...goal, id: createId(), color: DEFAULT_JAR_COLOR })
+}
+
+export function loadSavingsGoals() {
+  const data = readData(SAVINGS_GOALS_KEY)
+  if (data !== null) return keepValid(data, isValidListGoal).map(normalizeGoal)
+
+  // No list yet: move the old single goal into the list, once.
+  const old = readData(OLD_SAVINGS_GOAL_KEY)
+  if (old === null) return []
+  if (!isValidSavingsGoal(old)) {
+    setProblem('unreadable', true)
+    return []
+  }
+  const goals = [goalFromOldGoal(old)]
+  if (writeJson(SAVINGS_GOALS_KEY, goals)) {
+    try {
+      localStorage.removeItem(OLD_SAVINGS_GOAL_KEY)
+    } catch {
+      // Not removed: the list is used from now on anyway.
+    }
+  }
+  return goals
+}
+
+export function saveSavingsGoals(list) {
+  return writeJson(SAVINGS_GOALS_KEY, list)
+}
+
+// The id of the jar shown on Home, or null.
+export function loadHomeGoalId() {
+  const id = readJson(HOME_GOAL_KEY)
+  return typeof id === 'string' ? id : null
+}
+
+export function saveHomeGoalId(id) {
+  return writeJson(HOME_GOAL_KEY, id)
 }
 
 // Targets: the first day of each period -> the target for that period in TL.
@@ -345,7 +384,7 @@ export function resetAllData() {
 // The file is the one exportAllData() makes. Only data is taken from it, cleaned with the same
 // checks as above (broken entries are skipped). Theme and language stay as they are on this device.
 // Returns null if the text isn't a Pocky backup, otherwise:
-// { transactions: [...], subscriptions: [...], plans: [...], savingsGoal: {...} or null,
+// { transactions: [...], subscriptions: [...], plans: [...], savingsGoals: [...], homeGoalId,
 //   targets: { 'pocky-targets-week': {...} } }
 export function readBackup(text) {
   let file
@@ -370,7 +409,13 @@ export function readBackup(text) {
     plans: list(PLANS_KEY)
       .filter(isValidPlan)
       .map((plan) => ({ ...plan, items: plan.items.filter(isValidPlanItem) })),
-    savingsGoal: isValidSavingsGoal(data[SAVINGS_GOAL_KEY]) ? data[SAVINGS_GOAL_KEY] : null,
+    // Files made before there could be many jars have one goal under the old key.
+    savingsGoals: Array.isArray(data[SAVINGS_GOALS_KEY])
+      ? data[SAVINGS_GOALS_KEY].filter(isValidListGoal).map(normalizeGoal)
+      : isValidSavingsGoal(data[OLD_SAVINGS_GOAL_KEY])
+        ? [goalFromOldGoal(data[OLD_SAVINGS_GOAL_KEY])]
+        : [],
+    homeGoalId: typeof data[HOME_GOAL_KEY] === 'string' ? data[HOME_GOAL_KEY] : null,
     targets,
   }
 }
@@ -388,7 +433,8 @@ export function loadBackup(backup) {
     writeJson(TRANSACTIONS_KEY, backup.transactions),
     writeJson(SUBSCRIPTIONS_KEY, backup.subscriptions),
     writeJson(PLANS_KEY, backup.plans),
-    backup.savingsGoal ? writeJson(SAVINGS_GOAL_KEY, backup.savingsGoal) : true,
+    writeJson(SAVINGS_GOALS_KEY, backup.savingsGoals),
+    backup.homeGoalId ? writeJson(HOME_GOAL_KEY, backup.homeGoalId) : true,
     ...Object.entries(backup.targets).map(([key, targets]) => writeJson(key, targets)),
     saveOnboardingSeen(),
   ]

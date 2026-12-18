@@ -241,12 +241,14 @@
       "noteLabel": "Motivasyon notu (isteğe bağlı)",
       "notePlaceholder": "Örn. Derslerimi kendi bilgisayarımda yapmak istiyorum.",
       "save": "Kaydet",
-      "remove": "Hedefi kaldır",
-      "confirmRemove": "Birikim hedefin silinsin mi? Geri alınamaz.",
-      "confirmYes": "Evet, kaldır",
+      "remove": "Kavanozu sil",
+      "confirmRemove": "Bu kavanoz silinsin mi? Geri alınamaz.",
+      "confirmYes": "Evet, sil",
       "cancel": "Vazgeç",
       "saved": "Birikim hedefin kaydedildi.",
-      "removed": "Birikim hedefin kaldırıldı."
+      "removed": "Kavanoz silindi.",
+      "colorLabel": "Kavanozun rengi",
+      "created": "Yeni kavanozun oluşturuldu."
     },
     "errors": {
       "noName": "Hedefine bir isim ver, örneğin \"Yeni laptop\".",
@@ -279,6 +281,23 @@
       "errors": {
         "tooMuch": "Kavanozda {{saved}} var. Bundan fazlasını çekemezsin."
       }
+    },
+    "listTitle": "Birikim kavanozların",
+    "count_one": "{{count}} / {{max}} kavanoz",
+    "count_other": "{{count}} / {{max}} kavanoz",
+    "newTitle": "Yeni kavanoz",
+    "newText": "Başka bir şey için de biriktir: yeni bir hedef ve renk seç.",
+    "full": "En fazla {{max}} kavanoz olabilir. Yenisi için birini sil.",
+    "onHome": "Ana sayfada",
+    "showOnHome": "Ana sayfada göster",
+    "shownOnHome": "Bu kavanoz artık ana sayfada.",
+    "colors": {
+      "navy": "Lacivert",
+      "blue": "Mavi",
+      "rose": "Gül",
+      "peach": "Şeftali",
+      "gold": "Altın",
+      "sage": "Adaçayı"
     }
   },
   "modal": {
@@ -411,8 +430,8 @@
         "text": "Haftalık ya da aylık bir harcama sınırı koy. Hedefin altında kaldığın dönemler yeşil kare olur."
       },
       "jar": {
-        "title": "Birikim kavanozu ve Simülatör",
-        "text": "Neye biriktirdiğini yaz, kavanozun dolsun. Bir şey almadan önce Simülatör'de planla."
+        "title": "Birikim kavanozları ve Simülatör",
+        "text": "Neye biriktirdiğini yaz, kavanozun dolsun. Hedefler'de farklı renklerde birden fazla kavanoz açabilirsin."
       },
       "data": {
         "title": "Verilerin sende",
@@ -446,8 +465,8 @@
       "subscriptions_other": "{{count}} abonelik",
       "plans_one": "{{count}} plan",
       "plans_other": "{{count}} plan",
-      "goal": "Birikim hedefi var",
-      "noGoal": "Birikim hedefi yok"
+      "jars_one": "{{count}} kavanoz",
+      "jars_other": "{{count}} kavanoz"
     },
     "uploadReplace": "Bu cihazdaki mevcut verilerin silinip dosyadakilerle değiştirilir. Bu geri alınamaz.",
     "uploadConfirm": "Yükle",

@@ -30,6 +30,7 @@ bottom bar on mobile: a gear button in the header (next to the language button) 
      coins from bottom to top by the saved percentage. Percentage and amounts are also shown as
      text. "Add money" button opens a modal to increase the saved amount (validated; not saved
      as an expense).
+     Home shows only one jar: the one chosen in Goals ("Ana sayfada göster"), or the first one.
    - Target history grid (same component as Goals)
    - Pie chart of spending by category
    - After quick add, show how many days this expense delays the savings goal. (Thursday)
@@ -63,15 +64,23 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    Desktop: all transactions on the left (wider), subscriptions on the right.
    Mobile (one column): subscriptions → all transactions. Rows have a round category icon.
 3. Goals
-   - Savings goal: name, target amount, saved so far, target date, motivation note.
-     Shown as the same savings jar card as Home. "Hedef belirle" / "Hedefi düzenle" opens the
-     form in a modal (also on Home, no page change); removing asks for confirmation first.
+   - Savings jars: up to 6 savings goals (MAX_JARS in src/jarColors.js). Each has a name, target
+     amount, saved so far, target date, motivation note and a color (Lacivert, Mavi, Gül, Şeftali,
+     Altın, Adaçayı; default Lacivert). The color changes the jar's lid, water and progress bar.
+     Shown as the same savings jar card as Home, with the jar's name as the title.
+     A dashed "Yeni kavanoz" card comes first (at 6 jars it is disabled and says why).
+     The jar on Home has an "Ana sayfada" label; the others have an "Ana sayfada göster" button.
+     Deleting the jar on Home moves Home to the first jar left.
+     "Hedef belirle" / "Hedefi düzenle" opens the form in a modal (also on Home, no page change);
+     deleting asks for confirmation first.
+     Saved as "pocky-savings-goals" (list) and "pocky-home-goal" (id). The old single goal
+     ("pocky-savings-goal", also in old backup files) becomes the first jar when loaded.
    - Spending target: user sets an amount (e.g. 100 TL) for this week or this month, whichever
      period is chosen in Settings.
    - Target history grid, like GitHub's contribution graph. One square = one week or one month.
-   Desktop: left column = target form (a card, not a modal) → target history band;
-   savings jar on the right. Both columns end on the same line.
-   Mobile (one column): savings jar → target form → grid.
+   Layout: savings jars on top (cards in rows of 2–3, "Yeni kavanoz" first), then the target
+   form (a card, not a modal) and the target history band side by side.
+   Mobile (one column): jars → target form → grid.
 4. Reports
    - "Monthly" / "Yearly" switch; arrows move back in time (the future can't be chosen).
    - Month: income / spending summary and the category donut, side by side on wide screens.
@@ -88,7 +97,7 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
      - Load my data: picks that .json file, shows what's in it (counts), then replaces the data on
        this device (warns if there is data). Not a Pocky file, empty or over 5 MB: an error, nothing
        changes. Broken entries are skipped. Theme and language are not taken from the file.
-     - Reset my data: deletes transactions, subscriptions, targets, savings goal and plans.
+     - Reset my data: deletes transactions, subscriptions, targets, savings jars and plans.
        Theme, language and "tour seen" stay. Suggests downloading first.
      - After load / reset the page opens Home again, so every page shows the new data.
      - Note under the buttons: data is stored only on this device and never sent to a server.
@@ -116,7 +125,7 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
   (localStorage "pocky-onboarding-seen"). Settings → Help can open it again any time.
 - A modal with one step at a time: drawing, "Step 2 / 5", title, one sentence, dots.
   "Skip", "Back", "Next"; the last step says "Let's start". ← / → also move between steps.
-- Steps: welcome, add expenses / income, spending target, savings jar + Simulator, your data.
+- Steps: welcome, add expenses / income, spending target, savings jars + Simulator, your data.
   To add a step: add it to STEPS and its texts to both locale files.
 - Closing it in any way (Skip, Close, Esc, last step) marks it as seen. Not shown again after
   a reset or after loading a file.
@@ -153,7 +162,7 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
 ## Goal delay (Thursday)
 daily saving needed = (goal target − saved amount) / days left until the goal's target date.
 delay days = price / daily saving needed, rounded up. Code: getGoalDelay() in src/goalDelay.js,
-the same function for quick add and "What if I buy it?".
+the same function for quick add and "What if I buy it?". Both use the jar shown on Home.
 The target date itself counts as 1 day left. This month's income doesn't matter here.
 No goal, goal reached, or target date passed: a message instead of a number.
 - "What if I buy it?": shows the message for all three, without the price box.
@@ -182,6 +191,7 @@ Under the number: "you need to save X a day (Y left, N days)".
 9. Settings: download / load / reset data; how-to-use tour
 10. Clear errors for storage problems and page crashes
 11. Monthly target: (a) weekly / monthly choice in Settings; (b) Weekly | Monthly switch on the grid
+12. Many savings jars with colors; one chosen for Home
 
 ## How to work with me
 - Work in small steps. One step = one feature or fix = one commit.

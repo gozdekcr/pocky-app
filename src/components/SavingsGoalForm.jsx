@@ -7,14 +7,17 @@ import {
   parseOptionalAmount,
   todayString,
 } from '../format.js'
+import { DEFAULT_JAR_COLOR, JAR_COLORS } from '../jarColors.js'
+import { createId } from '../storage.js'
 
 const NAME_MAX = 60
 const NOTE_MAX = 200
 
-// Create, change or remove the savings goal (only one at a time).
-// Shown inside a modal (SavingsJar.jsx). After saving or removing, onDone tells the card
+// Create, change or remove one savings jar (a goal). goal = null creates a new one.
+// Shown inside a modal (SavingsJar.jsx, Goals.jsx). After saving or removing, onDone tells the card
 // what happened: { kind: 'saved' | 'removed', ok }, and the card closes the modal.
-function SavingsGoalForm({ goal, onSave, onDone }) {
+// onDelete(id) removes the jar; only needed when editing.
+function SavingsGoalForm({ goal, onSave, onDelete, onDone }) {
   const { t } = useTranslation()
   // Start the boxes with the current goal, so editing is easy.
   const [name, setName] = useState(goal?.name ?? '')
@@ -22,6 +25,7 @@ function SavingsGoalForm({ goal, onSave, onDone }) {
   const [savedText, setSavedText] = useState(goal?.savedAmount ? amountToInput(goal.savedAmount) : '')
   const [date, setDate] = useState(goal?.targetDate ?? '')
   const [note, setNote] = useState(goal?.note ?? '')
+  const [color, setColor] = useState(goal?.color ?? DEFAULT_JAR_COLOR)
   const [isConfirmingRemove, setIsConfirmingRemove] = useState(false)
   // Translation keys, so messages follow a language change.
   const [errorKey, setErrorKey] = useState('')
@@ -60,17 +64,20 @@ function SavingsGoalForm({ goal, onSave, onDone }) {
     }
 
     const saved = onSave({
+      // A new jar gets a new id; an edited jar keeps its own.
+      id: goal?.id ?? createId(),
       name: name.trim(),
       targetAmount,
       savedAmount,
       targetDate: date,
       note: note.trim(),
+      color,
     })
     onDone({ kind: 'saved', ok: saved })
   }
 
   function handleRemove() {
-    const saved = onSave(null)
+    const saved = onDelete(goal.id)
     onDone({ kind: 'removed', ok: saved })
   }
 
@@ -161,6 +168,25 @@ function SavingsGoalForm({ goal, onSave, onDone }) {
         value={note}
         onChange={(event) => setNote(event.target.value)}
       />
+
+      {/* Jar color: a dot in that color and its name, so the color isn't the only signal */}
+      <p id="goal-color-label" className="field-label">
+        {t('savingsGoal.form.colorLabel')}
+      </p>
+      <div className="chips jar-color-chips" role="group" aria-labelledby="goal-color-label">
+        {JAR_COLORS.map((key) => (
+          <button
+            key={key}
+            type="button"
+            className={`chip jar-color-${key}`}
+            aria-pressed={color === key}
+            onClick={() => setColor(key)}
+          >
+            <span className="chip-dot jar-color-dot" aria-hidden="true" />
+            {t(`savingsGoal.colors.${key}`)}
+          </button>
+        ))}
+      </div>
 
       <div className="button-row">
         <button type="submit" className="button-primary">

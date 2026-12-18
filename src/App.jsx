@@ -17,13 +17,15 @@ import { getSubscriptionCharges } from './subscriptions.js'
 import {
   loadOnboardingSeen,
   loadPlans,
-  loadSavingsGoal,
+  loadHomeGoalId,
+  loadSavingsGoals,
   loadSubscriptions,
   loadTargetPeriodId,
   loadTargets,
   loadTransactions,
   savePlans,
-  saveSavingsGoal,
+  saveHomeGoalId,
+  saveSavingsGoals,
   saveSubscriptions,
   saveTargetPeriodId,
   saveTargets,
@@ -45,7 +47,11 @@ function App() {
   const [targetPeriodId, setTargetPeriodId] = useState(loadTargetPeriodId)
   const targetPeriod = PERIODS[targetPeriodId]
   const targets = targetsByPeriod[targetPeriodId]
-  const [savingsGoal, setSavingsGoal] = useState(loadSavingsGoal)
+  // Savings jars (one or more goals). Home shows one: the chosen one, or the first one when
+  // nothing is chosen or the chosen one was deleted.
+  const [savingsGoals, setSavingsGoals] = useState(loadSavingsGoals)
+  const [homeGoalId, setHomeGoalId] = useState(loadHomeGoalId)
+  const homeGoal = savingsGoals.find((goal) => goal.id === homeGoalId) ?? savingsGoals[0] ?? null
   const [subscriptions, setSubscriptions] = useState(loadSubscriptions)
   // Simulator plans: only "what if" lists, they never change the real numbers.
   const [plans, setPlans] = useState(loadPlans)
@@ -60,7 +66,7 @@ function App() {
       transactions.length === 0 &&
       subscriptions.length === 0 &&
       plans.length === 0 &&
-      savingsGoal === null &&
+      savingsGoals.length === 0 &&
       Object.keys(targetsByPeriod.week).length === 0 &&
       Object.keys(targetsByPeriod.month).length === 0,
   )
@@ -125,11 +131,26 @@ function App() {
     return saveSubscriptions(next)
   }
 
-  // Saves the savings goal. goal = null removes it.
+  // Adds a new jar, or replaces the one with the same id (edited, or money added).
   // Returns false if it couldn't be saved to localStorage.
-  function updateSavingsGoal(goal) {
-    setSavingsGoal(goal)
-    return saveSavingsGoal(goal)
+  function saveSavingsGoal(goal) {
+    const exists = savingsGoals.some((item) => item.id === goal.id)
+    const next = exists ? savingsGoals.map((item) => (item.id === goal.id ? goal : item)) : [...savingsGoals, goal]
+    setSavingsGoals(next)
+    return saveSavingsGoals(next)
+  }
+
+  // Deletes a jar. If it was on Home, Home shows the first one left (see homeGoal above).
+  function deleteSavingsGoal(id) {
+    const next = savingsGoals.filter((goal) => goal.id !== id)
+    setSavingsGoals(next)
+    return saveSavingsGoals(next)
+  }
+
+  // Goals: "Show on Home" on a jar.
+  function showGoalOnHome(id) {
+    setHomeGoalId(id)
+    return saveHomeGoalId(id)
   }
 
   // Adds one transaction. Returns false if it couldn't be saved to localStorage.
@@ -176,9 +197,10 @@ function App() {
                   targetPeriod={targetPeriod}
                   targets={targets}
                   targetsByPeriod={targetsByPeriod}
-                  savingsGoal={savingsGoal}
+                  savingsGoal={homeGoal}
                   onAdd={addTransaction}
-                  onSaveGoal={updateSavingsGoal}
+                  onSaveGoal={saveSavingsGoal}
+                  onDeleteGoal={deleteSavingsGoal}
                 />
               }
             />
@@ -205,8 +227,11 @@ function App() {
                   targets={targets}
                   targetsByPeriod={targetsByPeriod}
                   onSetTarget={setTarget}
-                  savingsGoal={savingsGoal}
-                  onSaveGoal={updateSavingsGoal}
+                  savingsGoals={savingsGoals}
+                  homeGoalId={homeGoal?.id ?? null}
+                  onSaveGoal={saveSavingsGoal}
+                  onDeleteGoal={deleteSavingsGoal}
+                  onShowGoalOnHome={showGoalOnHome}
                 />
               }
             />

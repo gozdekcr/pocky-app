@@ -24,7 +24,8 @@ function sumOfType(list, type) {
 //   donut, grid, recent.
 // targetPeriod = week or month (chosen in Settings) and its targets, for the target card.
 // The grid gets both kinds of targets, so it can switch between weeks and months.
-function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoal, onAdd, onSaveGoal }) {
+// savingsGoal = the jar chosen for Home (or the first one, or null).
+function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoal, onAdd, onSaveGoal, onDeleteGoal }) {
   const { t } = useTranslation()
 
   const thisMonth = transactions.filter((item) => isThisMonth(item.date))
@@ -70,7 +71,7 @@ function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoa
       </div>
 
       <div className="home-jar">
-        <SavingsJar goal={savingsGoal} onSaveGoal={onSaveGoal} />
+        <SavingsJar goal={savingsGoal} onSaveGoal={onSaveGoal} onDeleteGoal={onDeleteGoal} />
       </div>
 
       <div className="home-band">

@@ -151,7 +151,7 @@ function DataSettings() {
               <li>{t('data.summary.transactions', { count: backup.transactions.length })}</li>
               <li>{t('data.summary.subscriptions', { count: backup.subscriptions.length })}</li>
               <li>{t('data.summary.plans', { count: backup.plans.length })}</li>
-              <li>{t(backup.savingsGoal ? 'data.summary.goal' : 'data.summary.noGoal')}</li>
+              <li>{t('data.summary.jars', { count: backup.savingsGoals.length })}</li>
             </ul>
             {hasSavedData() && <p className="message-warning data-replace">{t('data.uploadReplace')}</p>}
           </>

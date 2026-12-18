@@ -987,6 +987,35 @@ button.subscription-row:active {
   align-self: stretch;
 }
 
+/* Jar colors (src/jarColors.js; values in docs/design-rules.md, "Jar colors").
+   Each class sets the lid, the band on the lid and the water; navy repeats the default colors,
+   so a navy chip is navy even inside the form of a jar with another color.
+   The same class on a color chip paints its dot. */
+.jar-color-navy { --jar-lid: #183E64; --jar-lid-band: #3B648C; --jar-fill: rgba(24, 62, 100, 0.7); }
+.jar-color-blue { --jar-lid: #6F98BF; --jar-lid-band: #9DB8CF; --jar-fill: rgba(111, 152, 191, 0.7); }
+.jar-color-rose { --jar-lid: #84333A; --jar-lid-band: #A9545B; --jar-fill: rgba(132, 51, 58, 0.7); --jar-ribbon: #183E64; }
+.jar-color-peach { --jar-lid: #E39A8C; --jar-lid-band: #EDB8AD; --jar-fill: rgba(227, 154, 140, 0.7); }
+.jar-color-gold { --jar-lid: #C9963E; --jar-lid-band: #D9AE5F; --jar-fill: rgba(201, 150, 62, 0.7); }
+.jar-color-sage { --jar-lid: #7F9C83; --jar-lid-band: #A3C0A6; --jar-fill: rgba(127, 156, 131, 0.7); }
+
+:root[data-theme='dark'] .jar-color-navy { --jar-lid: #C7D8E5; --jar-lid-band: #8FAAC2; --jar-fill: rgba(199, 216, 229, 0.7); }
+:root[data-theme='dark'] .jar-color-blue { --jar-lid: #6F98BF; --jar-lid-band: #9DB8CF; --jar-fill: rgba(111, 152, 191, 0.7); }
+:root[data-theme='dark'] .jar-color-rose { --jar-lid: #E07A82; --jar-lid-band: #B85F67; --jar-fill: rgba(224, 122, 130, 0.7); --jar-ribbon: #C7D8E5; }
+:root[data-theme='dark'] .jar-color-peach { --jar-lid: #F2B8AC; --jar-lid-band: #E39A8C; --jar-fill: rgba(242, 184, 172, 0.7); }
+:root[data-theme='dark'] .jar-color-gold { --jar-lid: #D9AE5F; --jar-lid-band: #C9963E; --jar-fill: rgba(217, 174, 95, 0.7); }
+:root[data-theme='dark'] .jar-color-sage { --jar-lid: #A3C0A6; --jar-lid-band: #7F9C83; --jar-fill: rgba(163, 192, 166, 0.7); }
+
+/* The bar under the amounts has the jar's color too */
+.jar-card .progress-fill {
+  background: var(--jar-lid);
+}
+
+/* Color chips in the jar form: a dot in the jar color, with a thin ring so light colors show */
+.jar-color-dot {
+  background: var(--jar-lid);
+  box-shadow: 0 0 0 1px var(--jar-edge);
+}
+
 /* The water rises when the page loads and when money is added */
 .jar-water {
   transition: transform 0.6s ease-out;
@@ -1709,50 +1738,88 @@ body::after {
   .transactions-subs { grid-area: subs; }
 }
 
-/* ---------- Goals (pages/Goals.jsx): same look as Home ---------- */
-.goals-layout {
+/* ---------- Goals (pages/Goals.jsx) ---------- */
+/* Top: the savings jars ("New jar" card first). Below: target form + target history band.
+   Mobile: one column. */
+.goals-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.goals-jars-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+
+.jars-title {
+  margin: 0;
+  font-size: 1.375rem;
+}
+
+.goals-jars-head .muted {
+  margin: 0;
+}
+
+.jar-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-top: 16px;
+}
+
+/* A smaller jar drawing than on Home, so a row of jars stays short */
+.jar-list .jar {
+  width: min(150px, 100%);
+}
+
+.jar-new:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+.jar-new:disabled:hover {
+  border-color: var(--color-control-border);
+  background: transparent;
+}
+
+/* In the list the jar's name is the title (h3), so it gets the h2 size of the other cards */
+.jar-list-title {
+  margin: 0 0 8px;
+  overflow-wrap: anywhere;
+}
+
+/* "On Home" label, or the "Show on Home" button in its place */
+.jar-home-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-tab);
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.jar-home-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.goals-targets {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 24px;
 }
 
-.goals-left {
-  display: flex;
-  flex-direction: column;
-  gap: 24px;
-}
-
-/* The jar wrapper passes its height on, so the jar card fills the grid cell */
-.goals-jar {
-  display: flex;
-  flex-direction: column;
-}
-
-.goals-jar > .card {
-  flex: 1;
-}
-
 @media (min-width: 900px) {
-  .goals-layout {
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-    grid-template-areas:
-      'title title'
-      'left  jar';
-  }
-
-  .goals-title { grid-area: title; }
-  .goals-left { grid-area: left; }
-  .goals-jar { grid-area: jar; }
-
-  /* The band takes any extra height, so the left column and the jar end on the same line */
-  .goals-left > .grid-band {
-    flex: 1;
-  }
-
-  /* A smaller jar drawing than on Home, so the jar card isn't taller than the left column;
-     any extra height then goes to the jar stage instead of an empty band */
-  .goals-jar .jar {
-    width: min(160px, 100%);
+  .goals-targets {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr);
   }
 }
 

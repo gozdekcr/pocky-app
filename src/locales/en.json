@@ -241,12 +241,14 @@
       "noteLabel": "Motivation note (optional)",
       "notePlaceholder": "e.g. I want to study on my own computer.",
       "save": "Save",
-      "remove": "Remove goal",
-      "confirmRemove": "Remove your savings goal? This can't be undone.",
-      "confirmYes": "Yes, remove",
+      "remove": "Delete jar",
+      "confirmRemove": "Delete this jar? This can't be undone.",
+      "confirmYes": "Yes, delete",
       "cancel": "Cancel",
       "saved": "Your savings goal is saved.",
-      "removed": "Your savings goal is removed."
+      "removed": "The jar is deleted.",
+      "colorLabel": "Jar color",
+      "created": "Your new jar is created."
     },
     "errors": {
       "noName": "Give your goal a name, like \"New laptop\".",
@@ -279,6 +281,23 @@
       "errors": {
         "tooMuch": "Your jar has {{saved}}. You can't take out more than that."
       }
+    },
+    "listTitle": "Your savings jars",
+    "count_one": "{{count}} of {{max}} jars",
+    "count_other": "{{count}} of {{max}} jars",
+    "newTitle": "New jar",
+    "newText": "Save for something else too: pick a new goal and a color.",
+    "full": "You can have up to {{max}} jars. Delete one to add a new one.",
+    "onHome": "On Home",
+    "showOnHome": "Show on Home",
+    "shownOnHome": "This jar is now on Home.",
+    "colors": {
+      "navy": "Navy",
+      "blue": "Blue",
+      "rose": "Rose",
+      "peach": "Peach",
+      "gold": "Gold",
+      "sage": "Sage"
     }
   },
   "modal": {
@@ -411,8 +430,8 @@
         "text": "Set a weekly or monthly spending limit. Periods where you stay under it turn into green squares."
       },
       "jar": {
-        "title": "Savings jar and Simulator",
-        "text": "Write what you're saving for and watch your jar fill up. Before you buy something, plan it in the Simulator."
+        "title": "Savings jars and Simulator",
+        "text": "Write what you're saving for and watch your jar fill up. In Goals you can open more jars, each in its own color."
       },
       "data": {
         "title": "Your data stays with you",
@@ -446,8 +465,8 @@
       "subscriptions_other": "{{count}} subscriptions",
       "plans_one": "{{count}} plan",
       "plans_other": "{{count}} plans",
-      "goal": "A savings goal",
-      "noGoal": "No savings goal"
+      "jars_one": "{{count}} savings jar",
+      "jars_other": "{{count}} savings jars"
     },
     "uploadReplace": "The data on this device will be deleted and replaced with the file's data. This can't be undone.",
     "uploadConfirm": "Load",
