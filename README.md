@@ -1,6 +1,6 @@
 # <img src="public/favicon.png" alt="" width="36" /> Pocky
 
-For students who want to save money but lose track of where it goes: set a weekly spending target and see every week marked on a grid, like GitHub's contribution graph.
+For students who want to save money but lose track of where it goes: set a weekly or monthly spending target and see each week or month marked on a grid, like GitHub's contribution graph.
 
 **Live:** https://pocky-app.vercel.app · Turkish and English · free, no sign-up
 
@@ -16,15 +16,18 @@ For students who want to save money but lose track of where it goes: set a weekl
 
 Money runs out before we even realize it. We don't even understand where it went. Small expenses add up, making it difficult to track money and save.
 
-The two budget apps I tested ([comparison](docs/comparison.md)) show lists and charts of numbers. In Pocky, a spending target is set for each week. Depending on whether you stay below or exceed the selected target at the end of that week, there is a colorful target history table. You can easily track your spending there.
+The two budget apps I tested ([comparison](docs/comparison.md)) show lists and charts of numbers. In Pocky, a spending target is set for each week or each month. Depending on whether you stay below or exceed the selected target at the end of that week or month, there is a colorful target history table. You can easily track your spending there.
 
 ## What's inside
 
-- **Weekly spending target:** set a weekly spending target and track your spending through the colors on the graph.
-- **Target history grid:** one square per week for the last 52 weeks. Green means you stayed under the target, gray means you went over, and the dashed square is the current week. Tap a square to see the dates and amounts.
+- **Weekly or monthly spending target:** choose weekly or monthly in Settings, set a target and track your spending through the colors on the graph. Weekly and monthly targets are saved separately, so switching never deletes either one.
+- **Target history grid:** one square per week (last 52 weeks) or per month (last 12 months), with a Weekly | Monthly switch on top. Green means you stayed under the target, gray means you went over, and the dashed square is the current week or month. Tap a square to see the dates and amounts.
 - **Quick add:** type an amount, pick a category, done. Works for expenses and income.
-- **Savings jar:** set a goal with a target date. The jar fills as you add money, and you can take money out.
-- **What if I buy it?:** enter any spending amount. See how many days this expense would delay your savings goal.
+- **Savings jars:** make a jar for each thing you are saving for, each with its own color and target date. A jar fills as you add money, and you can take money out. Choose which jar shows on Home.
+
+  ![Two savings jars on the Goals page](docs/screenshots/jars.png)
+
+- **What if I buy it?:** enter a price and see how many days buying it would delay your savings goal.
 - **Simulator:** make named plans, you can add a list of expenses with their prices. Create multiple plans and compare them. Plans won't affect real balance.
 
   ![Simulator with a plan card](docs/screenshots/simulator.png)
@@ -107,6 +110,9 @@ CLAUDE.md           # rules and build plan for Claude Code
 - [Comparison with two similar apps](docs/comparison.md)
 - [Design rules](docs/design-rules.md) and [writing rules](docs/writing-rules.md)
 - [AI slop examples](docs/slop-examples.md)
+- [Feedback I got and what I changed](docs/feedback.md)
+- [Slop audit: what I fixed](docs/slop-audit.md)
+- [How the code works](docs/how-it-works.md)
 
 ## Future ideas
 

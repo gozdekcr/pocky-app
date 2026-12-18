@@ -8,6 +8,7 @@ Comments from the group and anonymous messages from the feedback form, and what 
 - The savings jar idea is cute.
 - The app looks tidy; the empty-screen texts are well thought out.
 - The simulator doesn't change the real balance.
+- "Useful in daily life, I would keep using it." (anonymous message)
 
 ## What I changed
 
@@ -17,6 +18,8 @@ Comments from the group and anonymous messages from the feedback form, and what 
 | 2 | "I added a 250 TL expense. The top says −250, but under it it still says 'Gelir ekleyince net tutarın burada görünür'. That text should change." | **Done.** When there is no income this month, the text now explains why the net amount is negative. | `dea4092` fix: change income sentence in Home page |
 | 3 | "There could be a diagram that shows how the app works." | **Done.** A short "How to use Pocky" tour opens on the first visit and can be opened again from Settings. | `6d334d4` feat: add how to use section |
 | 4 | "On the phone the cards don't reach the right side; there is empty space on the right." | **Done.** Same cause as #1: the background shapes made the page wider than the phone screen. Fixed together with #1. | `74e5c6c` fix: screen shifting problem |
+| 5 | "Since we plan income and expenses monthly, I'd like the spending target to be monthly instead of weekly." | **Done.** Settings now has a Weekly / Monthly choice for the spending target. Weekly and monthly targets are saved separately, so switching never deletes either one. The target history has a "Weekly \| Monthly" switch: 52 weeks or 12 months. I didn't mix them in one grid, because a week square and a month square would look the same but mean different things. | `96f5a24` feat: add monthly spending target, `e1d98a0` feat: change target history weekly to monthly |
+| 6 | "There could be more than one savings jar, because there are several things I want to buy." | **Done.** You can now have more than one savings jar, each with its own color. | `d32f22a` feat: add multiple saving jars and colors |
 
 ## People outside the group
 
