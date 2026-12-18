@@ -13,6 +13,8 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Quick add is fast: type an amount, pick a category chip, done. No form to open.
 - Ready-made categories with icons are shown as chips under the amount field.
 - Recurring transactions are entered once and repeat automatically.
+- Mobile view (tested in the browser at phone size): nothing overflows, the layout fits the screen.
+- Empty and invalid amounts are blocked: an empty amount shows an error and is not added, letters can't be typed and a minus amount is not accepted. Simple to use and no bugs while testing.
 
 ![Finly quick add](screenshots/comparison/finly-quick-add.png)
 ![Finly recurring rule](screenshots/comparison/finly-recurring.png)
@@ -25,8 +27,6 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 
 ![Finly transactions with Turkish dates](screenshots/comparison/finly-transactions.png)
 ![Finly monthly report](screenshots/comparison/finly-report.png)
-- Mobile view: [test et]
-- Empty / invalid amount: [test et]
 
 ## SmartBudget
 - Repo: https://github.com/PrthD/SmartBudget
@@ -37,6 +37,8 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Savings goals have an optional target date and a note.
 - Income can be set to repeat (weekly, every 2 weeks, monthly, yearly).
 - Budget creation lists categories in rows, and empty rows are skipped.
+- Mobile view (tested in the browser at phone size): no layout problems.
+- Empty and invalid amounts are handled; I found no bugs while testing.
 
 ![SmartBudget new savings goal](screenshots/comparison/smartbudget-savings-goal.png)
 ![SmartBudget add income](screenshots/comparison/smartbudget-add-income.png)
@@ -45,8 +47,6 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 ### Where it falls short
 - The interface is crowded: sidebar, command menu, and many modals. It took me a while to find where to add things.
 - "Suggest from history" needs past data, so it does not help a new user in their first month.
-- Mobile view: [test et]
-- Empty / invalid amount: [test et]
 
 ## What Pocky takes from them
 - Quick add with category chips (Finly)
