@@ -17,8 +17,6 @@ bottom bar on mobile: a gear button in the header (next to the language button) 
    - Net money this month (income − expenses − subscriptions): large, at the top, not in a card.
      No income this month: a note under it. Nothing added yet: "add income to see your net amount";
      only expenses: says the net is negative because no income was added yet.
-   - This week's (or this month's, see Settings) spending target: "64 TL of 100 TL spent"
-     Shown as a big "196,50 TL" with a smaller "/ 1.000,00 TL" next to it, then the progress bar.
    - Quick add (one-time expense or income):
      - Two tabs: "Harcama" / "Gelir".
      - Big amount field with "TL" inside it.
@@ -26,28 +24,25 @@ bottom bar on mobile: a gear button in the header (next to the language button) 
        The first chip is selected until the user picks another.
      - Date row below the chips, default today ("Bugün, 15 Ara"), tap to change. No future dates.
      - Button is disabled and says "Tutar gir" until a valid amount is entered, then "Ekle".
-   - Savings jar (savings goal), title "Birikim kavanozun": inline SVG glass jar that fills with
-     coins from bottom to top by the saved percentage. Percentage and amounts are also shown as
-     text. "Add money" button opens a modal to increase the saved amount (validated; not saved
-     as an expense).
+   - Savings jar (savings goal), title "Birikim kavanozun": wide, short card. On the left the glass
+     jar drawing (fills from bottom to top by the saved percentage); next to it the jar's name, saved
+     amount, progress bar with the percentage, what is left, and the buttons "Add money",
+     "Take out money" and "Edit goal" (each opens a modal; money is validated, not saved as an expense).
      Home shows only one jar: the one chosen in Goals ("Ana sayfada göster"), or the first one.
    - Target history grid (same component as Goals)
-   - Pie chart of spending by category
    - After quick add, show how many days this expense delays the savings goal. (Thursday)
    - "What if I buy it?": enter a planned purchase, see delay in days before buying. (Thursday)
-   - Recent transactions: last 5, with "Tümünü gör" linking to Transactions.
    Look: docs/design/reference-home.png. Every page is 1400px wide, like the header.
    Desktop (≥900px):
-   - Top of left + middle: big Fraunces heading (home.heading, "Paranla aranı iyi tut." for now).
-   - Left: wide, short navy balance banner (tilted top edge) → target card → donut chart with category list.
-   - Middle: savings jar card (glass jar with lid, ribbon and tag; gold coins fill by percent).
-   - Below left + middle: the target history grid as a soft blue band.
-   - Right: quick add (navy title band with a wavy edge, red button) → "What if I buy it?" → recent transactions.
-   The left column and the jar end on the same line; extra height goes to the donut card or the
-   jar drawing, never to empty space inside a card.
-   Mobile (one column): heading → balance → quick add → what if → target card → savings jar →
-   donut → grid band → recent transactions.
-   No row of identical stat cards.
+   - Top: big Fraunces heading (home.heading, "Paranla aranı iyi tut." for now).
+   - Left (wide): short navy balance banner (tilted top edge) → savings jar card.
+   - Right: quick add (navy title band with a wavy edge, red button), starting next to the heading.
+   - Below: the target history grid as a wide, short soft blue band (never stretched tall), with
+     "What if I buy it?" next to it.
+   Cards in the same row end on the same line.
+   Mobile (one column): heading → balance → quick add → what if → savings jar → grid band.
+   No row of identical stat cards. No target card, spending chart or recent transactions on Home
+   (removed on purpose; the chart is in Reports, the full list in Transactions).
 All pages: big Fraunces h1 title, same cards, colors, icons, buttons and chips as Home.
 Forms (add income, add subscription, savings goal) open in modals; the page shows lists and summaries.
 
@@ -67,7 +62,8 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    - Savings jars: up to 6 savings goals (MAX_JARS in src/jarColors.js). Each has a name, target
      amount, saved so far, target date, motivation note and a color (Lacivert, Mavi, Gül, Şeftali,
      Altın, Adaçayı; default Lacivert). The color changes the jar's lid, water and progress bar.
-     Shown as the same savings jar card as Home, with the jar's name as the title.
+     Shown as a savings jar card with the jar's name as the title, percentage, amounts, dates and
+     buttons: "Add money" / "Take out money" open a modal (validated; not saved as an expense).
      A dashed "Yeni kavanoz" card comes first (at 6 jars it is disabled and says why).
      The jar on Home has an "Ana sayfada" label; the others have an "Ana sayfada göster" button.
      Deleting the jar on Home moves Home to the first jar left.
@@ -90,7 +86,7 @@ Forms (add income, add subscription, savings goal) open in modals; the page show
    - Appearance (light / dark) and language: used and saved right away, no "Save" button.
      The user's choice stays even if the device setting is different.
    - Spending target: "Weekly" / "Monthly" (localStorage "pocky-target-period", default weekly).
-     Home's target card and the Goals form follow it. Weekly and monthly targets are saved apart
+     The Goals form and the grid's first view follow it. Weekly and monthly targets are saved apart
      ("pocky-targets-week", "pocky-targets-month"); switching never deletes either.
    - "Your data" card (src/components/DataSettings.jsx). Each action asks first in a window:
      - Download my data: a .json file ("pocky-yedek-YYYY-MM-DD.json") with everything Pocky saved.
@@ -218,7 +214,7 @@ Under the number: "you need to save X a day (Y left, N days)".
 - Currency is TL only, in both languages. No currency selector.
 - Format: Turkish "1.840,50 TL", English "1,840.50 TL".
 - No secret API keys in the repo (Web3Forms key is fine). No real personal data.
-- Categories (quick add chips and pie chart): Food, Transport, Shopping, Entertainment, Bills and subscriptions, Education, Other. Colors in docs/design-rules.md.
+- Categories (quick add chips and charts): Food, Transport, Shopping, Entertainment, Bills and subscriptions, Education, Other. Colors in docs/design-rules.md.
 
 ## Commands
 - `npm install`: install dependencies

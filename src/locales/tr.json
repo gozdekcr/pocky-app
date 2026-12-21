@@ -74,16 +74,10 @@
     "today": "Bugün, {{date}}",
     "changeDate": "Tarih: {{date}}. Değiştirmek için seç."
   },
-  "chart": {
-    "title": "Bu ayki harcamaların",
-    "empty": "Bu ay henüz harcama yok. İlk harcamanı yukarıdan ekleyebilirsin."
-  },
   "errors": {
     "saveFailed": "Bu tarayıcıya kaydedilemedi. Sayfayı yenilersen değişiklik kaybolabilir."
   },
   "target": {
-    "setTargetLink": "Hedef belirle",
-    "spentOf": "{{target}} hedefinden {{spent}} harcadın",
     "amountPlaceholder": "Örn. 100",
     "save": "Kaydet",
     "remove": "Hedefi kaldır",
@@ -108,10 +102,6 @@
       }
     },
     "week": {
-      "title": "Bu haftanın hedefi",
-      "noTarget": "Bu hafta için hedef koymadın.",
-      "left": "Bu hafta {{amount}} daha harcayabilirsin.",
-      "over": "Bu hafta hedefini {{amount}} aştın. Yeni haftada yeni bir hedef koyabilirsin.",
       "formTitle": "Haftalık harcama hedefi",
       "amountLabel": "Bu haftanın hedefi (TL)",
       "saved": "Bu haftanın hedefi kaydedildi.",
@@ -124,10 +114,6 @@
       "legendCurrent": "Bu hafta"
     },
     "month": {
-      "title": "Bu ayın hedefi",
-      "noTarget": "Bu ay için hedef koymadın.",
-      "left": "Bu ay {{amount}} daha harcayabilirsin.",
-      "over": "Bu ay hedefini {{amount}} aştın. Yeni ayda yeni bir hedef koyabilirsin.",
       "formTitle": "Aylık harcama hedefi",
       "amountLabel": "Bu ayın hedefi (TL)",
       "saved": "Bu ayın hedefi kaydedildi.",
@@ -138,8 +124,7 @@
       "gridSummary_one": "Hedef koyduğun {{count}} ayın {{under}} tanesinde hedefinin altında kaldın.",
       "gridSummary_other": "Hedef koyduğun {{count}} ayın {{under}} tanesinde hedefinin altında kaldın.",
       "legendCurrent": "Bu ay"
-    },
-    "ofTarget": "/ {{target}}"
+    }
   },
   "incomeSources": {
     "salary": "Maaş",
@@ -359,11 +344,6 @@
       "noNextDate": "Sonraki ödeme tarihini seç.",
       "nextNotFuture": "Sonraki ödeme tarihi yarın ya da daha sonra olmalı."
     }
-  },
-  "recent": {
-    "title": "Son işlemler",
-    "seeAll": "Tümünü gör",
-    "empty": "Henüz işlem yok. Hızlı ekle ile ilk harcamanı ya da gelirini ekleyebilirsin."
   },
   "reports": {
     "viewLabel": "Rapor dönemi",

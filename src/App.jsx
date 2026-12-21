@@ -195,7 +195,6 @@ function App() {
                 <Home
                   transactions={allTransactions}
                   targetPeriod={targetPeriod}
-                  targets={targets}
                   targetsByPeriod={targetsByPeriod}
                   savingsGoal={homeGoal}
                   onAdd={addTransaction}

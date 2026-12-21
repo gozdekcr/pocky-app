@@ -112,7 +112,7 @@ The color chips in the form always show the name too, so color is never the only
 ## Visual Hierarchy
 1. Use distinct sizes and font weights for headings, subheadings, and body text.
 2. Make important information easy to identify.
-3. Net money and the weekly target are the most visible numbers on the home screen.
+3. Net money and the saved amount in the jar are the most visible numbers on the home screen.
 4. Do not use the same font size for every text element.
 
 ## Layout and Spacing

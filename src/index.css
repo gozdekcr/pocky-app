@@ -613,28 +613,6 @@ h2 {
   font-weight: 600;
 }
 
-/* Target card on Home */
-/* "196,50 TL / 1.000,00 TL": the spent amount big, the target smaller next to it */
-.target-amount {
-  margin: 0 0 12px;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 4px 6px;
-}
-
-.target-spent {
-  font-size: 1.75rem;
-  font-weight: 700;
-  line-height: 1.2;
-}
-
-.target-of {
-  font-size: 0.9375rem;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-}
-
 .progress {
   height: 12px;
   margin-bottom: 12px;
@@ -647,10 +625,6 @@ h2 {
   height: 100%;
   border-radius: 999px;
   background: var(--color-primary);
-}
-
-.progress-over {
-  background: var(--color-error);
 }
 
 /* Target history grid. The number of columns is set in period.js */
@@ -899,14 +873,7 @@ button.subscription-row:active {
   transform: scale(0.97);
 }
 
-/* Savings goal card on Home */
-.goal-name {
-  margin: -8px 0 4px;
-  font-weight: 600;
-  color: var(--color-text-secondary);
-  overflow-wrap: anywhere;
-}
-
+/* Savings jar card (Goals) */
 .goal-note {
   margin: 12px 0 0;
   overflow-wrap: anywhere;
@@ -1006,7 +973,8 @@ button.subscription-row:active {
 :root[data-theme='dark'] .jar-color-sage { --jar-lid: #A3C0A6; --jar-lid-band: #7F9C83; --jar-fill: rgba(163, 192, 166, 0.7); }
 
 /* The bar under the amounts has the jar's color too */
-.jar-card .progress-fill {
+.jar-card .progress-fill,
+.home-jar-card .progress-fill {
   background: var(--jar-lid);
 }
 
@@ -1405,25 +1373,6 @@ body::after {
   flex-shrink: 0;
 }
 
-.card-title-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-  margin-bottom: 8px;
-}
-
-.card-title-row h2 {
-  margin: 0;
-}
-
-/* "See all": small and on one line, next to the card title */
-.see-all {
-  flex-shrink: 0;
-  font-size: 0.875rem;
-  white-space: nowrap;
-}
-
 .link-icon {
   width: 16px;
   height: 16px;
@@ -1564,26 +1513,7 @@ body::after {
   border-color: transparent;
 }
 
-/* Recent transactions */
-.recent-list {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.recent-item {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 10px 0;
-  border-bottom: 1px solid var(--color-border);
-}
-
-.recent-item:last-child {
-  border-bottom: none;
-}
-
-/* Round icon in front of a list row (recent transactions, all transactions, subscriptions) */
+/* Round icon in front of a list row (all transactions, subscriptions) */
 .round-icon {
   width: 40px;
   height: 40px;
@@ -1596,28 +1526,7 @@ body::after {
   color: var(--color-text);
 }
 
-.recent-text {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.recent-name {
-  font-weight: 600;
-  overflow-wrap: anywhere;
-}
-
-.recent-date {
-  font-size: 0.875rem;
-}
-
-.recent-amount {
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-/* Layout. Mobile: one column. The column wrappers step aside (display: contents),
+/* Layout. Mobile: one column. The left column's wrapper steps aside (display: contents),
    so "order" can put each card in its place. */
 .home-layout {
   display: grid;
@@ -1625,8 +1534,7 @@ body::after {
   gap: 24px;
 }
 
-.home-left,
-.home-side {
+.home-left {
   display: contents;
 }
 
@@ -1634,44 +1542,93 @@ body::after {
 .home-net { order: 2; }
 .home-quick { order: 3; }
 .home-whatif { order: 4; }
-.home-target { order: 5; }
-.home-jar { order: 6; }
-.home-spend { order: 7; }
-.home-band { order: 8; }
-.home-recent { order: 9; }
+.home-jar { order: 5; }
+.home-band { order: 6; }
 
-/* The jar wrapper passes its height on, so the jar card fills the grid cell */
+/* These wrappers pass their height on, so cards in the same row end on the same line */
+.home-quick,
+.home-whatif,
 .home-jar,
-.home-spend {
+.home-band {
   display: flex;
   flex-direction: column;
 }
 
+.home-quick > .card,
+.home-whatif > .card,
 .home-jar > .card,
-.home-spend > .card {
+.home-band > .grid-band {
   flex: 1;
 }
 
-/* Desktop: heading on top, left column + jar side by side, the grid band below them,
-   the right column next to all of it */
+/* Savings jar on Home: a wide, short card. The jar on the left, numbers and buttons next to it.
+   Mobile: the buttons go under both, over the full width. */
+.home-jar-card {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  grid-template-areas:
+    'jar     text'
+    'actions actions';
+  align-content: center;
+  align-items: center;
+  gap: 16px 20px;
+}
+
+.home-jar-card .jar {
+  grid-area: jar;
+  width: 96px;
+  margin: 0;
+}
+
+.home-jar-text { grid-area: text; }
+.home-jar-actions { grid-area: actions; }
+
+.home-jar-text p {
+  margin: 0;
+}
+
+.home-jar-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 8px 0;
+  font-weight: 700;
+}
+
+.home-jar-bar .progress {
+  flex: 1;
+  margin: 0;
+}
+
+.home-jar-saved {
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.home-jar-name {
+  overflow-wrap: anywhere;
+}
+
+/* Desktop: heading, balance and jar on the left, quick add on the right, then the grid band + what if */
 @media (min-width: 900px) {
   .home-layout {
-    grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr) minmax(300px, 1.2fr);
+    grid-template-columns: minmax(0, 2fr) minmax(300px, 1fr);
     grid-template-areas:
-      'heading heading side'
-      'left    jar     side'
-      'band    band    side'
-      '.       .       side';
-    /* The empty last row takes any extra height of the right column */
-    grid-template-rows: auto auto auto 1fr;
+      'heading quick'
+      'left    quick'
+      'band    whatif';
+    /* The second row takes the extra height of quick add */
+    grid-template-rows: auto 1fr auto;
   }
 
   .home-heading { grid-area: heading; }
-  .home-jar { grid-area: jar; }
+  .home-quick { grid-area: quick; }
   .home-band { grid-area: band; }
+  .home-whatif { grid-area: whatif; }
 
-  /* The left column is a stack; its last card (donut) takes any extra height,
-     so the left column and the jar end on the same line without empty gaps */
+  /* Balance banner, then the jar card, which takes any extra height */
   .home-left {
     grid-area: left;
     display: flex;
@@ -1679,17 +1636,24 @@ body::after {
     gap: 24px;
   }
 
-  .home-spend {
+  .home-jar {
     flex: 1;
   }
 
-  .home-side {
-    grid-area: side;
-    display: flex;
-    flex-direction: column;
-    gap: 24px;
+  .home-jar-card {
+    grid-template-areas:
+      'jar text'
+      'jar actions';
+    column-gap: 32px;
   }
 
+  .home-jar-card .jar {
+    width: 168px;
+  }
+
+  .home-jar-saved {
+    font-size: 2.25rem;
+  }
 }
 
 @media (min-width: 1200px) {

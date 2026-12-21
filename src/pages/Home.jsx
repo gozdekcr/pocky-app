@@ -1,10 +1,7 @@
 import { useTranslation } from 'react-i18next'
 import Icon from '../components/icons.jsx'
 import QuickAdd from '../components/QuickAdd.jsx'
-import RecentTransactions from '../components/RecentTransactions.jsx'
 import SavingsJar from '../components/SavingsJar.jsx'
-import SpendingChart from '../components/SpendingChart.jsx'
-import TargetCard from '../components/TargetCard.jsx'
 import TargetGrid from '../components/TargetGrid.jsx'
 import WhatIfCard from '../components/WhatIfCard.jsx'
 import { formatMoney, isThisMonth } from '../format.js'
@@ -17,15 +14,13 @@ function sumOfType(list, type) {
 }
 
 // Layout (index.css, "Home"), like docs/design/reference-home.png:
-// - Wide screens: heading on top; left column (balance banner, weekly target, donut),
-//   the savings jar next to it, the target history grid as a band at the bottom,
-//   and on the right: quick add, what if, recent transactions.
-// - Mobile: one column: heading, balance, quick add, what if, weekly target, jar,
-//   donut, grid, recent.
-// targetPeriod = week or month (chosen in Settings) and its targets, for the target card.
+// - Wide screens: left column (heading, balance banner, savings jar) with quick add
+//   next to it; below them the target history grid (a band) with "what if" next to it.
+// - Mobile: one column: heading, balance, quick add, what if, jar, grid.
+// targetPeriod = week or month (chosen in Settings): what the grid shows first.
 // The grid gets both kinds of targets, so it can switch between weeks and months.
 // savingsGoal = the jar chosen for Home (or the first one, or null).
-function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoal, onAdd, onSaveGoal, onDeleteGoal }) {
+function Home({ transactions, targetPeriod, targetsByPeriod, savingsGoal, onAdd, onSaveGoal, onDeleteGoal }) {
   const { t } = useTranslation()
 
   const thisMonth = transactions.filter((item) => isThisMonth(item.date))
@@ -33,7 +28,6 @@ function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoa
   // Subscription charges are in the list as expenses, so they are counted here too.
   const expenses = sumOfType(thisMonth, 'expense')
   const net = income - expenses
-  const monthExpenses = thisMonth.filter((item) => item.type === 'expense')
 
   return (
     <div className="home-layout">
@@ -61,17 +55,13 @@ function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoa
           </svg>
         </section>
 
-        <div className="home-target">
-          <TargetCard period={targetPeriod} transactions={transactions} targets={targets} />
-        </div>
-
-        <div className="home-spend">
-          <SpendingChart expenses={monthExpenses} />
+        <div className="home-jar">
+          <SavingsJar goal={savingsGoal} onSaveGoal={onSaveGoal} onDeleteGoal={onDeleteGoal} />
         </div>
       </div>
 
-      <div className="home-jar">
-        <SavingsJar goal={savingsGoal} onSaveGoal={onSaveGoal} onDeleteGoal={onDeleteGoal} />
+      <div className="home-quick">
+        <QuickAdd onAdd={onAdd} goal={savingsGoal} />
       </div>
 
       <div className="home-band">
@@ -84,18 +74,8 @@ function Home({ transactions, targetPeriod, targets, targetsByPeriod, savingsGoa
         />
       </div>
 
-      {/* Right column on wide screens. On mobile its cards take their own places
-          in the one column (see "order" in index.css). */}
-      <div className="home-side">
-        <div className="home-quick">
-          <QuickAdd onAdd={onAdd} goal={savingsGoal} />
-        </div>
-        <div className="home-whatif">
-          <WhatIfCard goal={savingsGoal} />
-        </div>
-        <div className="home-recent">
-          <RecentTransactions transactions={transactions} />
-        </div>
+      <div className="home-whatif">
+        <WhatIfCard goal={savingsGoal} />
       </div>
     </div>
   )

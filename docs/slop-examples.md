@@ -39,7 +39,7 @@
 - **Category:** Copy
 - **Pattern:** "Bütçeni korumaya devam edersen, hedeflerine çok daha rahat ulaşabilirsin! ♡" and a greeting with a name the app never asked for ("Selam, Gözde").
 - **Why it is problematic:** The sentence would fit any finance app and gives no information. The greeting shows data that doesn't exist.
-- **How I wrote it in Pocky:** I left both out. The weekly target card shows a real number instead: "Bu hafta 280,00 TL daha harcayabilirsin."
+- **How I wrote it in Pocky:** I left both out. The target history shows real numbers instead: "21–27 Ara: 120,00 TL / 200,00 TL".
 
 ### Example 5 - "The best" without proof (Zublo)
 

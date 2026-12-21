@@ -5,7 +5,7 @@ import { formatMoney } from '../format.js'
 import Icon from './icons.jsx'
 
 // Donut chart of expenses by category, with the total in the middle.
-// Home shows this month; Reports passes its own title and empty text for the chosen month or year.
+// Used in Reports, which passes the title and empty text for the chosen month or year.
 function SpendingChart({ expenses, title, emptyText }) {
   const { t } = useTranslation()
 
@@ -25,11 +25,11 @@ function SpendingChart({ expenses, title, emptyText }) {
     <section className="card spend-card">
       <h2 className="card-title">
         <Icon name="chart" className="title-icon" />
-        {title ?? t('chart.title')}
+        {title}
       </h2>
 
       {data.length === 0 ? (
-        <p className="muted">{emptyText ?? t('chart.empty')}</p>
+        <p className="muted">{emptyText}</p>
       ) : (
         <div className="chart-layout">
           <div className="chart">

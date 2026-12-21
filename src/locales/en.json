@@ -74,16 +74,10 @@
     "today": "Today, {{date}}",
     "changeDate": "Date: {{date}}. Select to change."
   },
-  "chart": {
-    "title": "Your spending this month",
-    "empty": "No spending yet this month. Add your first expense above."
-  },
   "errors": {
     "saveFailed": "Couldn't save in this browser. The change may be lost if you reload the page."
   },
   "target": {
-    "setTargetLink": "Set a target",
-    "spentOf": "{{spent}} of {{target}} spent",
     "amountPlaceholder": "e.g. 100",
     "save": "Save",
     "remove": "Remove target",
@@ -108,10 +102,6 @@
       }
     },
     "week": {
-      "title": "This week's target",
-      "noTarget": "You haven't set a target for this week.",
-      "left": "You can spend {{amount}} more this week.",
-      "over": "You're {{amount}} over this week's target. You can set a new target next week.",
       "formTitle": "Weekly spending target",
       "amountLabel": "This week's target (TL)",
       "saved": "This week's target is saved.",
@@ -124,10 +114,6 @@
       "legendCurrent": "This week"
     },
     "month": {
-      "title": "This month's target",
-      "noTarget": "You haven't set a target for this month.",
-      "left": "You can spend {{amount}} more this month.",
-      "over": "You're {{amount}} over this month's target. You can set a new target next month.",
       "formTitle": "Monthly spending target",
       "amountLabel": "This month's target (TL)",
       "saved": "This month's target is saved.",
@@ -138,8 +124,7 @@
       "gridSummary_one": "You stayed under your target in {{under}} of {{count}} month with a target.",
       "gridSummary_other": "You stayed under your target in {{under}} of {{count}} months with a target.",
       "legendCurrent": "This month"
-    },
-    "ofTarget": "/ {{target}}"
+    }
   },
   "incomeSources": {
     "salary": "Salary",
@@ -359,11 +344,6 @@
       "noNextDate": "Choose the next payment date.",
       "nextNotFuture": "The next payment date must be tomorrow or later."
     }
-  },
-  "recent": {
-    "title": "Recent transactions",
-    "seeAll": "See all",
-    "empty": "No transactions yet. Add your first expense or income with quick add."
   },
   "reports": {
     "viewLabel": "Report period",

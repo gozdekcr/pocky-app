@@ -7,8 +7,8 @@ Pocky is a React app built with Vite. There is no server: all data is kept in th
 1. **The app opens.** `main.jsx` starts React. `i18n.js` reads the saved language (Turkish by default). `App.jsx` loads all data from localStorage through `storage.js` and keeps it in state, so every page sees the same numbers.
 2. **The user adds an expense.** In Quick add on the Home page (`QuickAdd.jsx`), `parseAmount()` in `format.js` checks the amount (no empty, zero, negative or text values). `App.jsx` adds the expense to the list and `saveTransactions()` writes it to localStorage.
 3. **Subscriptions are counted automatically.** `subscriptions.js` turns every subscription into charges up to today. `App.jsx` adds them to the transactions, so net money, the weekly target and the charts include them without extra code.
-4. **The weekly target and the grid update.** `period.js` splits dates into weeks that start on Monday and adds up the spending of each week. `TargetCard.jsx` shows this week; `TargetGrid.jsx` colors one square per week for the last 52 weeks.
-5. **The savings goal and the goal delay.** `SavingsJar.jsx` fills the jar by the saved percentage. `goalDelay.js` calculates how many days a price pushes the goal back. Quick add and the "What if I buy it?" card (`WhatIfCard.jsx`) both use this one function.
+4. **The weekly target and the grid update.** `period.js` splits dates into weeks that start on Monday and adds up the spending of each week. `TargetGrid.jsx` colors one square per week for the last 52 weeks.
+5. **The savings goal and the goal delay.** `JarDrawing.jsx` fills the jar by the saved percentage on the savings jar card (`SavingsJar.jsx`). `goalDelay.js` calculates how many days a price pushes the goal back. Quick add and the "What if I buy it?" card (`WhatIfCard.jsx`) both use this one function.
 6. **Simulator plans.** `Simulator.jsx` and `PlanForm.jsx` create named plans. `plans.js` adds up a plan and compares it with this month's net money. Plans are saved under their own key (`pocky-plans`) and never change the real transactions.
 
 ## Which file does what

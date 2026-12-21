@@ -119,12 +119,6 @@ const PATHS = {
       <path d="M16 13.5h1.5" />
     </>
   ),
-  clock: (
-    <>
-      <circle cx="12" cy="12" r="8.5" />
-      <path d="M12 7.5V12l3 2" />
-    </>
-  ),
   chart: (
     <>
       <path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5H12Z" />
