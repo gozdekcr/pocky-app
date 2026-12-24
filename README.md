@@ -37,8 +37,7 @@ The two budget apps I tested ([comparison](docs/comparison.md)) show lists and c
 - **Reports:** income, spending and what is left, by month or year, with a category breakdown.
 - **Dark mode and two languages:** Turkish and English. Amounts are always in TL.
 - **Anonymous feedback:** send a message from the envelope button. It doesn't ask for your name or email.
-- 
-Your data stays in your browser (localStorage). There is no account and nothing is sent to a server, except the feedback messages you choose to send. Clearing your browser data deletes it.
+- Your data stays in your browser (localStorage). There is no account and nothing is sent to a server, except the feedback messages you choose to send. Clearing your browser data deletes it.
 
 ## How the goal delay is calculated
 
