@@ -1,6 +1,6 @@
 # Slop audit
 
-I went through the app texts, the README, the design and the commits using the patterns from my T1 documents (Impeccable: Slop, Death by a thousand slops) and my own [writing rules](writing-rules.md) and [design rules](design-rules.md).
+I went through the app texts, the README, the design and the commits using the patterns from my T1 documents (Impeccable: Slop, Death by a thousand slops) and my own [writing rules](../rules/writing-rules.md) and [design rules](../rules/design-rules.md).
 
 ## 1. README: generic first sentence
 
@@ -44,7 +44,7 @@ The number was already there, so the old sentence made no sense. The new one exp
 
 **Pattern:** made-up data, generic motivation, template details.
 
-The home page design started from a reference image I described to ChatGPT ([`design/reference-home.png`](design/reference-home.png)). I didn't copy these parts of it:
+The home page design started from a reference image I described to ChatGPT ([`design/reference-home.png`](../design/reference-home.png)). I didn't copy these parts of it:
 
 - "Selam, Gözde": the app never asks for a name, so this greeting would be fake.
 - "Bütçeni korumaya devam edersen, hedeflerine çok daha rahat ulaşabilirsin! ♡": a generic motivational sentence.

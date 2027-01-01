@@ -1,5 +1,5 @@
 // Spending categories. Colors are CSS variables in index.css (light and dark mode),
-// with the values from docs/design-rules.md (Chart Colors).
+// with the values from docs/rules/design-rules.md (Chart Colors).
 // The label of each category is in the locale files under "categories.<key>".
 export const CATEGORIES = [
   { key: 'food', color: 'var(--cat-food)' },

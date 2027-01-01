@@ -8,7 +8,7 @@ For students who want to save money but lose track of where it goes: set a weekl
 
 | Dark mode | Goals and target history |
 | --- | --- |
-| ![Home page in dark mode](docs/screenshots/home-dark.png) | ![Goals page with the weekly target, target history and savings jar](docs/screenshots/goals.png) |
+| ![Home page in dark mode](docs/screenshots/app/home-dark.png) | ![Goals page with the weekly target, target history and savings jar](docs/screenshots/app/goals.png) |
 
 ---
 
@@ -16,7 +16,7 @@ For students who want to save money but lose track of where it goes: set a weekl
 
 Money runs out before we even realize it. We don't even understand where it went. Small expenses add up, making it difficult to track money and save.
 
-The two budget apps I tested ([comparison](docs/comparison.md)) show lists and charts of numbers. In Pocky, a spending target is set for each week or each month. Depending on whether you stay below or exceed the selected target at the end of that week or month, there is a colorful target history table. You can easily track your spending there.
+The two budget apps I tested ([comparison](docs/research/comparison.md)) show lists and charts of numbers. In Pocky, a spending target is set for each week or each month. Depending on whether you stay below or exceed the selected target at the end of that week or month, there is a colorful target history table. You can easily track your spending there.
 
 ## What's inside
 
@@ -25,12 +25,12 @@ The two budget apps I tested ([comparison](docs/comparison.md)) show lists and c
 - **Quick add:** type an amount, pick a category, done. Works for expenses and income.
 - **Savings jars:** make a jar for each thing you are saving for, each with its own color and target date. A jar fills as you add money, and you can take money out. Choose which jar shows on Home.
 
-  ![Two savings jars on the Goals page](docs/screenshots/jars.png)
+  ![Two savings jars on the Goals page](docs/screenshots/app/jars.png)
 
 - **What if I buy it?:** enter a price and see how many days buying it would delay your savings goal.
 - **Simulator:** make named plans, you can add a list of expenses with their prices. Create multiple plans and compare them. Plans won't affect real balance.
 
-  ![Simulator with a plan card](docs/screenshots/simulator.png)
+  ![Simulator with a plan card](docs/screenshots/app/simulator.png)
 
 - **Transactions:** add income and expenses with a date, and delete them.
 - **Subscriptions:** add them once (monthly or yearly). Tap one to change its price or end it.
@@ -54,14 +54,14 @@ delay in days       = price / daily saving needed   (rounded up)
 Example: 41.000 TL left and 128 days to go means about 320 TL a day. A 2.000 TL purchase delays the goal by 7 days.
 If there is no goal, the goal is reached, or the target date has passed, Pocky shows a message instead of a number. The code is in [`src/goalDelay.js`](src/goalDelay.js).
 
-![What if I buy it card showing a 3-day delay](docs/screenshots/what-if.png)
+![What if I buy it card showing a 3-day delay](docs/screenshots/app/what-if.png)
 
 ## Before / after
 
 | Before | After |
 | --- | --- |
 | ![Home page before the redesign](docs/screenshots/before-after/before-home.png) | ![Home page after the redesign](docs/screenshots/before-after/after-home.png) |
-| ![Goals page before the redesign](docs/screenshots/before-after/before-goals.png) | ![Goals page after the redesign](docs/screenshots/goals.png) |
+| ![Goals page before the redesign](docs/screenshots/before-after/before-goals.png) | ![Goals page after the redesign](docs/screenshots/app/goals.png) |
 
 The redesign follows a reference image I described to ChatGPT ([`docs/design/reference-home.png`](docs/design/reference-home.png)). I changed parts of it: the weekly grid replaced its bar chart, the category list was fixed, and there is no fake greeting or motivational text.
 
@@ -111,12 +111,12 @@ CLAUDE.md           # rules and build plan for Claude Code
 
 ## Notes
 
-- [Comparison with two similar apps](docs/comparison.md)
-- [Design rules](docs/design-rules.md) and [writing rules](docs/writing-rules.md)
-- [AI slop examples](docs/slop-examples.md)
-- [Feedback I got and what I changed](docs/feedback.md)
-- [Slop audit: what I fixed](docs/slop-audit.md)
-- [How the code works](docs/how-it-works.md)
+- [Comparison with two similar apps](docs/research/comparison.md)
+- [Design rules](docs/rules/design-rules.md) and [writing rules](docs/rules/writing-rules.md)
+- [AI slop examples](docs/research/slop-examples.md)
+- [Feedback I got and what I changed](docs/project/feedback.md)
+- [Slop audit: what I fixed](docs/project/slop-audit.md)
+- [How the code works](docs/project/how-it-works.md)
 
 ## Future ideas
 

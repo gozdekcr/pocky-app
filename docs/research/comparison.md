@@ -7,7 +7,7 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Site: https://finly-personal-finance-tracker.vercel.app
 - Stack: React, Vite, localStorage
 
-![Finly dashboard](screenshots/comparison/finly-dashboard.png)
+![Finly dashboard](../screenshots/comparison/finly-dashboard.png)
 
 ### What it does well
 - Quick add is fast: type an amount, pick a category chip, done. No form to open.
@@ -16,8 +16,8 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Mobile view (tested in the browser at phone size): nothing overflows, the layout fits the screen.
 - Empty and invalid amounts are blocked: an empty amount shows an error and is not added, letters can't be typed and a minus amount is not accepted. Simple to use and no bugs while testing.
 
-![Finly quick add](screenshots/comparison/finly-quick-add.png)
-![Finly recurring rule](screenshots/comparison/finly-recurring.png)
+![Finly quick add](../screenshots/comparison/finly-quick-add.png)
+![Finly recurring rule](../screenshots/comparison/finly-recurring.png)
 
 ### Where it falls short
 - The dashboard has four identical stat cards. Every number gets the same weight.
@@ -25,8 +25,8 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Currency is $ only, so it does not fit students in Turkey.
 - "50pp" on the savings rate card is not clear to most users.
 
-![Finly transactions with Turkish dates](screenshots/comparison/finly-transactions.png)
-![Finly monthly report](screenshots/comparison/finly-report.png)
+![Finly transactions with Turkish dates](../screenshots/comparison/finly-transactions.png)
+![Finly monthly report](../screenshots/comparison/finly-report.png)
 
 ## SmartBudget
 - Repo: https://github.com/PrthD/SmartBudget
@@ -40,9 +40,9 @@ Two personal finance apps with live sites, tested on 13 December 2026.
 - Mobile view (tested in the browser at phone size): no layout problems.
 - Empty and invalid amounts are handled; I found no bugs while testing.
 
-![SmartBudget new savings goal](screenshots/comparison/smartbudget-savings-goal.png)
-![SmartBudget add income](screenshots/comparison/smartbudget-add-income.png)
-![SmartBudget create budget](screenshots/comparison/smartbudget-create-budget.png)
+![SmartBudget new savings goal](../screenshots/comparison/smartbudget-savings-goal.png)
+![SmartBudget add income](../screenshots/comparison/smartbudget-add-income.png)
+![SmartBudget create budget](../screenshots/comparison/smartbudget-create-budget.png)
 
 ### Where it falls short
 - The interface is crowded: sidebar, command menu, and many modals. It took me a while to find where to add things.

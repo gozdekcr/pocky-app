@@ -172,8 +172,8 @@ Under the number: "you need to save X a day (Y left, N days)".
   Corner radius: 16px.
 - Look: docs/design/reference-home.png (cream, navy, soft blue, pink, a few sparkles).
 - Simple, minimal, easy to use. Few elements per screen.
-- Colors from docs/design-rules.md. Dark mode uses the dark variants defined there.
-- Charts: Recharts, chart palette from docs/design-rules.md.
+- Colors from docs/rules/design-rules.md. Dark mode uses the dark variants defined there.
+- Charts: Recharts, chart palette from docs/rules/design-rules.md.
 
 ## Build order
 1. Project setup + i18n + layout (header, nav, empty pages)
@@ -198,13 +198,13 @@ Under the number: "you need to save X a day (Y left, N days)".
 - Allowed libraries: react-i18next, Recharts, i18next, react-router. Ask before adding anything else.
 
 ## Rules
-- UI text follows docs/writing-rules.md.
+- UI text follows docs/rules/writing-rules.md.
 - The app supports Turkish and English. Default language is Turkish.
 - Use react-i18next for translations. Translation files: src/locales/tr.json and src/locales/en.json, with the same keys.
 - Users switch language with a toggle in the header or in Settings. Save the choice in localStorage.
 - Never hardcode UI text in components. Every string goes through t().
 - Use i18next interpolation for values (e.g. "{{amount}}") and plurals where needed (1 day / 3 days, 1 week / 3 weeks).
-- Colors and layout follow docs/design-rules.md.
+- Colors and layout follow docs/rules/design-rules.md.
 - Handle empty and invalid input without crashing.
 - Every list/screen has an empty state, and errors show a clear message.
 - All saved data goes through src/storage.js (keys start with "pocky-"). New data needs a loader that
@@ -214,7 +214,7 @@ Under the number: "you need to save X a day (Y left, N days)".
 - Currency is TL only, in both languages. No currency selector.
 - Format: Turkish "1.840,50 TL", English "1,840.50 TL".
 - No secret API keys in the repo (Web3Forms key is fine). No real personal data.
-- Categories (quick add chips and charts): Food, Transport, Shopping, Entertainment, Bills and subscriptions, Education, Other. Colors in docs/design-rules.md.
+- Categories (quick add chips and charts): Food, Transport, Shopping, Entertainment, Bills and subscriptions, Education, Other. Colors in docs/rules/design-rules.md.
 
 ## Commands
 - `npm install`: install dependencies

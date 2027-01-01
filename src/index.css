@@ -1,4 +1,4 @@
-/* Colors from docs/design-rules.md. Light mode here, dark mode below.
+/* Colors from docs/rules/design-rules.md. Light mode here, dark mode below.
    index.html sets data-theme="light" or "dark" on <html> (src/theme.js changes it). */
 :root {
   --color-bg: #FBF3EC; /* cream */
@@ -79,7 +79,7 @@
   background-color: var(--color-bg);
 }
 
-/* Dark mode: same roles, dark variants from docs/design-rules.md */
+/* Dark mode: same roles, dark variants from docs/rules/design-rules.md */
 :root[data-theme='dark'] {
   --color-bg: #0F1E2E;
   --color-surface: #172B40;
@@ -954,7 +954,7 @@ button.subscription-row:active {
   align-self: stretch;
 }
 
-/* Jar colors (src/jarColors.js; values in docs/design-rules.md, "Jar colors").
+/* Jar colors (src/jarColors.js; values in docs/rules/design-rules.md, "Jar colors").
    Each class sets the lid, the band on the lid and the water; navy repeats the default colors,
    so a navy chip is navy even inside the form of a jar with another color.
    The same class on a color chip paints its dot. */
